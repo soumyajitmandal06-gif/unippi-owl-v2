@@ -1152,6 +1152,152 @@ def classify_mechanistic_pattern(
         "Below-Threshold Decoy or Disordered Hallucination (No physical binding support)"
     )
 
+
+_METAL_IDEAL_D0 = {
+    "ZN": {"S": 2.32, "N": 2.05, "O": 2.02},
+    "FE": {"S": 2.30, "N": 2.04, "O": 2.02},
+    "CU": {"S": 2.28, "N": 2.02, "O": 2.00},
+    "CO": {"S": 2.28, "N": 2.05, "O": 2.04},
+    "NI": {"S": 2.26, "N": 2.04, "O": 2.04},
+    "MG": {"O": 2.08, "N": 2.18, "S": 2.55},
+    "MN": {"O": 2.18, "N": 2.24, "S": 2.55},
+    "CA": {"O": 2.38, "N": 2.48, "S": 2.80},
+}
+_PHOS_O_NAMES = {"OP1", "OP2", "O1P", "O2P", "O1A", "O2A", "O3A", "O1B", "O2B", "O3B", "O1G", "O2G", "O3G"}
+_CAT_METALS_LOCAL = {"MG", "ZN", "MN", "CA", "FE", "CU", "CO", "NI"}
+_NUC_BASE_HB_LOCAL = {"N1", "N2", "N3", "N4", "N6", "N7", "N9", "O2", "O4", "O6"}
+
+def _metal_hsab_weight(metal_el: str, donor_res, donor_atom, lig_anionic: set) -> float:
+    el = donor_atom.element
+    an = donor_atom.name
+    cn = donor_res.canonical_name
+    is_trans = metal_el in ("ZN", "FE", "CU", "CO", "NI")
+    if is_trans:
+        if cn == "CYS" and an == "SG":
+            return 1.20
+        if cn == "HIS" and an in ("ND1", "NE2"):
+            return 1.00
+        if (cn == "ASP" and an in ("OD1", "OD2")) or (cn == "GLU" and an in ("OE1", "OE2")):
+            return 0.85
+        if an in lig_anionic or an in _PHOS_O_NAMES:
+            return 0.85
+        if el == "S":
+            return 0.90
+        if el == "N":
+            return 0.75
+        return 0.65
+    if an in _PHOS_O_NAMES or an in lig_anionic:
+        return 1.20
+    if (cn == "ASP" and an in ("OD1", "OD2")) or (cn == "GLU" and an in ("OE1", "OE2")):
+        return 1.05
+    if el == "O":
+        return 0.80
+    if el == "N":
+        return 0.55
+    return 0.30
+
+def _compute_metal_coord_quality(residues_a, residues_b, pair_weight_fn) -> float:
+    """Continuous HSAB + bond-valence + tetrahedral/octahedral angular geometry score."""
+    total_eff = 0.0
+    for ion_list, partner_list in ((residues_a, residues_b), (residues_b, residues_a)):
+        ions = [r for r in ion_list if r.entity_type == "ION" and r.atoms]
+        if not ions:
+            continue
+        for ir in ions:
+            ia = ir.atoms[0]
+            m_el = ia.element
+            if m_el not in _CAT_METALS_LOCAL:
+                continue
+            d_cut = 2.65 if m_el in ("ZN", "FE", "CU", "CO", "NI") else 2.75
+            d0_map = _METAL_IDEAL_D0.get(m_el, {"O": 2.10, "N": 2.10, "S": 2.35})
+            bonds = []
+            for pr in partner_list:
+                if math.dist(ir.centroid, pr.centroid) > 16.0:
+                    continue
+                lig_ani = get_ligand_anionic_oxygens(pr) if pr.entity_type == "LIGAND" else set()
+                wij, _ = pair_weight_fn(ir, pr)
+                for pa in pr.atoms:
+                    if pa.element not in ("O", "N", "S"):
+                        continue
+                    d = math.dist((ia.x, ia.y, ia.z), (pa.x, pa.y, pa.z))
+                    if d <= d_cut:
+                        d0 = d0_map.get(pa.element, 2.10)
+                        w_hsab = _metal_hsab_weight(m_el, pr, pa, lig_ani)
+                        f_dist = math.exp(-max(0.0, abs(d - d0) - 0.04) / 0.60)
+                        bonds.append((wij * w_hsab * f_dist, (pa.x - ia.x, pa.y - ia.y, pa.z - ia.z)))
+            if not bonds:
+                continue
+            chem_sum = sum(b[0] for b in bonds)
+            f_ang = 1.0
+            n_b = len(bonds)
+            if n_b >= 2:
+                is_oct = (m_el in ("MG", "CA", "MN")) or (n_b >= 5)
+                devs = []
+                for i in range(n_b):
+                    v1 = bonds[i][1]
+                    l1 = math.hypot(*v1)
+                    if l1 < 1e-4:
+                        continue
+                    for j in range(i + 1, n_b):
+                        v2 = bonds[j][1]
+                        l2 = math.hypot(*v2)
+                        if l2 < 1e-4:
+                            continue
+                        cos_t = max(-1.0, min(1.0, (v1[0]*v2[0] + v1[1]*v2[1] + v1[2]*v2[2]) / (l1 * l2)))
+                        ang = math.degrees(math.acos(cos_t))
+                        dev = min(abs(ang - 90.0), abs(ang - 180.0)) if is_oct else abs(ang - 109.5)
+                        devs.append(dev)
+                if devs:
+                    mean_dev = sum(devs) / len(devs)
+                    f_ang = clamp(1.0 - 0.008 * max(0.0, mean_dev - 2.0), 0.72, 1.0)
+            total_eff += chem_sum * f_ang
+    return total_eff
+
+def _detect_nucleic_duplex_units(chains: Dict[str, List]) -> List[List[str]]:
+    """Clusters base-paired dsDNA/dsRNA strands (>=4 contacts <=4.5A and >=2 base H-bonds)."""
+    nuc_ids = [cid for cid, rlist in chains.items() if rlist and rlist[0].entity_type == "NUCLEIC"]
+    if len(nuc_ids) < 2:
+        return []
+    adj = {c: set() for c in nuc_ids}
+    for i in range(len(nuc_ids)):
+        for j in range(i + 1, len(nuc_ids)):
+            c1, c2 = nuc_ids[i], nuc_ids[j]
+            pair_hits, base_hb = 0, 0
+            for ra in chains[c1]:
+                for rb in chains[c2]:
+                    if math.dist(ra.centroid, rb.centroid) > 16.0:
+                        continue
+                    touched = False
+                    for aa in ra.atoms:
+                        for ab in rb.atoms:
+                            d = math.dist((aa.x, aa.y, aa.z), (ab.x, ab.y, ab.z))
+                            if d <= 4.5:
+                                touched = True
+                                if d <= 3.5 and aa.name in _NUC_BASE_HB_LOCAL and ab.name in _NUC_BASE_HB_LOCAL:
+                                    base_hb += 1
+                    if touched:
+                        pair_hits += 1
+            if pair_hits >= 4 and base_hb >= 2:
+                adj[c1].add(c2)
+                adj[c2].add(c1)
+    units, seen = [], set()
+    for cid in nuc_ids:
+        if cid in seen or not adj[cid]:
+            continue
+        comp, q = set([cid]), [cid]
+        seen.add(cid)
+        while q:
+            cur = q.pop()
+            for nb in sorted(adj[cur]):
+                if nb not in seen:
+                    seen.add(nb)
+                    comp.add(nb)
+                    q.append(nb)
+        if len(comp) >= 2:
+            units.append([c for c in nuc_ids if c in comp])
+    return units
+
+
 def analyze_interface_pair(
     chain_a_id: str,
     chain_b_id: str,
@@ -1503,6 +1649,8 @@ def analyze_interface_pair(
 
     intf_any_a = heavy55_intf_a | cb8_intf_a
     intf_any_b = heavy55_intf_b | cb8_intf_b
+    if not heavy55_intf_a and not heavy55_intf_b and not force_report_if_empty:
+        return None
     if len(intf_any_a) == 0 and len(intf_any_b) == 0:
         if not force_report_if_empty:
             return None
@@ -1688,7 +1836,8 @@ def analyze_interface_pair(
         ion_res = [r for r in (residues_a + residues_b) if r.entity_type == "ION"]
         is_trans_met = any(r.canonical_name in ("ZN", "FE", "CU", "CO", "NI") for r in ion_res)
         k_coord = 2.60 if is_trans_met else 2.15
-        eff_w_met = w_metal_coord + (0.50 * min(w_metal_outer, 4.0) if (n_metal_coord > 0 or n_metal_outer >= 2) else 0.0)
+        w_met_chem = _compute_metal_coord_quality(residues_a, residues_b, pair_weight)
+        eff_w_met = w_met_chem + (0.50 * min(w_metal_outer, 4.0) if (n_metal_coord > 0 or n_metal_outer >= 2) else 0.0)
         if eff_w_met <= 0.0:
             dg_phys = dg_cratic + 1.50 * w_clash
         else:
@@ -1848,7 +1997,7 @@ def analyze_interface_pair(
     if iptm_val is None:
         iptm_val = pdockq_norm
 
-    sigma_aff = clamp((-dg_uni - 5.0) / 8.5, 0.0, 1.0)
+    sigma_aff = clamp((-dg_uni - 3.0) / 10.0, 0.0, 1.0)
     mode_b_factor = 0.85 if mode == "MODE_B_PRED_COORD" else 1.0
 
     pocket_quality = 0.0
@@ -1859,8 +2008,8 @@ def analyze_interface_pair(
         else:
             raw_uis = mode_b_factor * (0.55 * pocket_quality + 0.45 * sigma_aff)
     elif is_metal_pair:
-        _eff_q_met = w_metal_coord + (0.50 * min(w_metal_outer, 4.0) if (n_metal_coord > 0 or n_metal_outer >= 2) else 0.0)
-        pocket_quality = mean_w_intf * clamp(_eff_q_met / 3.0, 0.0, 1.0) if _eff_q_met > 0.0 else 0.0
+        _eff_q_met = eff_w_met
+        pocket_quality = mean_w_intf * clamp(_eff_q_met / (4.8 if is_trans_met else 3.6), 0.0, 1.0) if _eff_q_met > 0.0 else 0.0
         raw_uis = mode_b_factor * (0.55 * pocket_quality + 0.45 * sigma_aff)
     elif mode == "MODE_A_PRED_FULL":
         raw_uis = 0.25 * float(iptm_val) + 0.30 * lis_score + 0.25 * pdockq_norm + 0.20 * sigma_aff
@@ -2306,9 +2455,16 @@ def process_structure_file(
             import sys as _sys_pg
             print(f"[WARN] --partner-groups '{partner_groups}' did not match disjoint chains in {stem} (available: {chain_ids}); running standard pairs.", file=_sys_pg.stderr)
 
+    duplex_units = _detect_nucleic_duplex_units(chains) if len(chain_ids) >= 3 else []
+    duplex_member_set = {c for u in duplex_units for c in u}
+
     for i in range(len(chain_ids)):
         for j in range(i + 1, len(chain_ids)):
             ca, cb = chain_ids[i], chain_ids[j]
+            ta = chains[ca][0].entity_type if chains[ca] else ""
+            tb = chains[cb][0].entity_type if chains[cb] else ""
+            if (ca in duplex_member_set and tb in ("PROTEIN", "LIGAND")) or (cb in duplex_member_set and ta in ("PROTEIN", "LIGAND")):
+                continue
             if not is_binary_complex:
                 has_prox = any(
                     math.dist(ra.centroid, rb.centroid) <= 16.0
@@ -2334,6 +2490,35 @@ def process_structure_file(
                 res_pair["complex_id"] = stem
                 res_pair["source_file"] = os.path.basename(filepath)
                 results.append(res_pair)
+
+    if duplex_units:
+        for d_unit in duplex_units:
+            comp_id_d = "+".join(d_unit)
+            res_d = [r for c in d_unit for r in chains[c]]
+            sasa_d_free = compute_residue_sasa(res_d)
+            for pc in chain_ids:
+                if pc in d_unit or not chains[pc]:
+                    continue
+                if chains[pc][0].entity_type not in ("PROTEIN", "LIGAND"):
+                    continue
+                has_prox = any(math.dist(ra.centroid, rb.centroid) <= 16.0 for ra in chains[pc] for rb in res_d)
+                if not has_prox:
+                    continue
+                sasa_d_comp = compute_residue_sasa(chains[pc] + res_d)
+                d_pair = analyze_interface_pair(
+                    pc, comp_id_d, chains[pc], res_d, res_to_global_idx,
+                    mode, conf_data, sasa_d_comp,
+                    sasa_free_by_chain[pc], sasa_d_free,
+                    chain_remap=chain_remap,
+                    temp_k=temp_k, lambda_pae=lambda_pae, ionic_mM=ionic_mM, ph_val=ph_val,
+                    cutoff_a=cutoff_a, proline_penalty=proline_penalty,
+                    force_report_if_empty=False,
+                    custom_mutations=custom_mutations
+                )
+                if d_pair:
+                    d_pair["complex_id"] = stem
+                    d_pair["source_file"] = os.path.basename(filepath)
+                    results.append(d_pair)
 
     if len(chain_ids) >= 3:
         for lc in chain_ids:

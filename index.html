@@ -391,11 +391,14 @@
     .param-bar label {
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       font-size: 11.5px;
       font-weight: 600;
       color: var(--text-muted);
       gap: 4px;
     }
+    #contactInspectorTable th, #contactInspectorTable td { white-space: nowrap; word-break: normal; padding: 7px 9px; font-size: 12px; }
+    #contactInspectorTable td:nth-child(4) { white-space: normal; word-break: normal; overflow-wrap: break-word; min-width: 110px; }
     .param-bar label > span.param-label-text {
       display: block;
       line-height: 1.35;
@@ -819,7 +822,7 @@
         <div class="model-row"><span>Modalities</span><strong>PPI · RNA/DNA · Ligand · Metal · Glue</strong></div>
         <div class="model-row"><span>IDR protection</span><strong>w<sub>i,j</sub> PAE Damping + Local LIS</strong></div>
         <div class="model-row"><span>Decision threshold</span><strong>UIS ≥ 0.5000 (High: 0.6500)</strong></div>
-        <div class="model-row"><span>CLI ↔ Browser parity</span><strong>100% Exact (52 interfaces)</strong></div>
+        <div class="model-row"><span>CLI ↔ Browser parity</span><strong>100% Exact (51 interfaces)</strong></div>
         <div class="model-row"><span>Data privacy</span><strong>100% Local RAM · No Uploads</strong></div>
       </aside>
     </section>
@@ -1070,7 +1073,7 @@
             Every heavy-atom inter-chain contact pair (d<sub>min</sub> ≤ cutoff) is listed below with its minimum atomic distance, local cross-chain PAE, confidence weight w<sub>i,j</sub>, and interaction channel counts.
           </p>
           <div class="table-wrap" style="max-height:365px; overflow-y:auto; background:#ffffff;">
-            <table class="wrap-table">
+            <table id="contactInspectorTable">
               <thead>
                 <tr>
                   <th id="contactColA">Chain A Res</th>
@@ -1210,7 +1213,7 @@
             <div id="slotXIntraWrap" style="display:none; background:#e0f2fe; border:1px solid #bae6fd; border-radius:6px; padding:10px; font-size:12px;">
               <strong style="color:var(--primary);">Same-Protein Intra-Chain Domain Shortcut:</strong> Uploaded a single structure? Score two domains inside it right now in Tab 1:
               <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;">
-                <input type="text" id="slotXDomainSpec" placeholder="e.g. A:1-236,237-406 (or blank for auto-trough)" style="flex:1; min-width:170px;">
+                <input type="text" id="slotXDomainSpec" placeholder="A:1-236,237-406 (blank=auto)" style="flex:1; min-width:225px;">
                 <button class="btn btn-primary btn-sm" onclick="runSlotXIntraDomainNow()">Audit Domains in Tab 1</button>
               </div>
             </div>
@@ -1405,7 +1408,7 @@
         <div class="about-cards">
           <article><h3>Locked 5.5 Å Physics Core</h3><p>Thermodynamic energies (ΔG<sub>uni</sub>, K<sub>d</sub>, UIS) remain strictly invariant to the user's contact-display cutoff by locking physics evaluation to the calibrated 5.5 Å heavy-atom core.</p></article>
           <article><h3>IDR-Immune Confidence Damping</h3><p>Contacts are weighted by <code>w<sub>i,j</sub> = c<sub>A</sub>·c<sub>B</sub>·exp(−max(0, PAE − 3.5)/λ)</code> and cross-chain LIS (PAE ≤ 12 Å), rescuing full-length eukaryotic complexes with long disordered tails.</p></article>
-          <article><h3>Frozen Threshold</h3><p>The decision cutoff is locked at <code>UIS = 0.5000</code> (High-Confidence: <code>0.6500</code>) with 100% numerical parity verified across 52 CLI ↔ Browser interfaces.</p></article>
+          <article><h3>Frozen Threshold</h3><p>The decision cutoff is locked at <code>UIS = 0.5000</code> (High-Confidence: <code>0.6500</code>) with 100% numerical parity verified across 51 CLI ↔ Browser interfaces.</p></article>
         </div>
       </section>
 
@@ -1453,7 +1456,7 @@
         <div class="about-section-head"><span>05</span><div><div class="section-kicker">Reproducibility &amp; Standalone CLI</div><h2>Zero-Drift Python CLI &amp; Parity Suite</h2></div></div>
         <div class="about-cards">
           <article><h3>Batch Python CLI</h3><p>Score hundreds of AlphaFold 3 or crystal complexes locally with identical outputs:<br><code>python3 unippi_cli.py --input ./af3_runs/ --output ./results/ --ph 7.2 --ionic-strength 150</code></p></article>
-          <article><h3>Verified Software Parity</h3><p>Regression-tested across 52 interfaces (PPI, Protein–RNA, Protein–Ligand, Ternary Glues, Metal Bridges, pH/salt sweeps, and Intra-Domain splits).</p></article>
+          <article><h3>Verified Software Parity</h3><p>Regression-tested across 51 interfaces (PPI, Protein–RNA, Protein–Ligand, Ternary Glues, Metal Bridges, pH/salt sweeps, and Intra-Domain splits).</p></article>
           <article><h3>Local Privacy Guarantee</h3><p>Zero files or sequences leave your workstation. Both the HTML SPA and Python CLI run entirely offline.</p></article>
         </div>
       </section>
@@ -2438,6 +2441,137 @@
       return "MODE_C_EXP_CRYSTAL";
     }
 
+
+    const METAL_IDEAL_D0 = {
+      ZN: { S: 2.32, N: 2.05, O: 2.02 },
+      FE: { S: 2.30, N: 2.04, O: 2.02 },
+      CU: { S: 2.28, N: 2.02, O: 2.00 },
+      CO: { S: 2.28, N: 2.05, O: 2.04 },
+      NI: { S: 2.26, N: 2.04, O: 2.04 },
+      MG: { O: 2.08, N: 2.18, S: 2.55 },
+      MN: { O: 2.18, N: 2.24, S: 2.55 },
+      CA: { O: 2.38, N: 2.48, S: 2.80 }
+    };
+    const PHOS_O_NAMES_JS = new Set(["OP1","OP2","O1P","O2P","O1A","O2A","O3A","O1B","O2B","O3B","O1G","O2G","O3G"]);
+
+    function metalHsabWeightJS(metalEl, donorRes, donorAtom, ligAnionic) {
+      const el = donorAtom.element, an = donorAtom.name, cn = donorRes.canonicalName;
+      const isTrans = ["ZN","FE","CU","CO","NI"].includes(metalEl);
+      if (isTrans) {
+        if (cn === "CYS" && an === "SG") return 1.20;
+        if (cn === "HIS" && (an === "ND1" || an === "NE2")) return 1.00;
+        if ((cn === "ASP" && (an === "OD1" || an === "OD2")) || (cn === "GLU" && (an === "OE1" || an === "OE2"))) return 0.85;
+        if (ligAnionic.has(an) || PHOS_O_NAMES_JS.has(an)) return 0.85;
+        if (el === "S") return 0.90;
+        if (el === "N") return 0.75;
+        return 0.65;
+      }
+      if (PHOS_O_NAMES_JS.has(an) || ligAnionic.has(an)) return 1.20;
+      if ((cn === "ASP" && (an === "OD1" || an === "OD2")) || (cn === "GLU" && (an === "OE1" || an === "OE2"))) return 1.05;
+      if (el === "O") return 0.80;
+      if (el === "N") return 0.55;
+      return 0.30;
+    }
+
+    function computeMetalCoordQualityJS(resA, resB, pairWeightFn) {
+      let totalEff = 0.0;
+      for (const [ionList, partnerList] of [[resA, resB], [resB, resA]]) {
+        const ions = ionList.filter(r => r.entityType === "ION" && r.atoms && r.atoms.length);
+        if (!ions.length) continue;
+        for (const ir of ions) {
+          const ia = ir.atoms[0];
+          const mEl = ia.element;
+          if (!CATALYTIC_METALS.has(mEl)) continue;
+          const dCut = ["ZN","FE","CU","CO","NI"].includes(mEl) ? 2.65 : 2.75;
+          const d0Map = METAL_IDEAL_D0[mEl] || { O: 2.10, N: 2.10, S: 2.35 };
+          const bonds = [];
+          for (const pr of partnerList) {
+            if (dist3(ir.centroid, pr.centroid) > 16.0) continue;
+            const ligAni = pr.entityType === "LIGAND" ? getLigandAnionicOxygensJS(pr) : new Set();
+            const [wij] = pairWeightFn(ir, pr);
+            for (const pa of pr.atoms) {
+              if (!["O","N","S"].includes(pa.element)) continue;
+              const d = Math.hypot(ia.x - pa.x, ia.y - pa.y, ia.z - pa.z);
+              if (d <= dCut) {
+                const d0 = d0Map[pa.element] ?? 2.10;
+                const wHsab = metalHsabWeightJS(mEl, pr, pa, ligAni);
+                const fDist = Math.exp(-Math.max(0.0, Math.abs(d - d0) - 0.04) / 0.60);
+                bonds.push([wij * wHsab * fDist, [pa.x - ia.x, pa.y - ia.y, pa.z - ia.z]]);
+              }
+            }
+          }
+          if (!bonds.length) continue;
+          const chemSum = bonds.reduce((s, b) => s + b[0], 0.0);
+          let fAng = 1.0;
+          const nB = bonds.length;
+          if (nB >= 2) {
+            const isOct = ["MG","CA","MN"].includes(mEl) || nB >= 5;
+            const devs = [];
+            for (let i = 0; i < nB; i++) {
+              const v1 = bonds[i][1], l1 = Math.hypot(v1[0], v1[1], v1[2]);
+              if (l1 < 1e-4) continue;
+              for (let j = i + 1; j < nB; j++) {
+                const v2 = bonds[j][1], l2 = Math.hypot(v2[0], v2[1], v2[2]);
+                if (l2 < 1e-4) continue;
+                const cosT = clamp((v1[0]*v2[0] + v1[1]*v2[1] + v1[2]*v2[2]) / (l1 * l2), -1.0, 1.0);
+                const ang = Math.acos(cosT) * (180.0 / Math.PI);
+                devs.push(isOct ? Math.min(Math.abs(ang - 90.0), Math.abs(ang - 180.0)) : Math.abs(ang - 109.5));
+              }
+            }
+            if (devs.length) {
+              const meanDev = meanArr(devs, 0.0);
+              fAng = clamp(1.0 - 0.008 * Math.max(0.0, meanDev - 2.0), 0.72, 1.0);
+            }
+          }
+          totalEff += chemSum * fAng;
+        }
+      }
+      return totalEff;
+    }
+
+    function detectNucleicDuplexUnitsJS(chains) {
+      const nucIds = Object.keys(chains).filter(cid => chains[cid] && chains[cid].length && chains[cid][0].entityType === "NUCLEIC");
+      if (nucIds.length < 2) return [];
+      const adj = Object.fromEntries(nucIds.map(c => [c, new Set()]));
+      for (let i = 0; i < nucIds.length; i++) {
+        for (let j = i + 1; j < nucIds.length; j++) {
+          const c1 = nucIds[i], c2 = nucIds[j];
+          let pairHits = 0, baseHb = 0;
+          for (const ra of chains[c1]) {
+            for (const rb of chains[c2]) {
+              if (dist3(ra.centroid, rb.centroid) > 16.0) continue;
+              let touched = false;
+              for (const aa of ra.atoms) {
+                for (const ab of rb.atoms) {
+                  const d = Math.hypot(aa.x - ab.x, aa.y - ab.y, aa.z - ab.z);
+                  if (d <= 4.5) {
+                    touched = true;
+                    if (d <= 3.5 && NUCLEOBASE_HB_ATOMS.has(aa.name) && NUCLEOBASE_HB_ATOMS.has(ab.name)) baseHb++;
+                  }
+                }
+              }
+              if (touched) pairHits++;
+            }
+          }
+          if (pairHits >= 4 && baseHb >= 2) { adj[c1].add(c2); adj[c2].add(c1); }
+        }
+      }
+      const units = [], seen = new Set();
+      for (const cid of nucIds) {
+        if (seen.has(cid) || adj[cid].size === 0) continue;
+        const comp = new Set([cid]), q = [cid];
+        seen.add(cid);
+        while (q.length) {
+          const cur = q.pop();
+          for (const nb of [...adj[cur]].sort()) {
+            if (!seen.has(nb)) { seen.add(nb); comp.add(nb); q.push(nb); }
+          }
+        }
+        if (comp.size >= 2) units.push(nucIds.filter(c => comp.has(c)));
+      }
+      return units;
+    }
+
     function analyzePairJS(complexId, caId, cbId, resA, resB, ordered, resToIdx, mode, confData, sasaComp, sasaFreeA, sasaFreeB, tempK, lambdaPae, forceReportIfEmpty=true) {
       const seqA = resA.map(r => THREE_TO_ONE[r.canonicalName] || NUC_TO_ONE[r.canonicalName] || r.canonicalName).join("");
       const seqB = resB.map(r => THREE_TO_ONE[r.canonicalName] || NUC_TO_ONE[r.canonicalName] || r.canonicalName).join("");
@@ -2705,7 +2839,7 @@
 
       const intfAnyA = new Set([...heavy55IntfA, ...cb8IntfA]);
       const intfAnyB = new Set([...heavy55IntfB, ...cb8IntfB]);
-      if (intfAnyA.size === 0 && intfAnyB.size === 0 && !forceReportIfEmpty) return null;
+      if (heavy55IntfA.size === 0 && heavy55IntfB.size === 0 && !forceReportIfEmpty) return null;
 
       const CONF_W_MIN = 0.25;
       const confContactsList = contacts.filter(c => c.weight >= CONF_W_MIN);
@@ -2784,7 +2918,7 @@
       const shield = 1.0 - 0.65 * apFrac;
       const dKap = Math.exp(-0.85 * shield * ((Math.sqrt(iM) / 3.04) - (Math.sqrt(0.15) / 3.04)) * 3.5);
       const sOut = 1.0 + (0.20 + 0.25 * apFrac) * (iM - 0.15);
-      let dgPhys = 2.10;
+      let dgPhys = 2.10, effWMetGlobal = 0.0, isTransMetGlobal = false;
       if (isNucleicPair) {
         const dKapRna = Math.exp(-0.85 * ((Math.sqrt(iM) / 3.04) - (Math.sqrt(0.15) / 3.04)) * 3.5);
         const eRawRna = 0.60*wSb*dKapRna + 0.65*wHbBase + 0.55*wHb2oh + 0.35*wHbBb + 0.95*wPiRna + 0.85*wCatPi + 0.10*wHp + 0.0025*wBsa;
@@ -2794,10 +2928,12 @@
         dgPhys = 1.80 - 15.0 * Math.tanh(eRawLig / 15.0) + 1.50*wClash;
       } else if (isMetalPair) {
         const isTransMet = [...resA, ...resB].some(r => r.entityType === "ION" && ["ZN","FE","CU","CO","NI"].includes(r.canonicalName));
+        isTransMetGlobal = isTransMet;
         const kCoord = isTransMet ? 2.60 : 2.15;
-        const effWMet = wMetalCoord + ((nMetalCoord > 0 || nMetalOuter >= 2) ? 0.50 * Math.min(wMetalOuter, 4.0) : 0.0);
-        if (effWMet <= 0.0) dgPhys = 2.10 + 1.50*wClash;
-        else dgPhys = 1.50 - 13.5 * Math.tanh((kCoord * Math.min(effWMet, 6.0) + 0.0040*wBsa) / 13.5) + 1.50*wClash;
+        const wMetChem = computeMetalCoordQualityJS(resA, resB, pairWeight);
+        effWMetGlobal = wMetChem + ((nMetalCoord > 0 || nMetalOuter >= 2) ? 0.50 * Math.min(wMetalOuter, 4.0) : 0.0);
+        if (effWMetGlobal <= 0.0) dgPhys = 2.10 + 1.50*wClash;
+        else dgPhys = 1.50 - 13.5 * Math.tanh((kCoord * Math.min(effWMetGlobal, 6.0) + 0.0040*wBsa) / 13.5) + 1.50*wClash;
       } else {
         const eRaw = sOut*(0.110*wHp + 0.195*prodigyIC.APOLAR_APOLAR + 0.0032*wBsa) + (0.78*wSb*dKap + 0.48*wHb + 0.62*wPiRna + 0.75*wCatPi);
         dgPhys = 2.10 - 15.5 * Math.tanh(eRaw / 15.5) + 0.12*prodigyIC.POLAR_POLAR + 1.50*wClash + prolinePenalty*effHelPro;
@@ -2866,15 +3002,15 @@
       const hasJsonIptm = iptm !== null;
       if (iptm === null) iptm = pdNorm;
 
-      const sigAff = clamp((-dgUni - 5.0) / 8.5, 0.0, 1.0);
+      const sigAff = clamp((-dgUni - 3.0) / 10.0, 0.0, 1.0);
       const modeBFactor = mode === "MODE_B_PRED_COORD" ? 0.85 : 1.0;
       let pocketQuality = 0.0, rawUis = 0.0;
       if (isLigandPair) {
         pocketQuality = meanW * clamp((ligBurialFrac - 0.15) / 0.65, 0.0, 1.0);
         rawUis = mode === "MODE_A_PRED_FULL" ? (0.20*iptm + 0.25*lis + 0.30*pocketQuality + 0.25*sigAff) : modeBFactor * (0.55*pocketQuality + 0.45*sigAff);
       } else if (isMetalPair) {
-        const effQMet = wMetalCoord + ((nMetalCoord > 0 || nMetalOuter >= 2) ? 0.50 * Math.min(wMetalOuter, 4.0) : 0.0);
-        pocketQuality = effQMet > 0.0 ? meanW * clamp(effQMet / 3.0, 0.0, 1.0) : 0.0;
+        const effQMet = effWMetGlobal;
+        pocketQuality = effQMet > 0.0 ? meanW * clamp(effQMet / (isTransMetGlobal ? 4.8 : 3.6), 0.0, 1.0) : 0.0;
         rawUis = modeBFactor * (0.55*pocketQuality + 0.45*sigAff);
       } else {
         rawUis = mode === "MODE_A_PRED_FULL" ? (0.25*iptm + 0.30*lis + 0.25*pdNorm + 0.20*sigAff) : modeBFactor * (0.55*pdNorm + 0.45*sigAff);
@@ -3130,6 +3266,7 @@
       }
       ALL_RESULTS.sort((a, b) => b.UIS - a.UIS);
       ACTIVE_INDEX = 0;
+      resetTableScrolls(true);
       updateUI();
     }
 
@@ -3348,9 +3485,14 @@
           }
         }
 
+        const duplexUnits = cIds.length >= 3 ? detectNucleicDuplexUnitsJS(chains) : [];
+        const duplexMemberSet = new Set(duplexUnits.flat());
+
         for (let i = 0; i < cIds.length; i++) {
           for (let j = i + 1; j < cIds.length; j++) {
             const ca = cIds[i], cb = cIds[j];
+            const ta = chains[ca][0]?.entityType || "", tb = chains[cb][0]?.entityType || "";
+            if ((duplexMemberSet.has(ca) && (tb === "PROTEIN" || tb === "LIGAND")) || (duplexMemberSet.has(cb) && (ta === "PROTEIN" || ta === "LIGAND"))) continue;
             let pairSasaComp = sasaCompFull;
             if (!isBinary) {
               let hasProx = false;
@@ -3372,6 +3514,32 @@
               res.rawStructFormat = sf.name.toLowerCase().endsWith(".pdb") ? "pdb" : "cif";
               fileResults.push(res);
               ALL_RESULTS.push(res);
+            }
+          }
+        }
+        if (duplexUnits.length) {
+          for (const dUnit of duplexUnits) {
+            const compIdD = dUnit.join("+");
+            const resD = dUnit.flatMap(c => chains[c]);
+            const sasaDFree = computeResidueSASA(resD);
+            for (const pc of cIds) {
+              if (dUnit.includes(pc) || !chains[pc] || !chains[pc].length) continue;
+              const pt = chains[pc][0].entityType;
+              if (pt !== "PROTEIN" && pt !== "LIGAND") continue;
+              let hasProx = false;
+              for (const ra of chains[pc]) {
+                for (const rb of resD) { if (dist3(ra.centroid, rb.centroid) <= 16.0) { hasProx = true; break; } }
+                if (hasProx) break;
+              }
+              if (!hasProx) continue;
+              const sasaDComp = computeResidueSASA([...chains[pc], ...resD]);
+              const dRes = analyzePairJS(stem, pc, compIdD, chains[pc], resD, ordered, resToIdx, mode, { iptm, chain_pair_iptm: chainPairIptm, orig_chain_order: origChainOrder, res_pae_matrix: paeMat }, sasaDComp, sasaFree[pc], sasaDFree, tempK, lambdaPae, false);
+              if (dRes) {
+                dRes.rawStructText = text;
+                dRes.rawStructFormat = sf.name.toLowerCase().endsWith(".pdb") ? "pdb" : "cif";
+                fileResults.push(dRes);
+                ALL_RESULTS.push(dRes);
+              }
             }
           }
         }
@@ -3435,6 +3603,7 @@
       }
       ALL_RESULTS.sort((a,b) => b.UIS - a.UIS);
       ACTIVE_INDEX = 0;
+      resetTableScrolls(true);
       updateUI();
     }
 
@@ -3450,6 +3619,16 @@
       if (kdNm >= 1e3) return `~${f2(kdNm / 1e3)} µM`;
       if (kdNm < 0.5) return `~${f2(Math.max(0.01, kdNm * 1000))} pM`;
       return `~${f2(kdNm)} nM`;
+    }
+
+    function resetTableScrolls(includeLeaderboard=false) {
+      if (typeof document === "undefined") return;
+      const ids = includeLeaderboard ? ["leaderboardTable", "contactInspectorTable", "hotspotTableBody"] : ["contactInspectorTable", "hotspotTableBody"];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        const wrap = el && el.closest ? el.closest(".table-wrap") : null;
+        if (wrap) { wrap.scrollLeft = 0; wrap.scrollTop = 0; }
+      }
     }
 
     function updateUI() {
@@ -3689,7 +3868,7 @@
         <tr>
           <td><strong>4. Structural Integrity &amp; Kink Audit</strong></td>
           <td>Strained Helical Prolines = ${r.helical_prolines} · Covalent Bonds = ${r.covalent_bonds || 0} · Steric Clashes = ${r.steric_clashes}</td>
-          <td>${r.helical_prolines > 0 ? "DIAGNOSTIC WARNING: Strained internal α-helical Proline detected (adjust Proline Penalty parameter if auditing coiled-coil kinks)." : "No strained helical Prolines or severe steric clashes detected."}${r.covalent_bonds > 0 ? " Inter-chain covalent bond(s) detected and excluded from clash penalties." : ""}</td>
+          <td>${(() => { const notes = []; if (r.helical_prolines > 0) notes.push(`DIAGNOSTIC WARNING: ${r.helical_prolines} strained internal α-helical Proline(s) detected.`); if ((r.steric_clashes || 0) >= 5) notes.push(`SEVERE CLASH WARNING: ${r.steric_clashes} heavy-atom steric clashes (< 2.2 Å) detected — energy minimization required.`); else if ((r.steric_clashes || 0) > 0) notes.push(`MINOR CLOSE CONTACT: ${r.steric_clashes} inter-chain heavy-atom clash(es) (< 2.2 Å) detected — inspect local side-chain packing.`); if (r.covalent_bonds > 0) notes.push(`${r.covalent_bonds} inter-chain covalent bond(s) (≤ 1.95 Å) detected and excluded from clash penalties.`); if (r.incomplete_atoms_warning) notes.push("INCOMPLETE BACKBONE-ONLY TRACE."); return notes.length ? notes.join(" ") : "No strained helical Prolines or steric clashes detected."; })()}</td>
         </tr>
         <tr>
           <td><strong>5. Full Chain Lengths, Loci &amp; Sequence Fingerprint</strong></td>
@@ -3700,6 +3879,7 @@
 
       const ligBtn = document.getElementById("btnDownloadLigandSDF");
       if (ligBtn) ligBtn.style.display = (r.sdfText && r.sdfText.length > 0) ? "inline-flex" : "none";
+      resetTableScrolls(false);
       renderContactInspectorTable(r);
       renderHotspotTable(r);
       renderPlainEnglish3DConclusion(r);
@@ -3761,6 +3941,11 @@
       } else if (["PROTEIN-RNA","PROTEIN-DNA"].includes(r.modality)) {
         if ((r.pi_stacking || 0) + (r.cation_pi || 0) === 0) tips.push(`No nucleobase π-stacking or Arg/Lys cation–π contacts detected — positioning Phe/Tyr/Trp or Arg near exposed bases boosts sequence specificity (SSI = ${(r.rna_specificity_idx||0).toFixed(2)}).`);
         if ((r.salt_bridges || 0) < 2) tips.push(`Few phosphate salt bridges (${r.salt_bridges}) — adding Arg/Lys at the interface periphery (or testing Mg²⁺ bridging) increases electrostatic capture.`);
+      } else if (["PROTEIN-METAL","RNA-METAL","DNA-METAL","LIGAND-METAL","METAL-BRIDGE"].includes(r.modality)) {
+        if ((r.metal_coord_bonds || 0) < 4) tips.push(`Coordination shell has ${r.metal_coord_bonds || 0} inner-sphere bond(s) — completing a 4-coordinate tetrahedral (Zn²⁺: Cys/His) or 6-coordinate octahedral (Mg²⁺/Ca²⁺: Asp/Glu/phosphate/H₂O) shell improves thermodynamic stability.`);
+        else tips.push(`Coordination quality reflects HSAB donor match (Cys/His for Zn²⁺; Asp/Glu/phosphate for Mg²⁺/Ca²⁺), ideal bond length, and tetrahedral/octahedral angle regularity — preserve coordinating ligands as mutating them typically abolishes metal binding.`);
+      } else if (["RNA-RNA","DNA-DNA","RNA-DNA"].includes(r.modality)) {
+        tips.push(`Nucleic duplex stability is governed by Watson–Crick base-pair H-bonding (${r.hb_base || 0} base H-bonds), base-stacking (${r.pi_stacking || 0} π-stacks), GC content, and ionic shielding (Mg²⁺/NaCl).`);
       } else {
         if ((r.salt_bridges || 0) < 2) tips.push(`Low electrostatic complementation (${r.salt_bridges} salt bridges) — engineering a complementary Asp/Glu ↔ Arg/Lys pair at peripheral residues can strengthen binding.`);
         if ((r.hydrophobic_contacts || 0) < 12) tips.push(`Modest apolar packing (${r.hydrophobic_contacts} HP contacts, wBSA = ${r.wBSA_A2} Å²) — substituting small exposed polar interface residues with Leu/Ile/Phe/Tyr improves hydrophobic burial.`);
@@ -4483,11 +4668,22 @@
 
     function refreshSlotBadge(slot) {
       const tp = document.getElementById(`slot${slot}Type`)?.value || "protein";
-      const val = cleanSeqInput(document.getElementById(`slot${slot}Seq`)?.value || "", tp);
+      const rawIn = document.getElementById(`slot${slot}Seq`)?.value || "";
       const badge = document.getElementById(`slot${slot}Badge`);
       if (!badge) return;
-      if (!val) { badge.textContent = "Empty"; return; }
-      if (tp === "protein") badge.textContent = `${val.length} aa`;
+      const stripped = rawIn.split(/\r?\n/).filter(l => !l.trim().startsWith(">")).join("").trim();
+      if (!stripped) { badge.style.color = "var(--text-muted)"; badge.style.fontWeight = "500"; badge.textContent = "Empty"; return; }
+      const chk = typeof validateStudioSlotInput === "function" ? validateStudioSlotInput(rawIn, tp, slot) : { error: "", warning: "" };
+      if (chk.error) {
+        badge.style.color = "var(--rose)";
+        badge.style.fontWeight = "700";
+        badge.textContent = tp === "ligand" ? "Invalid SMILES" : (tp === "ion" ? "Invalid Ion" : `Invalid ${tp.toUpperCase()}`);
+        return;
+      }
+      const val = cleanSeqInput(rawIn, tp);
+      badge.style.color = chk.warning ? "var(--amber)" : "var(--text-muted)";
+      badge.style.fontWeight = chk.warning ? "700" : "500";
+      if (tp === "protein") badge.textContent = `${val.length} aa${chk.warning ? " (check type)" : ""}`;
       else if (tp === "rna" || tp === "dna") badge.textContent = `${val.length} nt (${tp.toUpperCase()})`;
       else if (tp === "ion") badge.textContent = `Ion: ${val.toUpperCase()}`;
       else badge.textContent = val.length <= 5 && /^[A-Z0-9]+$/i.test(val) ? `CCD: ${val.toUpperCase()}` : `SMILES (${val.length} chars)`;
@@ -4586,9 +4782,46 @@
     async function runSlotXIntraDomainNow() {
       const entry = STUDIO_SLOT_FILES.X;
       if (!entry || !entry.file) { showToast("Upload a .pdb/.cif file into Partner X first.", "warn"); return; }
-      const spec = (document.getElementById("slotXDomainSpec")?.value || "").trim();
+      let spec = (document.getElementById("slotXDomainSpec")?.value || "").trim();
+      const chainsX = STUDIO_SLOT_PARSED.X || {};
+      const pickEl = document.getElementById("slotXChainPick");
+      let cid = (pickEl && pickEl.value && chainsX[pickEl.value]) ? pickEl.value : Object.keys(chainsX)[0];
+      if (!cid || !chainsX[cid] || !["PROTEIN","NUCLEIC"].includes(chainsX[cid][0]?.entityType)) {
+        const polyIds = Object.keys(chainsX).filter(c => chainsX[c]?.length >= 10 && ["PROTEIN","NUCLEIC"].includes(chainsX[c][0]?.entityType));
+        polyIds.sort((a, b) => chainsX[b].length - chainsX[a].length);
+        cid = polyIds[0] || cid;
+      }
+      if (!spec && cid && chainsX[cid] && chainsX[cid].length >= 10) {
+        const rlist = chainsX[cid];
+        const nTot = rlist.length;
+        let mid = Math.floor(nTot / 2);
+        if (nTot >= 40) {
+          const loC = Math.max(15, Math.floor(nTot / 4)), hiC = Math.min(nTot - 15, Math.floor(3 * nTot / 4));
+          const stepC = Math.max(1, Math.floor((hiC - loC) / 25));
+          let bestCross = 1e9;
+          for (let cut = loC; cut <= hiC; cut += stepC) {
+            let cross = 0;
+            for (let ii = Math.max(0, cut - 35); ii < cut; ii++) {
+              const ci = rlist[ii].centroid;
+              for (let jj = cut; jj < Math.min(nTot, cut + 35); jj++) {
+                if (dist3(ci, rlist[jj].centroid) <= 8.0) cross++;
+              }
+            }
+            if (cross < bestCross) { bestCross = cross; mid = cut; }
+          }
+        }
+        spec = `${cid}:${rlist[0].resSeq}-${rlist[mid - 1].resSeq},${rlist[mid].resSeq}-${rlist[nTot - 1].resSeq}`;
+        const domIn = document.getElementById("slotXDomainSpec");
+        if (domIn) domIn.value = spec;
+        showToast(`Auto-detected domain trough on Chain ${cid}: ${spec}`);
+      } else if (spec && !spec.includes(":") && cid) {
+        spec = `${cid}:${spec}`;
+      }
       const splitBox = document.getElementById("splitChainInput");
       if (splitBox) splitBox.value = spec;
+      const pgBox = document.getElementById("partnerGroupInput");
+      if (pgBox) pgBox.value = "";
+      updateParamSummaryLabel(false);
       switchWorkspaceTab("auditor");
       await handleFileSelect([entry.file]);
     }
@@ -5266,6 +5499,7 @@
         if (ligS.anionicHint && !hasIonZ) optTips.push("Neutralize anionic acid/phosphate groups OR add Mg²⁺ via '+ Add Component (Z)' to test metal-bridged binding.");
         if ((ligS.heavyHalogens || 0) === 0) optTips.push("Test a Cl or Br substituent directed toward a nucleobase or phosphate oxygen for a directional σ-hole halogen bond.");
       } else if ((e0.type === "protein" && isNuc1) || (e1.type === "protein" && isNuc0)) {
+        const naLbl = (e0.type === "dna" || e1.type === "dna") ? "DNA" : "RNA";
         const pE = e0.type === "protein" ? e0 : e1, pS = statsMap[pE.slot];
         const nE = isNuc0 ? e0 : e1, nS = statsMap[nE.slot];
         const topM = nS.motifs[0];
@@ -5280,7 +5514,7 @@
           siteRows.push([`${pE.name}: ${pShort} [${pS.has3DSurface ? "3D Exposed" : "1D"}]`, `${nE.name}: nt ${m.start}–${m.end} (${m.type})`, "Arg/Lys phosphate salt bridges + Phe/Tyr/Trp base π-stacking", idx === 0 ? "Primary Site (#1)" : "Secondary Site (#2)"]);
         });
         if (pS.basicPatches === 0) optTips.push(`Protein lacks a dense R/K patch — introducing Arg/Lys substitutions near aa ${pS.patches.bestBasic.start}–${pS.patches.bestBasic.end} strengthens RNA phosphate capture.`);
-        if (pS.q72 < -4 && !hasIonZ) optTips.push("Net negative protein charge repels RNA — add Mg²⁺/Zn²⁺ in Slot Z to test cation-bridged recognition.");
+        if (pS.q72 < -4 && !hasIonZ) optTips.push(`Net negative protein charge repels ${naLbl} — add Mg²⁺/Zn²⁺ in Slot Z to test cation-bridged recognition.`);
         if (pS.aromPct < 6) optTips.push("Position Phe/Tyr/Trp adjacent to basic Arg/Lys residues to add base-specific π-stacking.");
       } else if (isNuc0 && isNuc1) {
         const dup = findBestDuplexSpan(e0.seq, e1.seq);

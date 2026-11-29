@@ -20,3 +20,11 @@
 ## Pending Phase 2 Tracks (Resume ONLY After Basics Sanity Suite Passes 100%)
 - **Track 3A:** High-resolution Protein-Ligand benchmark (N=285) + 8 multi-chain non-glue controls.
 - **Track 4:** AlphaFold 3 Decoy & IDR-Rescue AUROC benchmark (`UIS` & `LIS` vs raw `ipTM`).
+
+## Universal Hardening Completed (Pre-Track 3A Release)
+- Fixed all 28 adversarial audit items + 6 polish items + 12 real-PDB multi-modal items across `unippi_cli.py` and `index.html`.
+- Added Multi-Chain Partner Grouping (`--partner-groups H+L:A`, verified 100% parity on `1DQJ A+B:C`).
+- Added Automatic Nucleic Duplex Unit Detection (verified 100% parity on `1TUP B-E+F` ABOVE vs crystal-packing `A/C` BELOW).
+- Upgraded metal coordination to continuous HSAB + bond-valence + angular-geometry physics (`Q_metal` normalized by `4.8` transition / `3.6` alkaline-earth; 7/7 distinct Zn2+ sites across `1TUP`+`7DIY`, `5ZC9` Mg2+ bridge preserved).
+- Removed multi-chain zero-contact ghost rows (`7DIY`: 7 -> 6 real pairs; `51/51` CLI <-> Browser parity, `57/57` exact Master CSV columns).
+- Shifted `sigma_aff` floor to `(-dG - 3.0)/10.0` (Track 1/2 `dG` metrics unchanged; `UIS` recall improved, decoy specificity to be audited in Track 4).
