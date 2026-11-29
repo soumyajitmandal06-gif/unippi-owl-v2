@@ -2205,7 +2205,8 @@ def process_structure_file(
     cutoff_a: float = 5.5,
     proline_penalty: float = 0.0,
     custom_mutations: Optional[List[str]] = None,
-    split_chain: Optional[str] = None
+    split_chain: Optional[str] = None,
+    partner_groups: Optional[str] = None
 ) -> List[Dict]:
     ext = os.path.splitext(filepath)[1].lower()
     if ext in (".cif", ".mmcif"):
@@ -2274,6 +2275,36 @@ def process_structure_file(
     chain_ids = list(chains.keys())
     is_binary_complex = (len(chain_ids) == 2)
     results: List[Dict] = []
+
+    if partner_groups and ":" in partner_groups:
+        g1_raw, g2_raw = partner_groups.split(":", 1)
+        g1_ids = [c.strip() for c in g1_raw.split("+") if c.strip() and c.strip() in chains]
+        g2_ids = [c.strip() for c in g2_raw.split("+") if c.strip() and c.strip() in chains]
+        if g1_ids and g2_ids and not (set(g1_ids) & set(g2_ids)):
+            comp_id_1 = "+".join(g1_ids)
+            comp_id_2 = "+".join(g2_ids)
+            res_1 = [r for c in g1_ids for r in chains[c]]
+            res_2 = [r for c in g2_ids for r in chains[c]]
+            sasa_f1 = sasa_free_by_chain[g1_ids[0]] if len(g1_ids) == 1 else compute_residue_sasa(res_1)
+            sasa_f2 = sasa_free_by_chain[g2_ids[0]] if len(g2_ids) == 1 else compute_residue_sasa(res_2)
+            sasa_grp = compute_residue_sasa(res_1 + res_2)
+            grp_pair = analyze_interface_pair(
+                comp_id_1, comp_id_2, res_1, res_2, res_to_global_idx,
+                mode, conf_data, sasa_grp, sasa_f1, sasa_f2,
+                chain_remap=chain_remap,
+                temp_k=temp_k, lambda_pae=lambda_pae, ionic_mM=ionic_mM, ph_val=ph_val,
+                cutoff_a=cutoff_a, proline_penalty=proline_penalty,
+                force_report_if_empty=True,
+                custom_mutations=custom_mutations
+            )
+            if grp_pair:
+                grp_pair["complex_id"] = stem
+                grp_pair["source_file"] = os.path.basename(filepath)
+                results.append(grp_pair)
+            return results
+        else:
+            import sys as _sys_pg
+            print(f"[WARN] --partner-groups '{partner_groups}' did not match disjoint chains in {stem} (available: {chain_ids}); running standard pairs.", file=_sys_pg.stderr)
 
     for i in range(len(chain_ids)):
         for j in range(i + 1, len(chain_ids)):
@@ -2540,6 +2571,7 @@ def main():
     parser.add_argument("--proline-penalty", type=float, default=0.0, help="Optional kcal/mol penalty per strained helical Proline (default: 0.0, diagnostic warning only)")
     parser.add_argument("--mutate", type=str, default="", help="Comma-separated custom mutations (e.g. A:LEU5PRO,A:GLU1LYS)")
     parser.add_argument("--split-chain", type=str, default=None, help="Split one chain into 2 domains (e.g. A:1-236,237-406 or A:236)")
+    parser.add_argument("--partner-groups", "--group", type=str, default=None, help="Score custom multi-chain partner groups (e.g. H+L:A or A+B:C+D)")
     parser.add_argument("--diff-b", type=str, default=None, help="Second structure/.zip/folder (Condition B) for Welch t-test, Hedges' g & Contact Rewiring diff")
     parser.add_argument("--generate-demo", type=str, metavar="DEMO_DIR", help="Generate 6-complex benchmark demo suite")
     args = parser.parse_args()
@@ -2566,7 +2598,8 @@ def main():
                 temp_k=args.temp, lambda_pae=args.lambda_pae,
                 ionic_mM=args.ionic_strength, ph_val=args.ph,
                 cutoff_a=args.cutoff, proline_penalty=args.proline_penalty,
-                custom_mutations=custom_mut_list, split_chain=args.split_chain
+                custom_mutations=custom_mut_list, split_chain=args.split_chain,
+                partner_groups=args.partner_groups
             )
             all_records.extend(recs)
     finally:
@@ -2586,7 +2619,7 @@ def main():
         "disulfides", "steric_clashes", "helical_prolines", "proline_warning", "f_apolar",
         "elec_density_1000A2", "mean_w_intf", "lig_burial_pct", "pocket_quality",
         "rna_specificity_idx", "ternary_partners", "cooperativity_balance",
-        "top_hotspot", "top_hotspot_score"
+        "top_hotspot", "top_hotspot_score", "incomplete_atoms_warning"
     ]
     csv_path = os.path.join(args.output, "master_interaction_ranking.csv")
     with open(csv_path, "w", encoding="utf-8") as f:

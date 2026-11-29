@@ -759,6 +759,15 @@
       z-index: 9999;
     }
     #unippiToast.show { opacity: 1; transform: translateY(0); }
+    #unippiToast.toast-warn { background: #92400e; color: #fffbeb; }
+    #unippiToast.toast-error { background: #9f1239; color: #fff1f2; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: auto; }
+    .wrap-table td, .wrap-table th { white-space: normal; word-break: break-word; line-height: 1.45; }
+    #leaderboardTable th, #leaderboardTable td { padding: 7px 8px; font-size: 11.5px; }
+    #leaderboardTable th:nth-child(1), #leaderboardTable td:nth-child(1) { position: sticky; left: 0; z-index: 3; background: var(--bg-soft); }
+    #leaderboardTable th:nth-child(2), #leaderboardTable td:nth-child(2) { position: sticky; left: 42px; z-index: 3; background: var(--bg-card); box-shadow: 2px 0 4px rgba(15,23,42,0.06); }
+    #leaderboardTable thead th:nth-child(1), #leaderboardTable thead th:nth-child(2) { z-index: 5; background: var(--bg-soft); }
+    .scroll-hint { font-size: 11.5px; color: var(--text-light); margin-bottom: 6px; }
   </style>
 </head>
 <body>
@@ -772,7 +781,7 @@
 
   <header class="resource-nav">
     <div class="resource-nav-inner">
-      <a class="wordmark" href="#top" onclick="switchWorkspaceTab('auditor')"><strong>UniPPI-OWL</strong><span>v1.0</span></a>
+      <a class="wordmark" href="#top" onclick="switchWorkspaceTab('auditor')"><strong>UniPPI-OWL v2</strong><span>Model v1.0</span></a>
       <nav class="resource-links" aria-label="UniPPI-OWL">
         <a href="#top" data-nav="auditor" class="active" onclick="switchWorkspaceTab('auditor', true); return false;">3D Auditor</a>
         <a href="#top" data-nav="studio" onclick="switchWorkspaceTab('studio', true); return false;">X vs. Y Studio</a>
@@ -841,7 +850,7 @@
           <button class="btn btn-secondary btn-sm" type="button" onclick="downloadActiveRawAF3Pair()">Download Sample .CIF + .JSON</button>
         </div>
         <div style="display:flex; justify-content:center; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-          <input type="text" id="tab1PdbIdInput" placeholder="Or fetch 3D RCSB PDB ID directly (e.g. 1YCR, 5ZC9, 1URN)" style="padding:6px 10px; border:1px solid var(--border-strong); border-radius:6px; font-family:var(--font-mono); font-size:12px; width:330px; background:#fff;">
+          <input type="text" id="tab1PdbIdInput" placeholder="RCSB PDB ID (e.g. 1YCR, 5ZC9, 1URN)" style="padding:6px 10px; border:1px solid var(--border-strong); border-radius:6px; font-family:var(--font-mono); font-size:12px; width:280px; max-width:100%; background:#fff;">
           <button class="btn btn-secondary btn-sm" type="button" onclick="fetchRcsbIntoTab1()">Fetch &amp; Audit 3D PDB</button>
         </div>
         <div id="batchFileQueueWrap" style="text-align:left; background:#ffffff; border:1px solid var(--border); border-radius:6px; padding:9px 12px; font-family:var(--font-mono); font-size:11.5px; max-height:130px; overflow-y:auto;">
@@ -857,32 +866,35 @@
             <option value="score">Score only — UIS, ΔG &amp; threshold call</option>
           </select>
         </label>
-        <span class="param-summary-pill" id="paramSummaryText">Physics: 5.5 Å · 298.15 K · pH 7.2 · 150 mM NaCl · λ=8.0 Å</span>
+        <span class="param-summary-pill" id="paramSummaryText">Physics Core: 5.5 Å (Locked) · Display: 5.5 Å · 298.15 K · pH 7.2 · 150 mM NaCl · λ=8.0 Å</span>
       </div>
 
       <details class="param-accordion">
         <summary><span>Biophysical Conditions, Intra-Chain Domain Split &amp; Docking Merge</span></summary>
         <div class="param-bar">
           <label>Contact Display Cutoff d<sub>min</sub> (Å; physics 5.5 Å)
-            <input type="number" id="cutoffInput" value="5.5" step="0.5" min="3.5" max="8.0" onchange="updateParamSummaryLabel(); recomputeActiveSuite()">
+            <input type="number" id="cutoffInput" value="5.5" step="0.5" min="3.5" max="8.0" onchange="updateParamSummaryLabel(true); recomputeActiveSuite()">
           </label>
-          <label>Temperature (Kelvin)
-            <input type="number" id="tempInput" value="298.15" step="0.5" min="270" max="350" onchange="updateParamSummaryLabel(); recomputeActiveSuite()">
+          <label>Temperature (K; scales K<sub>d</sub> = exp(ΔG/RT))
+            <input type="number" id="tempInput" value="298.15" step="0.5" min="270" max="350" onchange="updateParamSummaryLabel(true); recomputeActiveSuite()">
           </label>
-          <label>PAE Decay Constant λ<sub>PAE</sub> (Å)
-            <input type="number" id="lambdaInput" value="8.0" step="0.5" min="2.0" max="25.0" onchange="updateParamSummaryLabel(); recomputeActiveSuite()">
+          <label>PAE Decay λ<sub>PAE</sub> (Å; active for PAE &gt; 3.5 Å)
+            <input type="number" id="lambdaInput" value="8.0" step="0.5" min="2.0" max="25.0" onchange="updateParamSummaryLabel(true); recomputeActiveSuite()">
           </label>
           <label>Solution pH (4.0–9.5)
-            <input type="number" id="phInput" value="7.2" step="0.1" min="4.0" max="9.5" onchange="updateParamSummaryLabel(); recomputeActiveSuite()">
+            <input type="number" id="phInput" value="7.2" step="0.1" min="4.0" max="9.5" onchange="updateParamSummaryLabel(true); recomputeActiveSuite()">
           </label>
           <label>Ionic Strength (mM NaCl)
-            <input type="number" id="ionicInput" value="150" step="10" min="10" max="1000" onchange="updateParamSummaryLabel(); recomputeActiveSuite()">
+            <input type="number" id="ionicInput" value="150" step="10" min="10" max="1000" onchange="updateParamSummaryLabel(true); recomputeActiveSuite()">
           </label>
           <label>Helical Proline Penalty (kcal/mol)
-            <input type="number" id="prolinePenaltyInput" value="0.0" step="0.5" min="0.0" max="3.0" onchange="updateParamSummaryLabel(); recomputeActiveSuite()">
+            <input type="number" id="prolinePenaltyInput" value="0.0" step="0.5" min="0.0" max="3.0" onchange="updateParamSummaryLabel(true); recomputeActiveSuite()">
           </label>
           <label>Intra-Chain Domain Split (Optional)
-            <input type="text" id="splitChainInput" placeholder="e.g. A:1-236,237-406" onchange="updateParamSummaryLabel(); recomputeActiveSuite()">
+            <input type="text" id="splitChainInput" placeholder="e.g. A:1-236,237-406" onchange="updateParamSummaryLabel(true); recomputeActiveSuite()">
+          </label>
+          <label>Multi-Chain Partner Grouping (Optional)
+            <input type="text" id="partnerGroupInput" placeholder="e.g. H+L:A or A+B:C+D" onchange="updateParamSummaryLabel(true); recomputeActiveSuite()">
           </label>
           <label style="justify-content:center;">Multi-File Docking Mode
             <span style="display:flex; align-items:center; gap:6px; font-weight:600; color:var(--text-main); padding:6px 0;">
@@ -922,6 +934,7 @@
 
       <div id="ensembleSummaryBanner" style="display:none; background:var(--primary-soft); border:1px solid #bae6fd; border-left:4px solid var(--primary); padding:10px 14px; border-radius:6px; margin-bottom:12px; font-family:var(--font-mono); font-size:12.5px;"></div>
       <div id="ternaryAuditBanner" style="display:none; background:#faf5ff; border:1px solid #d8b4fe; border-left:4px solid #9333ea; padding:10px 14px; border-radius:6px; margin-bottom:12px; font-family:var(--font-mono); font-size:12px; color:#3b0764;"></div>
+      <div class="scroll-hint">Tip: Rank &amp; Complex ID stay pinned while scrolling horizontally across all 20 biophysical columns.</div>
       <div class="table-wrap">
         <table id="leaderboardTable">
           <thead>
@@ -959,7 +972,7 @@
           <div class="section-kicker">Selected Interface Deep-Dive</div>
           <h2 id="activeComplexTitle">Complex Result</h2>
         </div>
-        <span id="activeShaBadge" style="font-family:var(--font-mono); font-size:12px; background:var(--bg-subtle); padding:5px 10px; border-radius:6px; border:1px solid var(--border);">SHA-256: —</span>
+        <span id="activeShaBadge" style="font-family:var(--font-mono); font-size:12px; background:var(--bg-subtle); padding:5px 10px; border-radius:6px; border:1px solid var(--border);">Seq SHA-256: —</span>
       </div>
 
       <div class="meta-strip">
@@ -993,7 +1006,7 @@
       </div>
 
       <div class="table-wrap">
-        <table>
+        <table class="wrap-table">
           <thead>
             <tr>
               <th>Independent Track</th>
@@ -1041,14 +1054,14 @@
                 <input type="checkbox" id="hideLowConfContactsCheck" checked onchange="renderContactInspectorTable(ALL_RESULTS[ACTIVE_INDEX])">
                 Ordered only (w ≥ 0.25)
               </label>
-              <input type="text" id="contactFilterInput" placeholder="Filter (PHE, PI, CAT, 2OH, XB, MET)..." style="padding:6px 10px; font-size:12px; border:1px solid var(--border-strong); border-radius:6px; font-family:var(--font-mono); width:185px; background:#fff;" oninput="renderContactInspectorTable(ALL_RESULTS[ACTIVE_INDEX])">
+              <input type="text" id="contactFilterInput" placeholder="Filter (PHE, SB, PI, XB, MET)" style="padding:6px 10px; font-size:12px; border:1px solid var(--border-strong); border-radius:6px; font-family:var(--font-mono); width:220px; max-width:100%; background:#fff;" oninput="renderContactInspectorTable(ALL_RESULTS[ACTIVE_INDEX])">
             </div>
           </div>
           <p style="font-size:12px; color:var(--text-muted);">
             Every heavy-atom inter-chain contact pair (d<sub>min</sub> ≤ cutoff) is listed below with its minimum atomic distance, local cross-chain PAE, confidence weight w<sub>i,j</sub>, and interaction channel counts.
           </p>
           <div class="table-wrap" style="max-height:365px; overflow-y:auto; background:#ffffff;">
-            <table>
+            <table class="wrap-table">
               <thead>
                 <tr>
                   <th id="contactColA">Chain A Res</th>
@@ -1255,7 +1268,7 @@
           </div>
           <div style="display:flex; gap:7px; flex-wrap:wrap; margin-bottom:10px;">
             <button class="btn btn-secondary btn-sm" onclick="exportStudioJob('boltz')">Download Boltz .YAML</button>
-            <button class="btn btn-secondary btn-sm" onclick="exportStudioJob('af3')">Download AF3 .JSON</button>
+            <button id="btnExportAf3Json" class="btn btn-secondary btn-sm" onclick="exportStudioJob('af3')">Download AF3 .JSON</button>
             <button class="btn btn-secondary btn-sm" onclick="exportStudioJob('chai')">Download Chai-1 .FASTA</button>
             <button class="btn btn-secondary btn-sm" onclick="exportStudioJob('colab')">Download Runner (.sh)</button>
             <button class="btn btn-secondary btn-sm" onclick="copyColabCell()">Copy Colab Cell</button>
@@ -1332,6 +1345,7 @@
               <tbody id="diffStatsBody"></tbody>
             </table>
           </div>
+          <div id="diffStatsFootnote" style="font-size:11.5px; color:var(--text-muted); margin:-10px 0 14px 2px;">Statistical note: Two-tailed Welch's <em>t</em>-test is used when variance &gt; 0; when both ensembles have zero variance (SD = 0) with distinct means, an exact two-tailed permutation <em>p</em>-value (marked <code>perm</code>) is reported instead because Welch's <em>t</em> is undefined at SE = 0.</div>
           <h3 style="font-size:14.5px; margin-bottom:8px; color:var(--primary);">Atomic Contact Rewiring Audit (Occupancy Shift Across Ensembles)</h3>
           <div class="table-wrap" style="max-height:360px; overflow-y:auto;">
             <table>
@@ -1392,7 +1406,8 @@
             <div><span>Track 1 · Global Topology</span><strong>ipTM · Interface pLDDT · % Disordered</strong><small>Whole-chain structural confidence and flanking disorder fraction.</small></div>
             <div><span>Track 2 · Local Coherence</span><strong>LIS (PAE ≤ 12 Å) · pDockQ<sub>PAE</sub></strong><small>Evaluates interface-only PAE coherence immune to disordered tails.</small></div>
             <div><span>Track 3 · Solvation &amp; Contacts</span><strong>ΔG<sub>uni</sub> · wBSA · 9-Ch Atomic Map</strong><small>Enthalpy–entropy compensated solvation plus SB, HB, HP, π, Cat-π, XB &amp; Metals.</small></div>
-            <div><span>Track 4 · Integrity &amp; Provenance</span><strong>Proline Kinks · Clashes · SHA-256</strong><small>Covalent adduct separation, steric audit, and deterministic sequence fingerprint.</small></div>
+            <div><span>Track 4 · Integrity &amp; Kinks</span><strong>Proline Kinks · Covalent · Clashes</strong><small>Covalent adduct separation, steric clash check, and backbone completeness guard.</small></div>
+            <div><span>Track 5 · Loci &amp; Sequence</span><strong>Chain Lengths · Loci · Seq SHA-256</strong><small>Parsed polymer lengths, ordered binding residue intervals, and sequence hash.</small></div>
           </div>
         </div>
       </section>
@@ -1438,7 +1453,7 @@
           <div class="scope-box">
             <strong>Software Citation:</strong>
             <p style="margin-top:6px; color:var(--text-muted); font-size:13px;">Mandal, S. (2026). <em>UniPPI-OWL: Universal Multi-Modal Structure-to-Affinity &amp; Atomic Interface Auditing Resource</em> (Version 1.0). Department of Biochemistry, Central University of Rajasthan.</p>
-            <button class="btn btn-secondary btn-sm" style="margin-top:10px;" type="button" onclick="copyUniPPICitation()">Copy BibTeX Citation</button>
+            <button class="btn btn-secondary btn-sm" style="margin-top:10px;" type="button" onclick="copyUniPPICitation(this)">Copy BibTeX Citation</button>
           </div>
           <div class="scope-box">
             <strong>License &amp; Provenance:</strong>
@@ -1452,7 +1467,7 @@
   <footer>
     <div class="footer-layout">
       <div>
-        <div style="font-size:15px; color:var(--text-main);"><strong>UniPPI-OWL</strong> <span style="font-family:var(--font-mono); font-size:11.5px; color:var(--primary);">v1.0</span></div>
+        <div style="font-size:15px; color:var(--text-main);"><strong>UniPPI-OWL v2</strong> <span style="font-family:var(--font-mono); font-size:11.5px; color:var(--primary);">Physics Model UniPPI-v1.0</span></div>
         <div style="margin-top:2px;">Universal Multi-Modal Biomolecular Affinity, Ternary Glue &amp; Ensemble Diff Resource</div>
         <div>Architected by <strong>Soumyajit Mandal</strong> · Department of Biochemistry, Central University of Rajasthan, India</div>
         <div class="footer-sep"></div>
@@ -1461,7 +1476,8 @@
       <div>
         <div class="footer-col-title">Frozen Resource Specification</div>
         <div style="font-family:var(--font-mono); font-size:12px; display:grid; gap:3px;">
-          <div>Scientific Model: <code>UniPPI-v1.0</code></div>
+          <div>Platform / Repo: <code>UniPPI-OWL v2</code></div>
+          <div>Frozen Physics Model: <code>UniPPI-v1.0</code></div>
           <div>Decision Threshold: <code>UIS = 0.5000</code> (High: <code>0.6500</code>)</div>
           <div>Physics Core Cutoff: <code>5.5 Å</code> (Locked)</div>
           <div>Execution: <code>100% Local RAM / Offline CLI</code></div>
@@ -1806,6 +1822,171 @@
       TRP: new Set(["CG","CD1","CD2","NE1","CE2","CE3","CZ2","CZ3","CH2"]),
       HIS: new Set(["CG","ND1","CD2","CE1","NE2"])
     };
+
+
+    const CCD_TO_SMILES = {
+      ATP: "Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)(O)OP(=O)(O)OP(=O)(O)O)[C@@H](O)[C@H]1O",
+      ADP: "Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)(O)OP(=O)(O)O)[C@@H](O)[C@H]1O",
+      AMP: "Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)(O)O)[C@@H](O)[C@H]1O",
+      ANP: "Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)(O)OP(=O)(O)NP(=O)(O)O)[C@@H](O)[C@H]1O",
+      GTP: "Nc1nc2c(ncn2[C@@H]2O[C@H](COP(=O)(O)OP(=O)(O)OP(=O)(O)O)[C@@H](O)[C@H]2O)c(=O)[nH]1",
+      GDP: "Nc1nc2c(ncn2[C@@H]2O[C@H](COP(=O)(O)OP(=O)(O)O)[C@@H](O)[C@H]2O)c(=O)[nH]1",
+      GNP: "Nc1nc2c(ncn2[C@@H]2O[C@H](COP(=O)(O)OP(=O)(O)NP(=O)(O)O)[C@@H](O)[C@H]2O)c(=O)[nH]1",
+      SAM: "C[S+](CC[C@H](N)C(=O)[O-])C[C@H]1O[C@@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1O",
+      SAH: "Nc1ncnc2c1ncn2[C@@H]1O[C@H](CSCC[C@H](N)C(=O)O)[C@@H](O)[C@H]1O",
+      CIT: "O=C(O)CC(O)(CC(=O)O)C(=O)O",
+      FAD: "Cc1cc2nc3c(=O)[nH]c(=O)nc-3n(C[C@H](O)[C@H](O)[C@H](O)COP(=O)(O)OP(=O)(O)OC[C@H]3O[C@@H](n4cnc5c(N)ncnc54)[C@H](O)[C@@H]3O)c2cc1C",
+      NAD: "NC(=O)c1ccc[n+]([C@@H]2O[C@H](COP(=O)([O-])OP(=O)(O)OC[C@H]3O[C@@H](n4cnc5c(N)ncnc54)[C@H](O)[C@@H]3O)[C@@H](O)[C@H]2O)c1",
+      NAP: "NC(=O)c1ccc[n+]([C@@H]2O[C@H](COP(=O)([O-])OP(=O)(O)OC[C@H]3O[C@@H](n4cnc5c(N)ncnc54)[C@H](OP(=O)(O)O)[C@@H]3O)[C@@H](O)[C@H]2O)c1"
+    };
+
+    function getValidatedPhysicsParams(notify=false) {
+      const readNum = (id, defVal, lo, hi, label) => {
+        if (typeof document === "undefined") return defVal;
+        const el = document.getElementById(id);
+        if (!el) return defVal;
+        const rawStr = String(el.value ?? "").trim();
+        if (rawStr === "") return defVal;
+        const raw = parseFloat(rawStr);
+        if (Number.isNaN(raw)) {
+          el.value = String(defVal);
+          if (notify) showToast(`Invalid ${label} '${rawStr}'; reset to ${defVal}.`, "warn");
+          return defVal;
+        }
+        if (raw < lo || raw > hi) {
+          const clamped = clamp(raw, lo, hi);
+          el.value = String(clamped);
+          if (notify) showToast(`${label} ${raw} is outside valid range [${lo}–${hi}]; clamped to ${clamped}.`, "warn");
+          return clamped;
+        }
+        return raw;
+      };
+      return {
+        cutoff: readNum("cutoffInput", 5.5, 3.5, 8.0, "Display cutoff (Å)"),
+        tempK: readNum("tempInput", 298.15, 270.0, 350.0, "Temperature (K)"),
+        lambdaPae: readNum("lambdaInput", 8.0, 2.0, 25.0, "PAE decay λ (Å)"),
+        phVal: readNum("phInput", 7.2, 4.0, 9.5, "Solution pH"),
+        salt_mM: readNum("ionicInput", 150.0, 10.0, 1000.0, "Ionic strength (mM NaCl)"),
+        prolinePenalty: readNum("prolinePenaltyInput", 0.0, 0.0, 3.0, "Helical Proline penalty"),
+        splitSpec: (typeof document !== "undefined" ? (document.getElementById("splitChainInput")?.value || "").trim() : ""),
+        partnerGroups: (typeof document !== "undefined" ? (document.getElementById("partnerGroupInput")?.value || "").trim() : "")
+      };
+    }
+
+    function applyDomainSplitJS(ordered, chains, splitSpec, warnLog=null) {
+      if (!splitSpec) return { ordered, chains };
+      if (!splitSpec.includes(":")) {
+        showToast(`Invalid domain split '${splitSpec}' (expected e.g. A:1-25,26-50).`, "warn");
+        return { ordered, chains };
+      }
+      const [scCidRaw, scRange] = splitSpec.split(":", 2);
+      const scCid = scCidRaw.trim();
+      if (!chains[scCid]) {
+        const msg = `Domain split chain '${scCid}' not found (available: ${Object.keys(chains).join(", ")}).`;
+        if (warnLog) warnLog.push(`<div style="color:var(--amber); font-weight:600;">[Domain Split Notice] ${msg}</div>`);
+        else showToast(msg, "warn");
+        return { ordered, chains };
+      }
+      const srcList = chains[scCid], d1 = [], d2 = [];
+      if (scRange.includes(",")) {
+        const [p1, p2] = scRange.split(",", 2);
+        const [lo1, hi1] = p1.split("-").map(x => parseInt(x.trim(), 10));
+        const [lo2, hi2] = p2.split("-").map(x => parseInt(x.trim(), 10));
+        if (!Number.isNaN(lo1) && !Number.isNaN(hi1) && !Number.isNaN(lo2) && !Number.isNaN(hi2)) {
+          for (const r of srcList) {
+            if (r.resSeq >= lo1 && r.resSeq <= hi1) d1.push(r);
+            else if (r.resSeq >= lo2 && r.resSeq <= hi2) d2.push(r);
+          }
+        }
+      } else {
+        const cutRes = parseInt(scRange.trim(), 10);
+        if (!Number.isNaN(cutRes)) {
+          for (const r of srcList) (r.resSeq <= cutRes ? d1 : d2).push(r);
+        }
+      }
+      if (d1.length && d2.length) {
+        const c1 = `${scCid}_D1`, c2 = `${scCid}_D2`;
+        for (const r of d1) { r.chainId = c1; r.key = `${c1}|${r.resSeq}|${r.ins}`; for (const a of r.atoms) a.chainId = c1; }
+        for (const r of d2) { r.chainId = c2; r.key = `${c2}|${r.resSeq}|${r.ins}`; for (const a of r.atoms) a.chainId = c2; }
+        delete chains[scCid];
+        chains[c1] = d1; chains[c2] = d2;
+        const keptSet = new Set(Object.values(chains).flat());
+        ordered = ordered.filter(r => keptSet.has(r));
+      }
+      return { ordered, chains };
+    }
+
+    function validateSmilesSyntaxJS(smiles) {
+      if (!smiles || !smiles.length) return "Empty SMILES string.";
+      if (/\s/.test(smiles)) return "SMILES cannot contain whitespace.";
+      let paren = 0, inBr = false, atomsSeen = 0;
+      const ringParity = {};
+      let i = 0, n = smiles.length;
+      while (i < n) {
+        const ch = smiles[i];
+        if (inBr) {
+          if (ch === "]") { inBr = false; atomsSeen++; i++; continue; }
+          if (ch === "[") return "Nested '[' inside bracket atom.";
+          if (!/[A-Za-z0-9@+\-*]/.test(ch)) return `Illegal character '${ch}' inside [...] atom.`;
+          i++; continue;
+        }
+        if (ch === "[") { inBr = true; i++; continue; }
+        if (ch === "]") return "Unmatched closing ']' in SMILES.";
+        if (ch === "(") { paren++; i++; continue; }
+        if (ch === ")") { paren--; if (paren < 0) return "Unmatched closing ')' in SMILES."; i++; continue; }
+        if ("-=#:/\\.".includes(ch)) { i++; continue; }
+        if (ch === "%" && i + 2 < n && /[0-9]{2}/.test(smiles.slice(i + 1, i + 3))) {
+          const rk = smiles.slice(i + 1, i + 3);
+          ringParity[rk] = (ringParity[rk] || 0) + 1;
+          i += 3; continue;
+        }
+        if (/[0-9]/.test(ch)) {
+          ringParity[ch] = (ringParity[ch] || 0) + 1;
+          i++; continue;
+        }
+        const two = smiles.slice(i, i + 2);
+        if (two === "Cl" || two === "Br") { atomsSeen++; i += 2; continue; }
+        if ("BCNOPSFIbcnops*".includes(ch)) { atomsSeen++; i++; continue; }
+        return `Invalid SMILES token '${ch}' at position ${i + 1} (valid organic atoms: B,C,N,O,P,S,F,Cl,Br,I or bracketed [..]).`;
+      }
+      if (inBr) return "Unclosed '[' bracket in SMILES.";
+      if (paren !== 0) return `Unbalanced parentheses in SMILES (${paren} unclosed '(').`;
+      const badRings = Object.entries(ringParity).filter(([, cnt]) => cnt % 2 !== 0).map(([k]) => k);
+      if (badRings.length) return `Unclosed ring closure label(s) in SMILES: ${badRings.join(", ")}.`;
+      if (atomsSeen === 0) return "No valid chemical atoms parsed in SMILES.";
+      return "";
+    }
+
+    function copyTextReliable(text, toastMsg, btnEl=null) {
+      const done = () => {
+        showToast(toastMsg || "Copied to clipboard.");
+        if (btnEl) {
+          const orig = btnEl.textContent;
+          btnEl.textContent = "Copied!";
+          setTimeout(() => { btnEl.textContent = orig; }, 1600);
+        }
+      };
+      if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => {
+          fallbackCopy(text); done();
+        });
+      } else {
+        fallbackCopy(text); done();
+      }
+    }
+    function fallbackCopy(text) {
+      if (typeof document === "undefined") return;
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch(e) {}
+      document.body.removeChild(ta);
+    }
 
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
     const dist3 = (a, b) => Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2]);
@@ -2259,11 +2440,11 @@
       };
       const unitA = getChainUnit(resA), unitB = getChainUnit(resB);
       const sha256_id = sha256Hex16([seqA, seqB].sort().join("::"));
-      const activeCutoff = clamp(parseFloat(document.getElementById("cutoffInput")?.value || "5.5") || 5.5, 3.5, 8.0);
-      const phVal = clamp(parseFloat(document.getElementById("phInput")?.value || "7.2") || 7.2, 4.0, 9.5);
-      const curSalt_mM = clamp(parseFloat(document.getElementById("ionicInput")?.value || "150") || 150.0, 10.0, 1000.0);
-      const proPenRaw = parseFloat(document.getElementById("prolinePenaltyInput")?.value ?? "0.0");
-      const prolinePenalty = Number.isNaN(proPenRaw) ? 0.0 : clamp(proPenRaw, 0.0, 3.0);
+      const _vp = getValidatedPhysicsParams(false);
+      const activeCutoff = _vp.cutoff;
+      const phVal = _vp.phVal;
+      const curSalt_mM = _vp.salt_mM;
+      const prolinePenalty = _vp.prolinePenalty;
 
       const polyB = [...resA, ...resB].filter(r => (r.entityType === "PROTEIN" || r.entityType === "NUCLEIC") && r.atoms.length).map(r => r.meanBfac);
       const bMinGlobal = polyB.length ? Math.min(...polyB) : Math.min(...[...resA, ...resB].map(r => r.meanBfac), 10.0);
@@ -2749,7 +2930,8 @@
         pdbText: toSanitizedPDBString(ordered),
         pdbChainA: (toSanitizedPDBString._lastRemap && toSanitizedPDBString._lastRemap[caId]) || (caId.includes("+") ? (toSanitizedPDBString._lastRemap?.[caId.split("+")[0]] || caId.split("+")[0]) : (caId.length > 1 ? "A" : caId)),
         pdbChainListA: caId.includes("+") ? caId.split("+").map(cid => ({ orig: cid, pdb: toSanitizedPDBString._lastRemap?.[cid] || cid.slice(0,1), unit: getChainUnit(resA.filter(r => r.chainId === cid)) })) : null,
-        pdbChainB: (toSanitizedPDBString._lastRemap && toSanitizedPDBString._lastRemap[cbId]) || (cbId.length > 1 ? "B" : cbId),
+        pdbChainB: (toSanitizedPDBString._lastRemap && toSanitizedPDBString._lastRemap[cbId]) || (cbId.includes("+") ? (toSanitizedPDBString._lastRemap?.[cbId.split("+")[0]] || cbId.split("+")[0]) : (cbId.length > 1 ? "B" : cbId)),
+        pdbChainListB: cbId.includes("+") ? cbId.split("+").map(cid => ({ orig: cid, pdb: toSanitizedPDBString._lastRemap?.[cid] || cid.slice(0,1), unit: getChainUnit(resB.filter(r => r.chainId === cid)) })) : null,
         pdbChainMap: Object.assign({}, toSanitizedPDBString._lastRemap || {}),
         sdfText: toLigandSDFString(ordered),
         paeMat: (paeMat && paeMat.length !== (resA.length + resB.length))
@@ -2774,11 +2956,22 @@
           }).join(" | ");
         })(),
         lociB: (() => {
-          const seqs = [...new Set(coreConfContacts.map(c=>c.resSeqB))].sort((a,b)=>a-b);
-          if (!seqs.length) return "None";
-          const segs = []; let s = seqs[0], p = seqs[0];
-          for (let k=1; k<seqs.length; k++) { if (seqs[k] - p > 15) { segs.push(s===p?`${s}`:`${s}–${p}`); s = seqs[k]; } p = seqs[k]; }
-          segs.push(s===p?`${s}`:`${s}–${p}`); return segs.join(", ");
+          const conf = coreConfContacts;
+          if (!conf.length) return "None";
+          const byCh = {};
+          for (const c of conf) {
+            const ch = (c.resB || "").split(":")[0] || cbId;
+            if (!byCh[ch]) byCh[ch] = new Set();
+            byCh[ch].add(c.resSeqB);
+          }
+          const chKeys = Object.keys(byCh);
+          return chKeys.map(ch => {
+            const seqs = [...byCh[ch]].sort((a,b)=>a-b);
+            const segs = []; let s = seqs[0], p = seqs[0];
+            for (let k=1; k<seqs.length; k++) { if (seqs[k] - p > 15) { segs.push(s===p?`${s}`:`${s}–${p}`); s = seqs[k]; } p = seqs[k]; }
+            segs.push(s===p?`${s}`:`${s}–${p}`);
+            return chKeys.length > 1 ? `${ch}:${segs.join(", ")}` : segs.join(", ");
+          }).join(" | ");
         })(),
         confContactCount: coreConfContacts.length, prodigyIC, pctNisAp: Number(pctNisAp.toFixed(1)), pctNisCh: Number(pctNisCh.toFixed(1)), wSb: Number(wSb.toFixed(2)), wHb: Number(wHb.toFixed(2)), wHp: Number(wHp.toFixed(2)), seqA, seqB
       };
@@ -2790,18 +2983,27 @@
 
     async function fetchRcsbIntoTab1() {
       const idIn = (document.getElementById("tab1PdbIdInput")?.value || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
-      if (idIn.length !== 4) { showToast("Enter a valid 4-character RCSB PDB ID (e.g. 1YCR, 5ZC9, 1URN)."); return; }
+      if (idIn.length !== 4) { showToast("Enter a valid 4-character RCSB PDB ID (e.g. 1YCR, 5ZC9, 1URN).", "warn"); return; }
       const qList = document.getElementById("batchFileQueueList");
       if (qList) qList.innerHTML = `<div style="color:var(--primary); font-weight:600;">Fetching ${idIn}.cif from RCSB PDB...</div>`;
+      let text = "";
       try {
         const resp = await fetch(`https://files.rcsb.org/download/${idIn}.cif`);
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const text = await resp.text();
+        text = await resp.text();
+      } catch (err) {
+        const msg = (err && err.message) ? err.message : String(err || "Network error");
+        if (qList) qList.innerHTML = `<div style="color:var(--rose); font-weight:700;">Could not fetch ${idIn}.cif (${msg}). Check internet connection or PDB ID.</div>`;
+        showToast(`Could not fetch ${idIn}.cif (${msg}).`, "error");
+        return;
+      }
+      try {
         const fileObj = new File([text], `${idIn}.cif`, { type: "text/plain" });
         await handleFileSelect([fileObj]);
         showToast(`Fetched and audited 3D structure ${idIn}.cif.`);
       } catch (err) {
-        if (qList) qList.innerHTML = `<div style="color:var(--rose); font-weight:700;">Could not fetch ${idIn}.cif (${err.message}). Check internet connection or PDB ID.</div>`;
+        console.error("Post-fetch audit error:", err);
+        showToast(`Scored ${idIn}.cif with a non-fatal display warning (see console).`, "warn");
       }
     }
 
@@ -2811,8 +3013,7 @@
       // Neutral 50-aa complementary globular heterodimer sample (100% authentic PDB atom names)
       const CHAIN_A_SEQ = "AQVINTEDGVQDYLQTYHKLADNYSITKSEAQALGFVISNGNLADTLGKS";
       const CHAIN_B_SEQ = "KKILINKGQINSIDSLHQELKKELQLPEYRGENLDVLFDTLTGWVQYPLV";
-      const tempK = parseFloat(document.getElementById("tempInput")?.value) || 298.15;
-      const lambdaPae = parseFloat(document.getElementById("lambdaInput")?.value) || 8.0;
+      const { tempK, lambdaPae } = getValidatedPhysicsParams(false);
 
       const modelConfigs = [
         { idx: 0, span: 2.94, plddt: 93.4, pae: 2.05, iptm: 0.87 },
@@ -2881,16 +3082,33 @@
         }
         const rawCifText = cifLines.join("\n");
         const { atoms } = parseStructureText(rawCifText, `${name}.cif`);
-        const { ordered, chains } = buildResidues(atoms);
-        const sasaComp = computeResidueSASA(ordered);
-        const sasaA = computeResidueSASA(chains["A"]), sasaB = computeResidueSASA(chains["B"]);
+        let { ordered, chains } = buildResidues(atoms);
+        const { splitSpec } = getValidatedPhysicsParams(false);
+        ({ ordered, chains } = applyDomainSplitJS(ordered, chains, splitSpec));
+        const cIds = Object.keys(chains);
+        const sasaCompFull = computeResidueSASA(ordered);
+        const sasaFree = {};
+        for (const cid of cIds) sasaFree[cid] = computeResidueSASA(chains[cid]);
         const resToIdx = new Map(ordered.map((r, i) => [r.key, i]));
-        const tot = ordered.length, nA = chains["A"].length;
-        const paeMat = Array.from({length: tot}, (_, r) => Array.from({length: tot}, (__, c) => r===c ? 0.8 : ((r<nA&&c<nA)||(r>=nA&&c>=nA) ? 1.8 : cfg.pae)));
-        const res = analyzePairJS(name, "A", "B", chains["A"], chains["B"], ordered, resToIdx, "MODE_A_PRED_FULL", { iptm: cfg.iptm, res_pae_matrix: paeMat }, sasaComp, sasaA, sasaB, tempK, lambdaPae);
-        res.rawStructText = rawCifText;
-        res.rawStructFormat = "cif";
-        ALL_RESULTS.push(res);
+        const tot = ordered.length;
+        const paeMat = Array.from({length: tot}, (_, r) => Array.from({length: tot}, (__, c) => {
+          if (r === c) return 0.8;
+          const oA = ordered[r].origChainId || ordered[r].chainId;
+          const oB = ordered[c].origChainId || ordered[c].chainId;
+          return (oA === oB) ? 1.8 : cfg.pae;
+        }));
+        for (let ci = 0; ci < cIds.length; ci++) {
+          for (let cj = ci + 1; cj < cIds.length; cj++) {
+            const ca = cIds[ci], cb = cIds[cj];
+            const pairSasa = (cIds.length === 2) ? sasaCompFull : computeResidueSASA([...chains[ca], ...chains[cb]]);
+            const res = analyzePairJS(name, ca, cb, chains[ca], chains[cb], ordered, resToIdx, "MODE_A_PRED_FULL", { iptm: cfg.iptm, res_pae_matrix: paeMat }, pairSasa, sasaFree[ca], sasaFree[cb], tempK, lambdaPae, cIds.length === 2);
+            if (res) {
+              res.rawStructText = rawCifText;
+              res.rawStructFormat = "cif";
+              ALL_RESULTS.push(res);
+            }
+          }
+        }
       }
 
       const qList = document.getElementById("batchFileQueueList");
@@ -2899,6 +3117,7 @@
           `<div>[${idx+1}/5] <strong>sample_globular_af3_model_${c.idx}.cif</strong> + <strong>sample_globular_af3_full_data_${c.idx}.json</strong> · Chains A(50 aa)–B(50 aa) · Status: <span style="color:var(--emerald); font-weight:700;">PAIRED &amp; EVALUATED</span></div>`
         ).join("");
       }
+      ALL_RESULTS.sort((a, b) => b.UIS - a.UIS);
       ACTIVE_INDEX = 0;
       updateUI();
     }
@@ -2907,8 +3126,7 @@
       if (!fileList || !fileList.length) return;
       LAST_UPLOADED_FILES = fileList;
       const rawFiles = Array.from(fileList);
-      const tempK = parseFloat(document.getElementById("tempInput")?.value) || 298.15;
-      const lambdaPae = parseFloat(document.getElementById("lambdaInput")?.value) || 8.0;
+      const { tempK, lambdaPae } = getValidatedPhysicsParams(false);
 
       const structEntries = [];
       const jsonParsed = [];
@@ -3008,35 +3226,8 @@
         const { atoms, meta } = parseStructureText(text, sf.name);
         if (!atoms.length) continue;
         let { ordered, chains } = buildResidues(atoms);
-        const splitSpec = (document.getElementById("splitChainInput")?.value || "").trim();
-        if (splitSpec && splitSpec.includes(":")) {
-          const [scCidRaw, scRange] = splitSpec.split(":", 2);
-          const scCid = scCidRaw.trim();
-          if (chains[scCid]) {
-            const srcList = chains[scCid], d1 = [], d2 = [];
-            if (scRange.includes(",")) {
-              const [p1, p2] = scRange.split(",", 2);
-              const [lo1, hi1] = p1.split("-").map(x => parseInt(x.trim(), 10));
-              const [lo2, hi2] = p2.split("-").map(x => parseInt(x.trim(), 10));
-              for (const r of srcList) {
-                if (r.resSeq >= lo1 && r.resSeq <= hi1) d1.push(r);
-                else if (r.resSeq >= lo2 && r.resSeq <= hi2) d2.push(r);
-              }
-            } else {
-              const cutRes = parseInt(scRange.trim(), 10);
-              for (const r of srcList) (r.resSeq <= cutRes ? d1 : d2).push(r);
-            }
-            if (d1.length && d2.length) {
-              const c1 = `${scCid}_D1`, c2 = `${scCid}_D2`;
-              for (const r of d1) { r.chainId = c1; r.key = `${c1}|${r.resSeq}|${r.ins}`; for (const a of r.atoms) a.chainId = c1; }
-              for (const r of d2) { r.chainId = c2; r.key = `${c2}|${r.resSeq}|${r.ins}`; for (const a of r.atoms) a.chainId = c2; }
-              delete chains[scCid];
-              chains[c1] = d1; chains[c2] = d2;
-              const keptSet2 = new Set(Object.values(chains).flat());
-              ordered = ordered.filter(r => keptSet2.has(r));
-            }
-          }
-        }
+        const splitSpec = getValidatedPhysicsParams(false).splitSpec;
+        ({ ordered, chains } = applyDomainSplitJS(ordered, chains, splitSpec, queueLogs));
         const cIds = Object.keys(chains);
         if (cIds.length < 2) continue;
 
@@ -3120,6 +3311,31 @@
         const isBinary = (cIds.length === 2);
         const origChainOrder = [...new Set(ordered.map(r => r.origChainId || r.chainId))];
         const fileResults = [];
+        const pgSpec = getValidatedPhysicsParams(false).partnerGroups;
+        if (pgSpec && pgSpec.includes(":")) {
+          const [g1Raw, g2Raw] = pgSpec.split(":", 2);
+          const g1Ids = g1Raw.split("+").map(s => s.trim()).filter(c => c && chains[c]);
+          const g2Ids = g2Raw.split("+").map(s => s.trim()).filter(c => c && chains[c]);
+          const overlap = g1Ids.some(c => g2Ids.includes(c));
+          if (g1Ids.length && g2Ids.length && !overlap) {
+            const compId1 = g1Ids.join("+"), compId2 = g2Ids.join("+");
+            const res1 = g1Ids.flatMap(c => chains[c]);
+            const res2 = g2Ids.flatMap(c => chains[c]);
+            const sasaF1 = g1Ids.length === 1 ? sasaFree[g1Ids[0]] : computeResidueSASA(res1);
+            const sasaF2 = g2Ids.length === 1 ? sasaFree[g2Ids[0]] : computeResidueSASA(res2);
+            const sasaGrp = computeResidueSASA([...res1, ...res2]);
+            const gRes = analyzePairJS(stem, compId1, compId2, res1, res2, ordered, resToIdx, mode, { iptm, chain_pair_iptm: chainPairIptm, orig_chain_order: origChainOrder, res_pae_matrix: paeMat }, sasaGrp, sasaF1, sasaF2, tempK, lambdaPae, true);
+            if (gRes) {
+              gRes.rawStructText = text;
+              gRes.rawStructFormat = sf.name.toLowerCase().endsWith(".pdb") ? "pdb" : "cif";
+              fileResults.push(gRes);
+              ALL_RESULTS.push(gRes);
+            }
+            continue;
+          } else {
+            queueLogs.push(`<div style="color:var(--amber); font-weight:600;">[Partner Grouping Notice] '${pgSpec}' did not match disjoint chains in ${sf.name} (available: ${cIds.join(", ")}); showing standard pairs.</div>`);
+          }
+        }
 
         for (let i = 0; i < cIds.length; i++) {
           for (let j = i + 1; j < cIds.length; j++) {
@@ -3254,7 +3470,10 @@
           const iptmSummary = fullPaeModels.length ? mSd(fullPaeModels.map(x=>x.ipTM), 3) : "N/A";
           const lisSummary = fullPaeModels.length ? mSd(fullPaeModels.map(x=>x.LIS), 3) : "N/A (Coord Mode)";
           ensBanner.style.display = "block";
-          ensBanner.innerHTML = `<strong>MULTI-MODEL ENSEMBLE SUMMARY (N = ${ALL_RESULTS.length} Models, Mean ± SD):</strong> UIS = <strong>${mSd(ALL_RESULTS.map(x=>x.UIS), 3)}</strong> · ΔG<sub>uni</sub> = <strong>${mSd(ALL_RESULTS.map(x=>x.dG_uni_kcal), 2)} kcal/mol</strong> · ipTM = <strong>${iptmSummary}</strong> · Local LIS = <strong>${lisSummary}</strong> · wBSA = <strong>${mSd(ALL_RESULTS.map(x=>x.wBSA_A2), 1)} Å²</strong> · Confident Contacts = <strong>${mSd(ALL_RESULTS.map(x=>x.confContactCount ?? (x.contacts||[]).length), 1)}</strong>`;
+          const kdsSorted = ALL_RESULTS.map(x=>x.Kd_nM).slice().sort((a,b)=>a-b);
+          const medKd = kdsSorted[Math.floor(kdsSorted.length / 2)] || 0;
+          const { tempK: ensT } = getValidatedPhysicsParams(false);
+          ensBanner.innerHTML = `<strong>MULTI-MODEL ENSEMBLE SUMMARY (N = ${ALL_RESULTS.length} Models, Mean ± SD):</strong> UIS = <strong>${mSd(ALL_RESULTS.map(x=>x.UIS), 3)}</strong> · ΔG<sub>uni</sub> = <strong>${mSd(ALL_RESULTS.map(x=>x.dG_uni_kcal), 2)} kcal/mol</strong> · Median K<sub>d</sub> (${ensT} K) = <strong>${formatKdString(medKd)}</strong> · ipTM = <strong>${iptmSummary}</strong> · Local LIS = <strong>${lisSummary}</strong> · wBSA = <strong>${mSd(ALL_RESULTS.map(x=>x.wBSA_A2), 1)} Å²</strong> · Confident Contacts = <strong>${mSd(ALL_RESULTS.map(x=>x.confContactCount ?? (x.contacts||[]).length), 1)}</strong>`;
         } else {
           ensBanner.style.display = "none";
         }
@@ -3335,7 +3554,7 @@
       const isMetUI = ["PROTEIN-METAL","RNA-METAL","DNA-METAL","LIGAND-METAL","METAL-BRIDGE"].includes(r.modality);
       document.getElementById("activeComplexTitle").textContent = `${r.complex_id} (${cAName}: ${fLenA} ${uA} ↔ ${cBName}: ${fLenB} ${uB} · ${r.modality || "PROTEIN-PROTEIN"})`;
       document.getElementById("activeModeBadge").textContent = r.mode;
-      document.getElementById("activeShaBadge").textContent = `Rank #${ACTIVE_INDEX+1} · ${r.binding_class} · SHA-256: ${r.sha256_id || "—"}`;
+      document.getElementById("activeShaBadge").textContent = `Rank #${ACTIVE_INDEX+1} · ${r.binding_class} · Seq SHA-256: ${r.sha256_id || "—"}`;
 
       const kdStr = formatKdString(r.Kd_nM);
       const callHtml = r.threshold_call === "ABOVE_THRESHOLD"
@@ -3360,14 +3579,14 @@
 
       document.getElementById("stableDescriptorsGrid").innerHTML = `
         <div class="descriptor"><span>${isNucUI ? "1. RNA/DNA Specificity Index (SSI)" : (isLigUI ? "1. Ligand Burial &amp; Pocket Quality" : (isMetUI ? "1. Metal Coordination (In / Outer-H2O)" : "1. Apolar Burial Fraction (f<sub>apolar</sub>)"))}</span><strong>${isNucUI ? `${(r.rna_specificity_idx||0).toFixed(2)} (π:${r.pi_stacking||0}, Cat-π:${r.cation_pi||0})` : (isLigUI ? `${(r.lig_burial_pct||0).toFixed(1)}% buried (Q=${(r.pocket_quality||0).toFixed(3)}, π:${r.pi_stacking||0}, XB:${r.halogen_bonds||0})` : (isMetUI ? `${r.metal_coord_bonds||0} inner / ${r.metal_outer_bonds||0} outer (Q=${(r.pocket_quality||0).toFixed(3)})` : `${r.f_apolar.toFixed(3)} (${r.hydrophobic_contacts} HP contacts)`))}</strong></div>
-        <div class="descriptor"><span>2. Electrostatic Density / 1000 Å²</span><strong>${r.elec_density_1000A2.toFixed(2)} (${r.salt_bridges} SB, ${r.h_bonds} HB${isNucUI ? ` · 2'-OH:${r.hb_2oh||0}` : ""})</strong></div>
+        <div class="descriptor"><span>2. Electrostatic Density / 1000 Å²</span><strong>${r.elec_density_1000A2.toFixed(2)} (${r.salt_bridges} SB${Math.abs((r.wSb ?? r.salt_bridges) - r.salt_bridges) > 0.25 ? ` (eff:${r.wSb.toFixed(1)})` : ''}, ${r.h_bonds} HB${isNucUI ? ` · 2'-OH:${r.hb_2oh||0}` : ""})</strong></div>
         <div class="descriptor"><span>3. Mean Joint Interface Confidence (w̄<sub>intf</sub>)</span><strong>${r.mean_w_intf.toFixed(3)} (wBSA: ${r.wBSA_A2} Å²)</strong></div>
         <div class="descriptor"><span>4. Ordered Binding Loci (w ≥ 0.25)</span><strong>${(r.lociA && r.lociA.includes(":")) ? r.lociA : `${cAName}:${r.lociA || "—"}`} ↔ ${cBName}:${r.lociB || "—"} (${nConf} pairs, ${r.intf_residues} res)</strong></div>
       `;
 
       const mathBox = document.getElementById("stepByStepMathBox");
       if (mathBox) {
-        const tempK = parseFloat(document.getElementById("tempInput")?.value) || 298.15;
+        const { tempK } = getValidatedPhysicsParams(false);
         const lambdaPae = parseFloat(document.getElementById("lambdaInput")?.value) || 8.0;
         const cutoffA = parseFloat(document.getElementById("cutoffInput")?.value) || 5.5;
         const phDisp = clamp(parseFloat(document.getElementById("phInput")?.value || "7.2") || 7.2, 4.0, 9.5);
@@ -3388,7 +3607,7 @@
             <div style="background:#fff; padding:7px 10px; border-radius:6px; border:1px solid var(--border);">
               <strong>Step 2 (IDR-Immune Confidence Weighting w<sub>i,j</sub> &amp; Local Interaction Score LIS):</strong>
               Each contact pair (i,j) is weighted by <code>w<sub>i,j</sub> = c<sub>A</sub>·c<sub>B</sub>·exp(−max(0, PAE<sub>i,j</sub> − 3.5) / ${lambdaPae})</code>.
-              Mean interface pLDDT = <strong>${r.mean_intf_pLDDT}</strong>, Mean contact PAE = <strong>${r.mode === "MODE_A_PRED_FULL" ? `${r.mean_intf_PAE_A} Å` : "N/A (Coordinate Mode)"}</strong>, Mean weight w̄<sub>intf</sub> = <strong>${r.mean_w_intf.toFixed(3)}</strong>, and cross-chain <strong>LIS (PAE ≤ 12 Å) = ${r.mode === "MODE_A_PRED_FULL" ? r.LIS.toFixed(3) : "N/A"}</strong>.
+              Mean interface pLDDT = <strong>${r.mean_intf_pLDDT}</strong>, Mean contact PAE = <strong>${r.mode === "MODE_A_PRED_FULL" ? `${r.mean_intf_PAE_A} Å` : "N/A (Coordinate Mode)"}</strong>, Mean weight w̄<sub>intf</sub> = <strong>${r.mean_w_intf.toFixed(3)}</strong>${r.mode === 'MODE_A_PRED_FULL' && r.mean_intf_PAE_A <= 3.5 ? ' (PAE ≤ 3.5 Å: zero damping; λ_PAE activates above 3.5 Å)' : ''}, and cross-chain <strong>LIS (PAE ≤ 12 Å) = ${r.mode === "MODE_A_PRED_FULL" ? r.LIS.toFixed(3) : "N/A"}</strong>.
             </div>
             <div style="background:#fff; padding:7px 10px; border-radius:6px; border:1px solid var(--border);">
               <strong>Step 3 (64-Point Shrake–Rupley SASA &amp; Ordered-Core Buried Surface Area):</strong>
@@ -3397,7 +3616,7 @@
               Confidence-weighted <strong>wBSA = w̄<sub>intf</sub> × ΔSASA = ${r.wBSA_A2} Å²</strong>.
             </div>
             <div style="background:#fff; padding:7px 10px; border-radius:6px; border:1px solid var(--border);">
-              <strong>Step 4 (Thermodynamic Free Energy Equations &amp; UIS Score at T = ${tempK} K, pH = ${phDisp.toFixed(1)}, I = ${saltDisp} mM NaCl):</strong><br>
+              <strong>Step 4 (Thermodynamic Free Energy Equations &amp; UIS Score at T = ${tempK} K, pH = ${phDisp.toFixed(1)}, I = ${saltDisp} mM NaCl${saltDisp > 500 ? ' — high-salt regime: Hofmeister salting-out competes with Debye–Hückel screening' : ''}):</strong><br>
               ${isNucUI ? `
               &bull; <code>Modality = <strong>${r.modality}</strong> &rarr; Protein–Protein PRODIGY term automatically disabled (0% weight).</code><br>
               &bull; <code>ΔG<sub>RNA</sub> (Dedicated 9-Channel ${r.modality} Model, E<sub>eff</sub>=16.5·tanh(0.72·E<sub>raw</sub>/16.5); wSB<sub>phos</sub>=${(r.wSb||0).toFixed(1)}, wHB<sub>base</sub>=${(r.wHbBase||0).toFixed(1)}, wHB<sub>2'OH</sub>=${(r.wHb2oh||0).toFixed(1)}, wHB<sub>bb</sub>=${(r.wHbBb||0).toFixed(1)}, wπ<sub>RNA</sub>=${(r.wPiRna||0).toFixed(1)}, wCatπ=${(r.wCatPi||0).toFixed(1)}, wHP=${(r.wHp||0).toFixed(1)}, wBSA=${r.wBSA_A2} Å²) = <strong>${r.dG_uni_kcal.toFixed(2)} kcal/mol</strong> &rarr; K<sub>d</sub> = <strong>${kdStr}</strong></code><br>
@@ -3463,7 +3682,7 @@
         </tr>
         <tr>
           <td><strong>5. Full Chain Lengths, Loci &amp; Sequence Fingerprint</strong></td>
-          <td>Modality = <strong>${r.modality || 'PROTEIN-PROTEIN'}</strong> · Chain ${cAName} = <strong>${fLenA} ${uA}</strong>, Chain ${cBName} = <strong>${fLenB} ${uB}</strong> · Ordered Binding Loci = <strong>${(r.lociA && r.lociA.includes(":")) ? r.lociA : `${cAName}:${r.lociA || "—"}`} &leftrightarrow; ${cBName}:${r.lociB || "—"} (${r.intf_residues} contacting res)</strong> · SHA-256 = <code>${r.sha256_id || "—"}</code></td>
+          <td>Modality = <strong>${r.modality || 'PROTEIN-PROTEIN'}</strong> · Chain ${cAName} = <strong>${fLenA} ${uA}</strong>, Chain ${cBName} = <strong>${fLenB} ${uB}</strong> · Ordered Binding Loci = <strong>${(r.lociA && r.lociA.includes(":")) ? r.lociA : `${cAName}:${r.lociA || "—"}`} &leftrightarrow; ${cBName}:${r.lociB || "—"} (${r.intf_residues} contacting res)</strong> · Seq SHA-256 = <code>${r.sha256_id || "—"}</code></td>
           <td>Reports exact parsed polypeptide sizes alongside the ordered contacting residue intervals and deterministic sequence hash.</td>
         </tr>
       `;
@@ -3473,8 +3692,8 @@
       renderContactInspectorTable(r);
       renderHotspotTable(r);
       renderPlainEnglish3DConclusion(r);
-      render3DStructure(r);
       renderSVGMaps(r);
+      render3DStructure(r);
     }
 
     function renderPlainEnglish3DConclusion(r) {
@@ -3548,16 +3767,28 @@
     }
 
     let ACTIVE_3D_SHAPES = [];
-    function render3DStructure(r) {
+    function render3DStructure(r, _attempt=0) {
       const container = document.getElementById("molViewer");
-      if (!window.$3Dmol || !r || !r.pdbText) {
-        container.innerHTML = `<div style="color:#fff; padding:20px;">3Dmol.js viewer ready.</div>`;
+      if (!container) return;
+      if (!r || !r.pdbText) {
+        container.innerHTML = `<div style="color:#cbd5e1; padding:20px; font-size:13px;">3Dmol.js viewer ready. Upload a structure to inspect contacts.</div>`;
         return;
       }
-      if (container.clientWidth === 0 || container.clientHeight === 0) return;
+      if (typeof window === "undefined" || !window.$3Dmol) {
+        container.innerHTML = `<div style="color:#fbbf24; padding:20px; font-size:13px;">3Dmol.js library did not load (offline or blocked CDN). Contact table, hotspots, and SVG maps remain fully active.</div>`;
+        return;
+      }
+      if (container.clientWidth === 0 || container.clientHeight === 0) {
+        if (_attempt < 15 && typeof requestAnimationFrame !== "undefined") {
+          requestAnimationFrame(() => setTimeout(() => render3DStructure(r, _attempt + 1), 40));
+        }
+        return;
+      }
+      try {
       container.innerHTML = "";
       ACTIVE_3D_SHAPES = [];
-      VIEWER_3D = $3Dmol.createViewer(container, { backgroundColor: "#0f172a" });
+      VIEWER_3D = window.$3Dmol.createViewer(container, { backgroundColor: "#0f172a" });
+      if (!VIEWER_3D) throw new Error("WebGL context unavailable");
       VIEWER_3D.addModel(r.pdbText, "pdb");
       const cA = r.pdbChainA || (r.chainAId && r.chainAId.length === 1 ? r.chainAId : "A");
       const cB = r.pdbChainB || (r.chainBId && r.chainBId.length === 1 ? r.chainBId : "B");
@@ -3592,7 +3823,14 @@
       } else {
         styleActiveChain(cA, colA, r.unitA || "aa");
       }
-      styleActiveChain(cB, colB, r.unitB || "aa");
+      if (r.pdbChainListB && r.pdbChainListB.length) {
+        r.pdbChainListB.forEach((item, idx) => {
+          const cCol = item.unit === "nt" ? "#f59e0b" : (idx === 0 ? "#34d399" : "#10b981");
+          styleActiveChain(item.pdb, cCol, item.unit);
+        });
+      } else {
+        styleActiveChain(cB, colB, r.unitB || "aa");
+      }
 
       if (r.contacts) {
         const chMap = r.pdbChainMap || {};
@@ -3625,6 +3863,11 @@
       VIEWER_3D.zoomTo();
       VIEWER_3D.render();
       SURFACE_SHOWN = false;
+      } catch (e3d) {
+        VIEWER_3D = null;
+        console.error("3Dmol render error:", e3d);
+        container.innerHTML = `<div style="color:#fbbf24; padding:20px; font-size:13px;">WebGL 3D rendering unavailable in this browser context (${(e3d && e3d.message) || "WebGL error"}). All biophysical scores, contacts, hotspots, and SVG charts remain fully functional.</div>`;
+      }
     }
 
     function zoomToContactPair3D(r, c) {
@@ -3649,7 +3892,10 @@
     }
 
     function reset3DCamera() {
-      if (!VIEWER_3D) return;
+      if (!VIEWER_3D) {
+        if (ALL_RESULTS[ACTIVE_INDEX]) render3DStructure(ALL_RESULTS[ACTIVE_INDEX]);
+        return;
+      }
       for (const sh of ACTIVE_3D_SHAPES) { try { VIEWER_3D.removeShape(sh); } catch(e) {} }
       ACTIVE_3D_SHAPES = [];
       VIEWER_3D.zoomTo({}, 350);
@@ -3659,7 +3905,7 @@
     function toggleSurface3D() {
       if (!VIEWER_3D) return;
       if (SURFACE_SHOWN) { VIEWER_3D.removeAllSurfaces(); SURFACE_SHOWN = false; }
-      else { VIEWER_3D.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.60, color: "white" }); SURFACE_SHOWN = true; }
+      else { VIEWER_3D.addSurface(window.$3Dmol.SurfaceType.VDW, { opacity: 0.60, color: "white" }); SURFACE_SHOWN = true; }
       VIEWER_3D.render();
     }
 
@@ -3717,7 +3963,7 @@
             : `<line x1="120" y1="35" x2="120" y2="${h-35}" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>`}
           <line x1="340" y1="35" x2="340" y2="${h-35}" stroke="#34d399" stroke-width="6" stroke-linecap="round"/>
           ${linesSvg}
-          <text x="230" y="${h-10}" text-anchor="middle" font-size="10.5" fill="#475569">Cyan: Metal/X-Bond · Red: Salt Bridge · Purple: π/Cat-π · Amber: H-Bond · Blue: Hydrophobic · Gray: vdW</text>
+          <text x="230" y="${h-8}" text-anchor="middle" font-size="8.8" fill="#475569">Cyan: Met/XB · Red: Salt Bridge · Purple: π/Cat-π · Amber: H-Bond · Blue: Apolar · Gray: vdW</text>
         </svg>
       `;
 
@@ -3766,7 +4012,7 @@
         </svg>
       `;
 
-      // Panel 3: True Shrake-Rupley Burial Profile (Chain A / B toggle + auto-zoom on >90 aa chains)
+      // Panel 3: True Shrake–Rupley Burial Profile (Chain A / B toggle + auto-zoom on >90 aa chains)
       const cw = 460, ch = 280, yBase = ch - 55, plotH = 140.0; // 0%=225, 50%=155, 100%=85
       const activeChain = BURIAL_CHAIN_IDX === 0 ? cA : cB;
       const otherChain = BURIAL_CHAIN_IDX === 0 ? cB : cA;
@@ -3903,13 +4149,18 @@
     }
 
     function buildMasterDelimited(sep) {
-      const cols = ["complex_id","chain_pair","modality","loci_a","loci_b","conf_contacts","sha256_id","mode","UIS","UIS_threshold","UIS_margin","threshold_call","binding_class","pattern_id","dG_uni_kcal","dG_prodigy_kcal","dG_phys_kcal","Kd_M","Kd_nM","ipTM","LIS","pDockQ_PAE","pDockQ_coord","mean_intf_pLDDT","mean_intf_PAE_A","BSA_A2","wBSA_A2","intf_residues","nis_total","n_cb8_contacts","salt_bridges","h_bonds","hb_base","hb_2oh","hb_backbone","hydrophobic_contacts","pi_stacking","cation_pi","halogen_bonds","metal_coord_bonds","metal_outer_bonds","covalent_bonds","disulfides","steric_clashes","helical_prolines","proline_warning","f_apolar","elec_density_1000A2","mean_w_intf","lig_burial_pct","pocket_quality","rna_specificity_idx","ternary_partners","cooperativity_balance","incomplete_atoms_warning"];
+      const cols = ["complex_id","chain_pair","modality","loci_a","loci_b","conf_contacts","sha256_id","mode","UIS","UIS_threshold","UIS_margin","threshold_call","binding_class","pattern_id","dG_uni_kcal","dG_prodigy_kcal","dG_phys_kcal","Kd_M","Kd_nM","ipTM","LIS","pDockQ_PAE","pDockQ_coord","mean_intf_pLDDT","mean_intf_PAE_A","BSA_A2","wBSA_A2","intf_residues","nis_total","n_cb8_contacts","salt_bridges","h_bonds","hb_base","hb_2oh","hb_backbone","hydrophobic_contacts","pi_stacking","cation_pi","halogen_bonds","metal_coord_bonds","metal_outer_bonds","covalent_bonds","disulfides","steric_clashes","helical_prolines","proline_warning","f_apolar","elec_density_1000A2","mean_w_intf","lig_burial_pct","pocket_quality","rna_specificity_idx","ternary_partners","cooperativity_balance","top_hotspot","top_hotspot_score","incomplete_atoms_warning"];
       const aliasMap = { loci_a: "lociA", loci_b: "lociB", conf_contacts: "confContactCount" };
       const rows = [cols.join(sep)];
       for (const r of ALL_RESULTS) {
         rows.push(cols.map(c => {
           if (c === "LIS" && r.mode !== "MODE_A_PRED_FULL") return "NA";
           if (c === "ipTM" && r.mode !== "MODE_A_PRED_FULL" && !r.hasJsonIptm) return "NA";
+          if (c === "top_hotspot" || c === "top_hotspot_score") {
+            const hs = computeHotspotList(r);
+            const hv = hs.length ? (c === "top_hotspot" ? hs[0].label.split(" ")[0] : hs[0].ddgEst.toFixed(2)) : "";
+            return sep === "," && String(hv).includes(",") ? `"${hv}"` : hv;
+          }
           const key = aliasMap[c] || c;
           const val = r[key] ?? "";
           return sep === "," && String(val).includes(",") ? `"${val}"` : val;
@@ -3929,7 +4180,7 @@
       const r = ALL_RESULTS[ACTIVE_INDEX];
       if (!r) return;
       if (r.sdfText) downloadTextFile(`${r.complex_id}_ligands.sdf`, r.sdfText);
-      else alert("No non-polymer small-molecule HETATM ligands detected in this complex.");
+      else showToast("No non-polymer small-molecule HETATM ligands detected in this complex.", "warn");
     }
 
     function downloadContactsCSV() {
@@ -3967,25 +4218,28 @@
     // =========================================================================
     // STEP 4: 3-TAB SWITCHER, UNIVERSAL X-VS-Y STUDIO & ENSEMBLE DIFF ENGINE
     // =========================================================================
-    function showToast(msg) {
+    function showToast(msg, level="info") {
       if (typeof document === "undefined") return;
       const t = document.getElementById("unippiToast");
       if (!t) return;
       t.textContent = msg;
+      t.classList.remove("toast-warn", "toast-error");
+      if (level === "warn") t.classList.add("toast-warn");
+      else if (level === "error") t.classList.add("toast-error");
       t.classList.add("show");
       clearTimeout(showToast._tm);
-      showToast._tm = setTimeout(() => t.classList.remove("show"), 2200);
+      showToast._tm = setTimeout(() => t.classList.remove("show"), 3200);
     }
 
-    function copyUniPPICitation() {
+    function copyUniPPICitation(btnEl=null) {
       const bib = `@software{mandal2026unippiowl,
   author  = {Mandal, Soumyajit},
-  title   = {{UniPPI-OWL: Universal Multi-Modal Structure-to-Affinity and Atomic Interface Auditing Resource}},
+  title   = {{UniPPI-OWL v2: Universal Multi-Modal Structure-to-Affinity and Atomic Interface Auditing Resource (Model UniPPI-v1.0)}},
   year    = {2026},
   version = {1.0},
   url     = {https://soumyajitmandal06-gif.github.io/unippi-owl-v2/}
 }`;
-      if (navigator.clipboard) navigator.clipboard.writeText(bib).then(() => showToast("BibTeX citation copied to clipboard."));
+      copyTextReliable(bib, "BibTeX citation copied to clipboard.", btnEl);
     }
 
     function switchWorkspaceTab(tab, scrollToTabs=false) {
@@ -4126,7 +4380,15 @@
 
     function syncExtraStudioComponent(id, field, val) {
       const item = EXTRA_STUDIO_COMPONENTS.find(c => c.id === id);
-      if (item) item[field] = field === "count" ? clamp(parseInt(val, 10) || 1, 1, 6) : val;
+      if (item) {
+        if (field === 'count') {
+          const rawC = parseInt(val, 10);
+          const safeC = Number.isNaN(rawC) ? 1 : clamp(rawC, 1, 6);
+          if (Number.isNaN(rawC) || rawC < 1 || rawC > 6) showToast(`Component copy count must be between 1 and 6; adjusted to ${safeC}.`, 'warn');
+          item.count = safeC;
+          renderExtraStudioComponents();
+        } else { item[field] = val; }
+      }
     }
 
     function renderExtraStudioComponents() {
@@ -4148,14 +4410,14 @@
           <input type="text" value="${c.name}" placeholder="Name (Z${idx+1})" oninput="syncExtraStudioComponent(${c.id}, 'name', this.value)">
           <input type="text" value="${c.seq}" placeholder="SMILES, CCD (ATP, RCG), ion (MG, ZN), or sequence" oninput="syncExtraStudioComponent(${c.id}, 'seq', this.value)">
           <input type="number" value="${c.count}" min="1" max="6" title="Copies" onchange="syncExtraStudioComponent(${c.id}, 'count', this.value)">
-          <button class="btn btn-secondary btn-sm" style="padding:5px 8px; color:var(--rose);" title="Remove" onclick="removeExtraStudioComponent(${c.id})">✕</button>
+          <button class="btn btn-secondary btn-sm" style="padding:5px 8px; color:var(--rose);" title="Remove component" onclick="removeExtraStudioComponent(${c.id})">&times;</button>
         </div>
       `).join("");
     }
 
     async function fetchUniprotForSlot(slot) {
       const acc = (document.getElementById(`slot${slot}PdbId`)?.value || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
-      if (acc.length < 5) { alert("Enter a valid UniProt Accession ID (e.g. P60842 for Human eIF4A1, O75385 for Human ULK1)."); return; }
+      if (acc.length < 5) { showToast("Enter a valid UniProt Accession ID (e.g. P60842 for Human eIF4A1, O75385 for Human ULK1).", "warn"); return; }
       const badge = document.getElementById(`slot${slot}Badge`);
       if (badge) badge.textContent = `Fetching ${acc}...`;
       try {
@@ -4175,7 +4437,7 @@
         updateStudioSlotUI(slot);
       } catch (err) {
         if (badge) badge.textContent = "Fetch failed";
-        alert(`Could not fetch UniProt ${acc} (${err.message}). If offline, paste the FASTA sequence directly.`);
+        showToast(`Could not fetch UniProt ${acc} (${err.message}). If offline, paste the FASTA sequence directly.`, "warn");
       }
     }
 
@@ -4223,7 +4485,7 @@
     function populateSlotFromText(slot, fname, text, fileObj=null) {
       STUDIO_SLOT_FILES[slot] = { name: fname, file: fileObj || new File([text], fname, { type: "text/plain" }), text };
       const { atoms } = parseStructureText(text, fname);
-      if (!atoms.length) { alert(`No valid atoms parsed from ${fname}`); return; }
+      if (!atoms.length) { showToast(`No valid atoms parsed from ${fname}`, "warn"); return; }
       const { chains } = buildResidues(atoms, false);
       STUDIO_SLOT_PARSED[slot] = chains;
       const pick = document.getElementById(`slot${slot}ChainPick`);
@@ -4254,7 +4516,7 @@
 
     async function fetchRcsbForSlot(slot) {
       const idIn = (document.getElementById(`slot${slot}PdbId`)?.value || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
-      if (idIn.length !== 4) { alert("Enter a valid 4-character RCSB PDB ID (e.g. 5ZC9, 4WNP, 7DIY, 1URN)."); return; }
+      if (idIn.length !== 4) { showToast("Enter a valid 4-character RCSB PDB ID (e.g. 5ZC9, 4WNP, 7DIY, 1URN).", "warn"); return; }
       const badge = document.getElementById(`slot${slot}Badge`);
       if (badge) badge.textContent = `Fetching ${idIn}...`;
       try {
@@ -4264,12 +4526,12 @@
         populateSlotFromText(slot, `${idIn}.cif`, text, null);
       } catch (err) {
         if (badge) badge.textContent = "Fetch failed";
-        alert(`Could not fetch ${idIn}.cif from RCSB (${err.message}). If offline, download ${idIn}.cif manually and click + Load Known .PDB/.CIF.`);
+        showToast(`Could not fetch ${idIn}.cif from RCSB (${err.message}). If offline, download ${idIn}.cif manually and click + Load Known .PDB/.CIF.`, "warn");
       }
     }
 
     async function mergeLoadedXYIntoTab1() {
-      if (!STUDIO_SLOT_FILES.X || !STUDIO_SLOT_FILES.Y) { alert("Load or fetch both Partner X and Partner Y structures first."); return; }
+      if (!STUDIO_SLOT_FILES.X || !STUDIO_SLOT_FILES.Y) { showToast("Load or fetch both Partner X and Partner Y structures first.", "warn"); return; }
       const chk = document.getElementById("mergeUploadedCheck");
       if (chk) chk.checked = true;
       switchWorkspaceTab("auditor");
@@ -4312,7 +4574,7 @@
 
     async function runSlotXIntraDomainNow() {
       const entry = STUDIO_SLOT_FILES.X;
-      if (!entry || !entry.file) { alert("Upload a .pdb/.cif file into Partner X first."); return; }
+      if (!entry || !entry.file) { showToast("Upload a .pdb/.cif file into Partner X first.", "warn"); return; }
       const spec = (document.getElementById("slotXDomainSpec")?.value || "").trim();
       const splitBox = document.getElementById("splitChainInput");
       if (splitBox) splitBox.value = spec;
@@ -4454,22 +4716,44 @@
         return { error: `Partner ${slotLabel}: '${compact.toUpperCase()}' looks like a 4-character RCSB PDB ID pasted into the sequence box. Paste it into the PDB/UniProt field above and click PDB (or fetch it directly in Tab 1).`, warning: "" };
       }
       if (kind === "rna" || kind === "dna") {
-        const letters = compact.toUpperCase().replace(/[^A-Z]/g, "");
-        const bad = [...new Set(Array.from(letters).filter(ch => !"ACGTUN".includes(ch)))];
-        if (bad.length > 0) {
-          return { error: `Partner ${slotLabel} is set to ${kind.toUpperCase()}, but the pasted sequence contains non-nucleic amino-acid letter(s) (${bad.slice(0,8).join(", ")}). Switch Partner ${slotLabel} type to Protein (aa sequence) and re-run.`, warning: "" };
+        if (/[^A-Za-z]/.test(compact)) {
+          return { error: `Partner ${slotLabel} (${kind.toUpperCase()}) contains illegal digits or punctuation characters. Enter only A/C/G/U/T nucleotides.`, warning: "" };
         }
+        const up = compact.toUpperCase();
+        const bad = [...new Set(Array.from(up).filter(ch => !"ACGTU".includes(ch)))];
+        if (bad.length > 0) {
+          return { error: `Partner ${slotLabel} is set to ${kind.toUpperCase()}, but contains non-nucleic letter(s) (${bad.slice(0,8).join(", ")}). Switch Partner ${slotLabel} type to Protein (aa sequence) if this is a protein.`, warning: "" };
+        }
+        if (up.length < 3) return { error: `Partner ${slotLabel} (${kind.toUpperCase()}) is too short (${up.length} nt; minimum 3 nt).`, warning: "" };
       } else if (kind === "protein") {
-        const letters = compact.toUpperCase().replace(/[^A-Z]/g, "");
-        if (letters.length >= 10) {
-          const nucFrac = Array.from(letters).filter(ch => "ACGTU".includes(ch)).length / letters.length;
-          if (letters.includes("U") || nucFrac >= 0.95) {
-            return { error: "", warning: `Partner ${slotLabel} is set to Protein, but ${(nucFrac*100).toFixed(0)}% of letters are A/C/G/T/U (nucleic alphabet). Verify whether Partner ${slotLabel} should be set to RNA or DNA.` };
+        if (/[^A-Za-z]/.test(compact)) {
+          return { error: `Partner ${slotLabel} (Protein) contains invalid digits or symbols. Enter only the 20 standard amino acids (ACDEFGHIKLMNPQRSTVWY).`, warning: "" };
+        }
+        const up = compact.toUpperCase();
+        const badAa = [...new Set(Array.from(up).filter(ch => !"ACDEFGHIKLMNPQRSTVWY".includes(ch)))];
+        if (badAa.length > 0) {
+          return { error: `Partner ${slotLabel} (Protein) contains ambiguous or non-canonical residue code(s): ${badAa.join(", ")}. Replace with standard 20 canonical amino acids before co-folding.`, warning: "" };
+        }
+        if (up.length < 3) return { error: `Partner ${slotLabel} (Protein) is too short (${up.length} aa; minimum 3 aa).`, warning: "" };
+        if (up.length >= 10) {
+          const nucFrac = Array.from(up).filter(ch => "ACGT".includes(ch)).length / up.length;
+          if (nucFrac >= 0.95) {
+            return { error: "", warning: `Partner ${slotLabel} is set to Protein, but ${(nucFrac*100).toFixed(0)}% of letters are A/C/G/T (DNA alphabet). Verify whether Partner ${slotLabel} should be set to DNA/RNA.` };
           }
         }
       } else if (kind === "ligand") {
-        if (compact.length >= 25 && /^[ACDEFGHIKLMNPQRSTVWY]+$/.test(compact)) {
-          return { error: `Partner ${slotLabel} is set to Small Molecule (SMILES/CCD), but this input looks like a ${compact.length}-aa protein sequence. Switch Partner ${slotLabel} type to Protein.`, warning: "" };
+        const isCcd = compact.length >= 1 && compact.length <= 5 && /^[A-Za-z0-9]+$/.test(compact);
+        if (!isCcd) {
+          if (compact.length >= 25 && /^[ACDEFGHIKLMNPQRSTVWY]+$/.test(compact)) {
+            return { error: `Partner ${slotLabel} is set to Small Molecule (SMILES/CCD), but this input looks like a ${compact.length}-aa protein sequence. Switch Partner ${slotLabel} type to Protein.`, warning: "" };
+          }
+          const smErr = validateSmilesSyntaxJS(compact);
+          if (smErr) return { error: `Partner ${slotLabel} (Ligand SMILES): ${smErr}`, warning: "" };
+        }
+      } else if (kind === "ion") {
+        const up = compact.toUpperCase();
+        if (!/^[A-Z]{1,2}$/.test(up)) {
+          return { error: `Partner ${slotLabel} (Metal/Ion): '${compact}' is not a valid 1–2 letter ion symbol (e.g. MG, ZN, CA, MN, FE).`, warning: "" };
         }
       }
       return { error: "", warning: "" };
@@ -4494,7 +4778,13 @@
         if (chk.error) errors.push(chk.error);
         if (chk.warning) warnings.push(chk.warning);
         const raw = cleanSeqInput(rawUnfiltered, tp);
-        const count = clamp(parseInt(document.getElementById(`slot${slot}Count`)?.value || "1", 10) || 1, 1, 6);
+        const cntEl = document.getElementById(`slot${slot}Count`);
+        const rawCnt = parseInt(cntEl?.value ?? "1", 10);
+        const count = Number.isNaN(rawCnt) ? 1 : clamp(rawCnt, 1, 6);
+        if (cntEl && (Number.isNaN(rawCnt) || rawCnt < 1 || rawCnt > 6)) {
+          cntEl.value = String(count);
+          warnings.push(`Partner ${slot} copy count (${rawCnt}) adjusted to valid range [1–6] -> ${count}.`);
+        }
         if (!raw) continue;
         let seq = raw, mutNotes = [];
         if (tp === "protein" || tp === "rna" || tp === "dna") {
@@ -4506,6 +4796,9 @@
         entities.push({ slot, chainId: cids[0], chainIds: cids, count, type: tp, name, seq, mutNotes });
       }
       EXTRA_STUDIO_COMPONENTS.forEach((ec, idx) => {
+        const zChk = validateStudioSlotInput(ec.seq || "", ec.type, `Z${idx+1}`);
+        if (zChk.error) errors.push(zChk.error);
+        if (zChk.warning) warnings.push(zChk.warning);
         const raw = cleanSeqInput(ec.seq || "", ec.type);
         if (!raw) return;
         const cnt = clamp(parseInt(ec.count, 10) || 1, 1, 6);
@@ -4999,9 +5292,12 @@
         const src1 = s1.has3DSurface ? "3D exposed" : "1D sequence";
         xSiteShort = `${src0}: apolar ${s0.patches.bestHydro.start}–${s0.patches.bestHydro.end}`;
         ySiteShort = `${src1}: apolar ${s1.patches.bestHydro.start}–${s1.patches.bestHydro.end}`;
-        const chargeNote = prod < -5
-          ? `Opposite global net charges at pH 7.2 (${e0.name}: ${s0.q72>=0?"+":""}${s0.q72.toFixed(1)}, ${e1.name}: ${s1.q72>=0?"+":""}${s1.q72.toFixed(1)}).`
-          : `Same-sign global net charge at pH 7.2 (${e0.name}: ${s0.q72>=0?"+":""}${s0.q72.toFixed(1)}, ${e1.name}: ${s1.q72>=0?"+":""}${s1.q72.toFixed(1)}) — common in multi-domain eukaryotic proteins with acidic IDRs (e.g., MDM2–p53) and does NOT rule out local hydrophobic-cleft or domain-mediated binding.`;
+        const nearNeutral = Math.abs(s0.q72) < 0.5 || Math.abs(s1.q72) < 0.5;
+        const chargeNote = nearNeutral
+          ? `Near-neutral global net charge on at least one partner at pH 7.2 (${e0.name}: ${s0.q72>=0?"+":""}${s0.q72.toFixed(1)}, ${e1.name}: ${s1.q72>=0?"+":""}${s1.q72.toFixed(1)}).`
+          : (prod < 0
+            ? `Opposite global net charges at pH 7.2 (${e0.name}: ${s0.q72>=0?"+":""}${s0.q72.toFixed(1)}, ${e1.name}: ${s1.q72>=0?"+":""}${s1.q72.toFixed(1)}).`
+            : `Same-sign global net charge at pH 7.2 (${e0.name}: ${s0.q72>=0?"+":""}${s0.q72.toFixed(1)}, ${e1.name}: ${s1.q72>=0?"+":""}${s1.q72.toFixed(1)}) — common in multi-domain eukaryotic proteins with acidic IDRs (e.g., MDM2–p53) and does NOT rule out local hydrophobic-cleft or domain-mediated binding.`);
         whereInteract = `<strong>1D/Surface Descriptor Summary (Not a 3D Binding-Site Prediction):</strong> ${chargeNote} 1D hydrophobic windows often sit inside buried protein cores unless filtered by a 3D structure. Run Stage 2 co-folding below to identify the true 3D interface.`;
         siteRows.push([`${e0.name}: ${src0} hydrophobic peak (aa ${s0.patches.bestHydro.start}–${s0.patches.bestHydro.end})`, `${e1.name}: ${src1} hydrophobic peak (aa ${s1.patches.bestHydro.start}–${s1.patches.bestHydro.end})`, "Sequence hydrophobic regions (confirm surface exposure in 3D)", "1D Feature Only"]);
         siteRows.push([`${e0.name}: local basic aa ${s0.patches.bestBasic.start}–${s0.patches.bestBasic.end} / acidic aa ${s0.patches.bestAcid.start}–${s0.patches.bestAcid.end}`, `${e1.name}: local basic aa ${s1.patches.bestBasic.start}–${s1.patches.bestBasic.end} / acidic aa ${s1.patches.bestAcid.start}–${s1.patches.bestAcid.end}`, "Local charge patches (multi-domain electrostatics)", "1D Feature Only"]);
@@ -5032,7 +5328,7 @@
       if (smWrap && siteRows.length) {
         smWrap.innerHTML = `
           <div style="font-size:12px; font-weight:700; color:var(--primary); text-transform:uppercase; margin-bottom:6px;">Stage 1 Sequence / Chemical Feature Profile (Pre-3D Only — Not an Interaction Verdict)</div>
-          <div class="table-wrap"><table><thead><tr><th>Partner X Feature</th><th>Partner Y Feature</th><th>Biophysical Context</th><th>Scope</th></tr></thead><tbody>
+          <div class="table-wrap"><table class="wrap-table"><thead><tr><th>Partner X Feature</th><th>Partner Y Feature</th><th>Biophysical Context</th><th>Scope</th></tr></thead><tbody>
           ${siteRows.map(rw => `<tr><td><strong>${rw[0]}</strong></td><td><strong>${rw[1]}</strong></td><td>${rw[2]}</td><td><span class="badge-call badge-persist">${rw[3]}</span></td></tr>`).join("")}
           </tbody></table></div>
         `;
@@ -5096,6 +5392,19 @@
           if (e.type === "ion") {
             const iSm = ION_TO_SMILES[e.seq.toUpperCase()] || `[${e.seq.toUpperCase()}+2]`;
             chaiLines.push(`>ligand|name=${nm}`, iSm);
+          } else if (e.type === "ligand") {
+            const lst = analyzeLigandStats(e.seq);
+            if (lst.isCcd) {
+              const mappedSm = CCD_TO_SMILES[lst.code];
+              if (mappedSm) {
+                chaiLines.push(`>ligand|name=${nm}_CCD_${lst.code}`, mappedSm);
+              } else {
+                warnings.push(`Chai-1 FASTA requires SMILES for ligand '${lst.code}' (CCD code not in built-in SMILES map); use Boltz-1/2 YAML or paste the SMILES directly.`);
+                chaiLines.push(`>ligand|name=${nm}_NEEDS_SMILES`, `# Replace CCD '${lst.code}' with SMILES for Chai-1 (or use Boltz-1/2 YAML)`);
+              }
+            } else {
+              chaiLines.push(`>ligand|name=${nm}`, e.seq);
+            }
           } else {
             chaiLines.push(`>${e.type}|name=${nm}`, e.seq);
           }
@@ -5124,13 +5433,21 @@
       LAST_STUDIO_JOBS = { jobName, af3: af3Json, boltz: boltzYaml, chai: chaiFasta, colab: colabSh, colabCell, hasCustomSmiles: hasUnsupportedAf3Lig };
       const fmtSel = document.getElementById("studioPreviewFormat");
       if (fmtSel && hasUnsupportedAf3Lig) fmtSel.value = "boltz";
+      const af3Btn = document.getElementById("btnExportAf3Json");
+      if (af3Btn) {
+        af3Btn.disabled = !!hasUnsupportedAf3Lig;
+        af3Btn.title = hasUnsupportedAf3Lig
+          ? "AlphaFold 3 Server web UI does not accept custom SMILES or non-allowlisted CCDs — use Boltz-1/2 YAML or Chai-1 FASTA."
+          : "Download AlphaFold 3 Server job JSON";
+      }
+      if (warnBox && warnings.length) { warnBox.style.display = 'block'; warnBox.innerHTML = warnings.map(w => `⚠ ${w}`).join('<br>'); }
       renderStudioJobPreview();
     }
 
     function copyColabCell() {
       if (!LAST_STUDIO_JOBS) runUniversalStudioPreScreen();
       if (LAST_STUDIO_JOBS && navigator.clipboard) {
-        navigator.clipboard.writeText(LAST_STUDIO_JOBS.colabCell).then(() => showToast("1-Click Boltz Colab cell copied to clipboard."));
+        copyTextReliable(LAST_STUDIO_JOBS.colabCell, "1-Click Boltz Colab cell copied to clipboard.");
       }
     }
 
@@ -5145,7 +5462,7 @@
       if (!LAST_STUDIO_JOBS) runUniversalStudioPreScreen();
       if (!LAST_STUDIO_JOBS) return;
       if (fmt === "af3" && LAST_STUDIO_JOBS.hasCustomSmiles) {
-        alert("AlphaFold 3 Server web UI cannot accept arbitrary custom SMILES strings. Downloading Boltz-1/2 YAML instead (supports any custom SMILES + Protein + RNA + Ions)!");
+        showToast("AlphaFold 3 Server web UI cannot accept arbitrary custom SMILES strings. Downloading Boltz-1/2 YAML instead (supports any custom SMILES + Protein + RNA + Ions)!", "warn");
         fmt = "boltz";
       }
       const extMap = { af3: "_af3_server.json", boltz: "_boltz.yaml", chai: "_chai1.fasta", colab: "_run_boltz.sh" };
@@ -5154,7 +5471,7 @@
 
     function copyStudioPreview() {
       const txt = document.getElementById("studioJobPreview")?.textContent || "";
-      if (txt && navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast("Co-folding job preview copied."));
+      if (txt) copyTextReliable(txt, "Co-folding job preview copied.");
     }
 
     // =========================================================================
@@ -5164,8 +5481,7 @@
 
     async function evaluateFilesQuiet(fileList) {
       const rawFiles = Array.from(fileList || []);
-      const tempK = parseFloat(document.getElementById("tempInput")?.value) || 298.15;
-      const lambdaPae = parseFloat(document.getElementById("lambdaInput")?.value) || 8.0;
+      const { tempK, lambdaPae } = getValidatedPhysicsParams(false);
       const structEntries = [], jsonParsed = [];
       for (const f of rawFiles) {
         const low = f.name.toLowerCase();
@@ -5363,6 +5679,13 @@
       return (1.0 - 3.0 / (4.0 * df - 1.0)) * (m2 - m1) / sp;
     }
 
+    function exactPermPValTwoSided(n1, n2) {
+      let comb = 1.0;
+      const k = Math.min(n1, n2), n = n1 + n2;
+      for (let i = 1; i <= k; i++) comb = comb * (n - k + i) / i;
+      return clamp(2.0 / Math.max(1.0, comb), 0.0, 1.0);
+    }
+
     function welchTTestPVal(arrA, arrB) {
       const n1 = arrA.length, n2 = arrB.length;
       if (n1 < 2 || n2 < 2) return null;
@@ -5370,10 +5693,18 @@
       const v1 = arrA.reduce((s,x)=>s+(x-m1)*(x-m1),0) / (n1 - 1);
       const v2 = arrB.reduce((s,x)=>s+(x-m2)*(x-m2),0) / (n2 - 1);
       const se2 = v1/n1 + v2/n2;
-      if (se2 < 1e-12) { if (Math.abs(m1 - m2) < 1e-9) return 1.0; let c = 1; for (let k = 1; k <= Math.min(n1, n2); k++) c = c * (n1 + n2 - k + 1) / k; return Math.min(1.0, 2.0 / c); }
+      if (se2 < 1e-12) return Math.abs(m1 - m2) < 1e-9 ? 1.0 : exactPermPValTwoSided(n1, n2);
       const t = (m2 - m1) / Math.sqrt(se2);
       const df = (se2 * se2) / (((v1/n1)*(v1/n1))/(n1-1) + ((v2/n2)*(v2/n2))/(n2-1));
       return clamp(regIncBeta(df / (df + t * t), df / 2, 0.5), 0.0, 1.0);
+    }
+
+    function isZeroVariancePair(arrA, arrB) {
+      if (arrA.length < 2 || arrB.length < 2) return false;
+      const m1 = meanArr(arrA), m2 = meanArr(arrB);
+      const v1 = arrA.reduce((s,x)=>s+(x-m1)*(x-m1),0) / (arrA.length - 1);
+      const v2 = arrB.reduce((s,x)=>s+(x-m2)*(x-m2),0) / (arrB.length - 1);
+      return (v1 / arrA.length + v2 / arrB.length) < 1e-12 && Math.abs(m1 - m2) >= 1e-9;
     }
 
     function selectDiffSubset(recs, pairFilter) {
@@ -5386,13 +5717,13 @@
     }
 
     function renderEnsembleDiffResults() {
-      if (!DIFF_STATE.A.length || !DIFF_STATE.B.length) { alert("Load both Condition A and Condition B ensembles first (or click Load Demo)."); return; }
+      if (!DIFF_STATE.A.length || !DIFF_STATE.B.length) { showToast("Load both Condition A and Condition B ensembles first (or click Load Demo).", "warn"); return; }
       const pFilter = document.getElementById("diffPairSelect")?.value || "TOP";
       const subA = selectDiffSubset(DIFF_STATE.A, pFilter);
       const subB = selectDiffSubset(DIFF_STATE.B, pFilter);
-      if (!subA.length || !subB.length) { alert("No matched interfaces found for this selection."); return; }
+      if (!subA.length || !subB.length) { showToast("No matched interfaces found for this selection.", "warn"); return; }
 
-      const tempK = parseFloat(document.getElementById("tempInput")?.value) || 298.15;
+      const { tempK } = getValidatedPhysicsParams(false);
       const mSdStr = (arr, dec=2) => {
         const m = meanArr(arr);
         const sd = arr.length > 1 ? Math.sqrt(arr.reduce((s,x)=>s+(x-m)*(x-m),0)/(arr.length-1)) : 0;
@@ -5432,7 +5763,7 @@
         const d = meanArr(bVals) - meanArr(aVals);
         const pv = welchTTestPVal(aVals, bVals);
         const gv = hedgesG(aVals, bVals);
-        return `<tr><td><strong>${lbl}</strong></td><td>${mSdStr(aVals, dec)}</td><td>${mSdStr(bVals, dec)}</td><td><strong>${d>=0?"+":""}${d.toFixed(dec)}</strong></td><td>${fmtG(gv)}</td><td>${fmtP(pv)}</td><td>${noteFn(d)}</td></tr>`;
+        return `<tr><td><strong>${lbl}</strong></td><td>${mSdStr(aVals, dec)}</td><td>${mSdStr(bVals, dec)}</td><td><strong>${d>=0?"+":""}${d.toFixed(dec)}</strong></td><td>${fmtG(gv)}</td><td>${fmtP(pv)}${isZeroVariancePair(aVals, bVals) ? ' <span title="Both ensembles had SD=0; exact 2-tailed permutation p-value used instead of Welch t">(perm)</span>' : ''}</td><td>${noteFn(d)}</td></tr>`;
       }).join("");
 
       const aggContacts = (sub) => {
@@ -5586,17 +5917,12 @@
     }
 
     
-    function updateParamSummaryLabel() {
+    function updateParamSummaryLabel(notify=false) {
       if (typeof document === "undefined") return;
       const el = document.getElementById("paramSummaryText");
       if (!el) return;
-      const cut = document.getElementById("cutoffInput")?.value || "5.5";
-      const tmp = document.getElementById("tempInput")?.value || "298.15";
-      const ph  = document.getElementById("phInput")?.value || "7.2";
-      const slt = document.getElementById("ionicInput")?.value || "150";
-      const lam = document.getElementById("lambdaInput")?.value || "8.0";
-      const spl = (document.getElementById("splitChainInput")?.value || "").trim();
-      el.textContent = `Physics: ${cut} Å · ${tmp} K · pH ${ph} · ${slt} mM NaCl · λ=${lam} Å${spl ? ` · Split ${spl}` : ""}`;
+      const p = getValidatedPhysicsParams(notify);
+      el.textContent = `Physics Core: 5.5 Å (Locked) · Display: ${p.cutoff} Å · ${p.tempK} K · pH ${p.phVal} · ${p.salt_mM} mM NaCl · λ=${p.lambdaPae} Å${p.splitSpec ? ` · Split ${p.splitSpec}` : ""}${p.partnerGroups ? ` · Group ${p.partnerGroups}` : ""}`;
     }
 
     window.addEventListener("DOMContentLoaded", () => {
@@ -5609,7 +5935,7 @@
         if (e.dataTransfer && e.dataTransfer.files) handleFileSelect(e.dataTransfer.files);
       });
       renderExtraStudioComponents();
-      updateParamSummaryLabel();
+      updateParamSummaryLabel(false);
     });
 
   </script>
