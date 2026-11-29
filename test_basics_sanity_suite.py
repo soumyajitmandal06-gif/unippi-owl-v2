@@ -135,7 +135,7 @@ const csvHdr = api.buildMasterDelimited(",").split("\n")[0].split(",");
 for (const reqCol of ["loci_a", "loci_b", "conf_contacts", "BSA_A2", "mean_intf_pLDDT", "mean_intf_PAE_A", "steric_clashes", "incomplete_atoms_warning"]) {
   if (!csvHdr.includes(reqCol)) throw new Error("Browser CSV header missing CLI parity column: " + reqCol);
 }
-if (!html.includes('<select id="slotYType" onchange="updateStudioSlotUI(\'Y\')">\n                <option value="protein">')) {
+if (!/<select\s+id="slotYType"[^>]*>\s*<option\s+value="protein">/.test(html)) {
   throw new Error("Partner Y dropdown does not default to Protein!");
 }
 console.log("[PASS 7 & 8] Headless Tab 2 MDM2+p53 honesty + Boltz export + Browser/CLI CSV header parity verified.");

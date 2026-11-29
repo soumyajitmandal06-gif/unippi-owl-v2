@@ -2368,39 +2368,70 @@ def process_structure_file(
 
     ordered_residues, chains = build_residues(atoms, auto_split_monomer=(not bool(split_chain)))
     if split_chain:
+        import sys as _sys_sc
         try:
-            sc_cid, sc_spec = split_chain.split(":", 1)
-            sc_cid = sc_cid.strip()
-            if sc_cid in chains:
-                src_list = chains[sc_cid]
-                d1, d2 = [], []
-                if "," in sc_spec:
-                    p1, p2 = sc_spec.split(",", 1)
-                    lo1, hi1 = (int(x) for x in p1.split("-"))
-                    lo2, hi2 = (int(x) for x in p2.split("-"))
-                    for r in src_list:
-                        if lo1 <= r.res_seq <= hi1:
-                            d1.append(r)
-                        elif lo2 <= r.res_seq <= hi2:
-                            d2.append(r)
+            if ":" not in split_chain:
+                print(f"[WARN] --split-chain '{split_chain}' invalid (expected e.g. A:1-236,237-406 or A:236); using unsplit chains.", file=_sys_sc.stderr)
+            else:
+                sc_cid, sc_spec = split_chain.split(":", 1)
+                sc_cid, sc_spec = sc_cid.strip(), sc_spec.strip()
+                if sc_cid not in chains:
+                    print(f"[WARN] --split-chain chain '{sc_cid}' not found (available: {list(chains.keys())}); using unsplit chains.", file=_sys_sc.stderr)
                 else:
-                    cut_res = int(sc_spec.strip())
-                    for r in src_list:
-                        (d1 if r.res_seq <= cut_res else d2).append(r)
-                if d1 and d2:
-                    c1, c2 = f"{sc_cid}_D1", f"{sc_cid}_D2"
-                    for r in d1:
-                        _set_residue_chain(r, c1)
-                    for r in d2:
-                        _set_residue_chain(r, c2)
-                    del chains[sc_cid]
-                    chains[c1] = d1
-                    chains[c2] = d2
-                    kept_ids = {id(r) for cl in chains.values() for r in cl}
-                    ordered_residues = [r for r in ordered_residues if id(r) in kept_ids]
+                    src_list = chains[sc_cid]
+                    d1, d2 = [], []
+                    valid_spec = True
+                    if "," in sc_spec:
+                        parts = [p.strip() for p in sc_spec.split(",")]
+                        if len(parts) != 2 or "-" not in parts[0] or "-" not in parts[1]:
+                            valid_spec = False
+                            print(f"[WARN] --split-chain '{split_chain}' malformed two-range syntax (expected A:lo1-hi1,lo2-hi2); using unsplit chains.", file=_sys_sc.stderr)
+                        else:
+                            m1 = re.fullmatch(r"(-?\d+)\s*-\s*(-?\d+)", parts[0])
+                            m2 = re.fullmatch(r"(-?\d+)\s*-\s*(-?\d+)", parts[1])
+                            if not m1 or not m2:
+                                valid_spec = False
+                                print(f"[WARN] --split-chain '{split_chain}' contains non-numeric residue bounds; using unsplit chains.", file=_sys_sc.stderr)
+                            else:
+                                lo1, hi1 = int(m1.group(1)), int(m1.group(2))
+                                lo2, hi2 = int(m2.group(1)), int(m2.group(2))
+                                if lo1 > hi1 or lo2 > hi2:
+                                    valid_spec = False
+                                    print(f"[WARN] --split-chain '{split_chain}' has reversed range (start > end); using unsplit chains.", file=_sys_sc.stderr)
+                                elif max(lo1, lo2) <= min(hi1, hi2):
+                                    valid_spec = False
+                                    print(f"[WARN] --split-chain '{split_chain}' has overlapping ranges ({lo1}-{hi1} vs {lo2}-{hi2}); using unsplit chains.", file=_sys_sc.stderr)
+                                else:
+                                    for r in src_list:
+                                        if lo1 <= r.res_seq <= hi1:
+                                            d1.append(r)
+                                        elif lo2 <= r.res_seq <= hi2:
+                                            d2.append(r)
+                    else:
+                        if not re.fullmatch(r"-?\d+", sc_spec):
+                            valid_spec = False
+                            print(f"[WARN] --split-chain '{split_chain}' invalid cut residue (expected integer or lo1-hi1,lo2-hi2); using unsplit chains.", file=_sys_sc.stderr)
+                        else:
+                            cut_res = int(sc_spec)
+                            for r in src_list:
+                                (d1 if r.res_seq <= cut_res else d2).append(r)
+                    if valid_spec:
+                        if d1 and d2:
+                            c1, c2 = f"{sc_cid}_D1", f"{sc_cid}_D2"
+                            for r in d1:
+                                _set_residue_chain(r, c1)
+                            for r in d2:
+                                _set_residue_chain(r, c2)
+                            del chains[sc_cid]
+                            chains[c1] = d1
+                            chains[c2] = d2
+                            kept_ids = {id(r) for cl in chains.values() for r in cl}
+                            ordered_residues = [r for r in ordered_residues if id(r) in kept_ids]
+                        else:
+                            r_lo, r_hi = src_list[0].res_seq, src_list[-1].res_seq
+                            print(f"[WARN] --split-chain '{split_chain}' produced an empty domain on chain {sc_cid} (residue span {r_lo}-{r_hi}); using unsplit chains.", file=_sys_sc.stderr)
         except Exception as _e:
-            print(f"[WARN] Could not parse --split-chain '{split_chain}': {_e}")
-
+            print(f"[WARN] Could not parse --split-chain '{split_chain}': {_e}", file=_sys_sc.stderr)
     if len(chains) < 2:
         return []
 

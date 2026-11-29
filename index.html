@@ -1191,7 +1191,7 @@
           <div class="slot-box">
             <h3><span>Partner X (Receptor / Molecule 1)</span><span id="slotXBadge" style="font-size:11px; font-family:var(--font-mono); color:var(--text-muted);">Empty</span></h3>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-              <select id="slotXType" onchange="updateStudioSlotUI('X')">
+              <select id="slotXType" onchange="updateStudioSlotUI('X', true)">
                 <option value="protein">Protein (aa sequence / PDB)</option>
                 <option value="rna">RNA (A/C/G/U / PDB)</option>
                 <option value="dna">DNA (A/C/G/T / PDB)</option>
@@ -1225,7 +1225,7 @@
           <div class="slot-box">
             <h3><span>Partner Y (Target / Molecule 2)</span><span id="slotYBadge" style="font-size:11px; font-family:var(--font-mono); color:var(--text-muted);">Empty</span></h3>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-              <select id="slotYType" onchange="updateStudioSlotUI('Y')">
+              <select id="slotYType" onchange="updateStudioSlotUI('Y', true)">
                 <option value="protein">Protein (aa sequence / PDB)</option>
                 <option value="rna">RNA (A/C/G/U / PDB)</option>
                 <option value="dna">DNA (A/C/G/T / PDB)</option>
@@ -1892,44 +1892,68 @@
 
     function applyDomainSplitJS(ordered, chains, splitSpec, warnLog=null) {
       if (!splitSpec) return { ordered, chains };
+      const emitWarn = (msg) => {
+        if (warnLog) warnLog.push(`<div style="color:var(--amber); font-weight:600;">[Domain Split Notice] ${msg}</div>`);
+        showToast(`Domain Split Notice: ${msg}`, "warn");
+      };
       if (!splitSpec.includes(":")) {
-        showToast(`Invalid domain split '${splitSpec}' (expected e.g. A:1-25,26-50).`, "warn");
+        emitWarn(`Invalid syntax '${splitSpec}' (expected e.g. A:1-25,26-50 or A:236); using unsplit chains.`);
         return { ordered, chains };
       }
-      const [scCidRaw, scRange] = splitSpec.split(":", 2);
+      const [scCidRaw, scRangeRaw] = splitSpec.split(":", 2);
       const scCid = scCidRaw.trim();
+      const scRange = (scRangeRaw || "").trim();
       if (!chains[scCid]) {
-        const msg = `Domain split chain '${scCid}' not found (available: ${Object.keys(chains).join(", ")}).`;
-        if (warnLog) warnLog.push(`<div style="color:var(--amber); font-weight:600;">[Domain Split Notice] ${msg}</div>`);
-        else showToast(msg, "warn");
+        emitWarn(`Domain split chain '${scCid}' not found (available: ${Object.keys(chains).join(", ")}); using unsplit chains.`);
         return { ordered, chains };
       }
       const srcList = chains[scCid], d1 = [], d2 = [];
       if (scRange.includes(",")) {
-        const [p1, p2] = scRange.split(",", 2);
-        const [lo1, hi1] = p1.split("-").map(x => parseInt(x.trim(), 10));
-        const [lo2, hi2] = p2.split("-").map(x => parseInt(x.trim(), 10));
-        if (!Number.isNaN(lo1) && !Number.isNaN(hi1) && !Number.isNaN(lo2) && !Number.isNaN(hi2)) {
-          for (const r of srcList) {
-            if (r.resSeq >= lo1 && r.resSeq <= hi1) d1.push(r);
-            else if (r.resSeq >= lo2 && r.resSeq <= hi2) d2.push(r);
-          }
+        const parts = scRange.split(",").map(p => p.trim());
+        if (parts.length !== 2) {
+          emitWarn(`Malformed two-domain range '${splitSpec}' (expected A:lo1-hi1,lo2-hi2); using unsplit chains.`);
+          return { ordered, chains };
+        }
+        const m1 = parts[0].match(/^(-?\d+)\s*-\s*(-?\d+)$/);
+        const m2 = parts[1].match(/^(-?\d+)\s*-\s*(-?\d+)$/);
+        if (!m1 || !m2) {
+          emitWarn(`Non-numeric or malformed residue range in '${splitSpec}' (expected integers like A:1-25,26-50); using unsplit chains.`);
+          return { ordered, chains };
+        }
+        const lo1 = parseInt(m1[1], 10), hi1 = parseInt(m1[2], 10);
+        const lo2 = parseInt(m2[1], 10), hi2 = parseInt(m2[2], 10);
+        if (lo1 > hi1 || lo2 > hi2) {
+          emitWarn(`Reversed residue range in '${splitSpec}' (start residue exceeds end residue); using unsplit chains.`);
+          return { ordered, chains };
+        }
+        if (Math.max(lo1, lo2) <= Math.min(hi1, hi2)) {
+          emitWarn(`Overlapping domain ranges in '${splitSpec}' (${lo1}–${hi1} overlaps ${lo2}–${hi2}); using unsplit chains.`);
+          return { ordered, chains };
+        }
+        for (const r of srcList) {
+          if (r.resSeq >= lo1 && r.resSeq <= hi1) d1.push(r);
+          else if (r.resSeq >= lo2 && r.resSeq <= hi2) d2.push(r);
         }
       } else {
-        const cutRes = parseInt(scRange.trim(), 10);
-        if (!Number.isNaN(cutRes)) {
-          for (const r of srcList) (r.resSeq <= cutRes ? d1 : d2).push(r);
+        if (!/^-?\d+$/.test(scRange)) {
+          emitWarn(`Invalid cut residue in '${splitSpec}' (expected single integer like A:236 or two ranges like A:1-25,26-50); using unsplit chains.`);
+          return { ordered, chains };
         }
+        const cutRes = parseInt(scRange, 10);
+        for (const r of srcList) (r.resSeq <= cutRes ? d1 : d2).push(r);
       }
-      if (d1.length && d2.length) {
-        const c1 = `${scCid}_D1`, c2 = `${scCid}_D2`;
-        for (const r of d1) { r.chainId = c1; r.key = `${c1}|${r.resSeq}|${r.ins}`; for (const a of r.atoms) a.chainId = c1; }
-        for (const r of d2) { r.chainId = c2; r.key = `${c2}|${r.resSeq}|${r.ins}`; for (const a of r.atoms) a.chainId = c2; }
-        delete chains[scCid];
-        chains[c1] = d1; chains[c2] = d2;
-        const keptSet = new Set(Object.values(chains).flat());
-        ordered = ordered.filter(r => keptSet.has(r));
+      if (!d1.length || !d2.length) {
+        const rLo = srcList[0]?.resSeq ?? "?", rHi = srcList[srcList.length - 1]?.resSeq ?? "?";
+        emitWarn(`Domain split '${splitSpec}' produced an empty half on Chain ${scCid} (available residue span ${rLo}–${rHi}); using unsplit chains.`);
+        return { ordered, chains };
       }
+      const c1 = `${scCid}_D1`, c2 = `${scCid}_D2`;
+      for (const r of d1) { r.chainId = c1; r.key = `${c1}|${r.resSeq}|${r.ins}`; for (const a of r.atoms) a.chainId = c1; }
+      for (const r of d2) { r.chainId = c2; r.key = `${c2}|${r.resSeq}|${r.ins}`; for (const a of r.atoms) a.chainId = c2; }
+      delete chains[scCid];
+      chains[c1] = d1; chains[c2] = d2;
+      const keptSet = new Set(Object.values(chains).flat());
+      ordered = ordered.filter(r => keptSet.has(r));
       return { ordered, chains };
     }
 
@@ -3718,7 +3742,7 @@
           <td><strong>${r.complex_id}</strong></td>
           <td>${r.chain_pair} (${fLenA} ${uA} + ${fLenB} ${uB})</td>
           <td><span class="badge-call" style="background:var(--bg-subtle);color:var(--primary);border:1px solid var(--border-strong);">${r.modality || "PROTEIN-PROTEIN"}</span></td>
-          <td>${lociStr} (${nConf} pairs)</td>
+          <td>${lociStr} (${nConf} pair${(nConf) === 1 ? '' : 's'})</td>
           <td>${r.mode.replace("MODE_","")}</td>
           <td><strong>${r.UIS.toFixed(3)}</strong></td>
           <td>${r.UIS_margin >= 0 ? "+" : ""}${r.UIS_margin.toFixed(3)}</td>
@@ -3784,7 +3808,7 @@
         <div class="descriptor"><span>${isNucUI ? "1. RNA/DNA Specificity Index (SSI)" : (isLigUI ? "1. Ligand Burial &amp; Pocket Quality" : (isMetUI ? "1. Metal Coordination (In / Outer-H2O)" : "1. Apolar Burial Fraction (f<sub>apolar</sub>)"))}</span><strong>${isNucUI ? `${(r.rna_specificity_idx||0).toFixed(2)} (π:${r.pi_stacking||0}, Cat-π:${r.cation_pi||0})` : (isLigUI ? `${(r.lig_burial_pct||0).toFixed(1)}% buried (Q=${(r.pocket_quality||0).toFixed(3)}, π:${r.pi_stacking||0}, XB:${r.halogen_bonds||0})` : (isMetUI ? `${r.metal_coord_bonds||0} inner / ${r.metal_outer_bonds||0} outer (Q=${(r.pocket_quality||0).toFixed(3)})` : `${r.f_apolar.toFixed(3)} (${r.hydrophobic_contacts} HP contacts)`))}</strong></div>
         <div class="descriptor"><span>2. Electrostatic Density / 1000 Å²</span><strong>${r.elec_density_1000A2.toFixed(2)} (${r.salt_bridges} SB${Math.abs((r.wSb ?? r.salt_bridges) - r.salt_bridges) > 0.25 ? ` (eff:${r.wSb.toFixed(1)})` : ''}, ${r.h_bonds} HB${isNucUI ? ` · 2'-OH:${r.hb_2oh||0}` : ""})</strong></div>
         <div class="descriptor"><span>3. Mean Joint Interface Confidence (w̄<sub>intf</sub>)</span><strong>${r.mean_w_intf.toFixed(3)} (wBSA: ${r.wBSA_A2} Å²)</strong></div>
-        <div class="descriptor"><span>4. Ordered Binding Loci (w ≥ 0.25)</span><strong>${(r.lociA && r.lociA.includes(":")) ? r.lociA : `${cAName}:${r.lociA || "—"}`} ↔ ${cBName}:${r.lociB || "—"} (${nConf} pairs, ${r.intf_residues} res)</strong></div>
+        <div class="descriptor"><span>4. Ordered Binding Loci (w ≥ 0.25)</span><strong>${(r.lociA && r.lociA.includes(":")) ? r.lociA : `${cAName}:${r.lociA || "—"}`} ↔ ${cBName}:${r.lociB || "—"} (${nConf} pair${(nConf) === 1 ? '' : 's'}, ${r.intf_residues} res)</strong></div>
       `;
 
       const mathBox = document.getElementById("stepByStepMathBox");
@@ -3804,7 +3828,7 @@
             <div style="background:#fff; padding:7px 10px; border-radius:6px; border:1px solid var(--border);">
               <strong>Step 1 (Chain Topology &amp; Contact Detection at d<sub>min</sub> ≤ ${cutoffA} Å):</strong>
               Parsed 3D coordinates: Chain ${cAName} = <strong>${fLenA} ${uA}</strong>, Chain ${cBName} = <strong>${fLenB} ${uB}</strong> (${r.pct_disordered ?? 0}% flexible/disordered residues).
-              Detected <strong>${nConf} confident physics-core pairs (≤5.5 Å)</strong> (${nRaw} pairs shown at ≤${cutoffA} Å) across <strong>${r.intf_residues} unique contacting interface residues</strong> within <strong>${(r.lociA && r.lociA.includes(":")) ? r.lociA : `${cAName}:${r.lociA || "—"}`} &leftrightarrow; ${cBName}:${r.lociB || "—"}</strong>
+              Detected <strong>${nConf} confident physics-core pair${nConf === 1 ? '' : 's'} (≤5.5 Å)</strong> (${nRaw} pair${(nRaw) === 1 ? '' : 's'} shown at ≤${cutoffA} Å) across <strong>${r.intf_residues} unique contacting interface residues</strong> within <strong>${(r.lociA && r.lociA.includes(":")) ? r.lociA : `${cAName}:${r.lociA || "—"}`} &leftrightarrow; ${cBName}:${r.lociB || "—"}</strong>
               (${r.salt_bridges} Salt Bridges [≤4.0 Å], ${r.h_bonds} H-Bonds [≤3.5 Å]${r.covalent_bonds ? `, ${r.covalent_bonds} Covalent [≤1.95 Å]` : ""}${isNucUI ? ` [Base:${r.hb_base||0}, 2'-OH:${r.hb_2oh||0}, BB:${r.hb_backbone||0}]` : ""}, ${r.hydrophobic_contacts} Hydrophobic [≤4.5 Å]${isNucUI ? `, ${r.pi_stacking||0} Base π-Stacks, ${r.cation_pi||0} Cation-π, SSI = ${(r.rna_specificity_idx||0).toFixed(2)}` : ""}${isLigUI ? `, ${r.pi_stacking||0} Ring π-Stacks, ${r.cation_pi||0} Cat-π, ${r.halogen_bonds||0} X-Bonds, Burial = ${(r.lig_burial_pct||0).toFixed(1)}%` : ""}${isMetUI ? `, ${r.metal_coord_bonds||0} Inner-Sphere / ${r.metal_outer_bonds||0} Outer-H2O Metal Bonds` : ""}).
             </div>
             <div style="background:#fff; padding:7px 10px; border-radius:6px; border:1px solid var(--border);">
@@ -4651,8 +4675,40 @@
       }
     }
 
-    function updateStudioSlotUI(slot) {
+    function updateStudioSlotUI(slot, userInitiated=false) {
       const tp = document.getElementById(`slot${slot}Type`)?.value || "protein";
+      if (userInitiated && STUDIO_SLOT_FILES[slot]) {
+        STUDIO_SLOT_FILES[slot] = null;
+        STUDIO_SLOT_PARSED[slot] = null;
+        STUDIO_SLOT_RESNUMS[slot] = null;
+        const seqEl = document.getElementById(`slot${slot}Seq`);
+        if (seqEl) seqEl.value = "";
+        const mutEl = document.getElementById(`slot${slot}Mut`);
+        if (mutEl) mutEl.value = "";
+        for (const sfx of ['DomainSpec', 'File', 'PdbId']) {
+          const fel = document.getElementById(`slot${slot}${sfx}`);
+          if (fel) fel.value = "";
+        }
+        const pkEl = document.getElementById(`slot${slot}ChainPick`);
+        if (pkEl) {
+          pkEl.innerHTML = "";
+          pkEl.value = "";
+          if (pkEl.style) pkEl.style.display = "none";
+          if (pkEl.parentElement && pkEl.parentElement.id && pkEl.parentElement.id.toLowerCase().includes("chain")) {
+            pkEl.parentElement.style.display = "none";
+          }
+        }
+        for (const wsfx of []) {
+          const wel = document.getElementById(`slot${slot}${wsfx}`);
+          if (wel && wel.style) wel.style.display = "none";
+        }
+        const intraW = document.getElementById(`slot${slot}IntraWrap`);
+        if (intraW && intraW.style) intraW.style.display = "none";
+        const mergeBtn = document.getElementById("btnMergeXYStructs");
+        if (mergeBtn && mergeBtn.style && !(STUDIO_SLOT_FILES.X && STUDIO_SLOT_FILES.Y)) {
+          mergeBtn.style.display = "none";
+        }
+      }
       const nmEl = document.getElementById(`slot${slot}Name`);
       if (nmEl && STUDIO_SLOT_AUTO_NAME[slot] && nmEl.value === STUDIO_SLOT_AUTO_NAME[slot]) {
         nmEl.value = `Partner_${slot}`;
@@ -5571,18 +5627,47 @@
         if ((lS.heavyHalogens || 0) === 0) optTips.push("Test a Cl or Br halogen-bond donor or lipophilic substituent to increase pocket burial and residence time.");
         if (lS.anionicHint && pS.q72 < -5 && !hasIonZ) optTips.push("Anionic ligand paired with acidic protein — add Mg²⁺/Mn²⁺/Zn²⁺ in Slot Z if this is a kinase/metalloenzyme site.");
       } else if (e0.type === "ion" || e1.type === "ion") {
-        const ionIsX = (e0.type === "ion");
-        const ionE = ionIsX ? e0 : e1;
-        const otherE = ionIsX ? e1 : e0;
-        const ionTag = `${ionE.seq.toUpperCase()}²⁺ coordination shell`;
-        const otherTag = otherE.type === "ligand" ? `${otherE.name} chelating O/N/S group` : (otherE.type === "protein" ? `${otherE.name} Cys/His/Asp/Glu motif` : `${otherE.name} phosphate/base O/N`);
-        xSiteShort = ionIsX ? ionTag : otherTag;
-        ySiteShort = ionIsX ? otherTag : ionTag;
-        whereInteract = `<strong>${ionE.seq.toUpperCase()}²⁺</strong> coordinates electronegative O/N/S donor atoms on <strong>${otherE.name}</strong> (verify exact tetrahedral/octahedral geometry in 3D).`;
-        siteRows.push(ionIsX
-          ? [ionTag, otherTag, "Inner-sphere metal coordination (HSAB donor match)", "Metal-Binding Motif"]
-          : [otherTag, ionTag, "Inner-sphere metal coordination (HSAB donor match)", "Metal-Binding Motif"]);
-        optTips.push("Co-fold in AlphaFold 3 Server or Boltz-1/2 below and audit the resulting 3D metal geometry (HSAB donor match, bond length, and tetrahedral/octahedral angles) in Tab 1.");
+        const ANIONS = new Set(["F", "CL", "BR", "I"]);
+        const MONO_CAT = new Set(["NA", "K", "LI", "CS", "RB", "AG"]);
+        const ionLabel = (sym) => {
+          const u = (sym || "").toUpperCase();
+          return u + (ANIONS.has(u) ? "⁻" : (MONO_CAT.has(u) ? "⁺" : "²⁺"));
+        };
+        if (e0.type === "ion" && e1.type === "ion") {
+          const u0 = e0.seq.toUpperCase(), u1 = e1.seq.toUpperCase();
+          const a0 = ANIONS.has(u0), a1 = ANIONS.has(u1);
+          const lbl0 = ionLabel(u0), lbl1 = ionLabel(u1);
+          xSiteShort = `${lbl0} free ion`;
+          ySiteShort = `${lbl1} free ion`;
+          if (a0 === a1) {
+            const kindTxt = a0 ? "anions" : "metal cations";
+            const repTxt = a0 ? "Anion–anion electrostatic repulsion (no direct bond)" : "Cation–cation electrostatic repulsion (no direct coordination)";
+            whereInteract = `<strong>No direct coordination expected (like-charge repulsion):</strong> <strong>${lbl0}</strong> and <strong>${lbl1}</strong> are both ${kindTxt} and repel electrostatically — they cannot directly coordinate each other without a bridging macromolecule, anionic ligand, or solvent/µ-oxo bridge.`;
+            siteRows.push([xSiteShort, ySiteShort, repTxt, "Repulsive / No Direct Binding"]);
+            optTips.push(`Two ${kindTxt} do not form a direct binary complex; add a bridging protein, nucleic acid, or anionic chelator (e.g., ATP or Asp/Glu motif) in Partner X/Y or Slot Z to model a binuclear/bridged metal center.`);
+          } else {
+            whereInteract = `<strong>Electrostatic ion pairing:</strong> opposite-charge attraction between <strong>${lbl0}</strong> and <strong>${lbl1}</strong> (strongly screened in aqueous salt unless sequestered inside a macromolecular pocket).`;
+            siteRows.push([xSiteShort, ySiteShort, "Electrostatic cation–anion ion pair (solvent-screened)", "Ion Pair"]);
+            optTips.push("Free inorganic ion pairs dissociate readily in 150 mM aqueous buffer; add a host protein or nucleic acid chain if auditing a physiological binding site.");
+          }
+        } else {
+          const ionIsX = (e0.type === "ion");
+          const ionE = ionIsX ? e0 : e1;
+          const otherE = ionIsX ? e1 : e0;
+          const iLbl = ionLabel(ionE.seq);
+          const isAn = ANIONS.has(ionE.seq.toUpperCase());
+          const ionTag = isAn ? `${iLbl} anion binding site` : `${iLbl} coordination shell`;
+          const otherTag = otherE.type === "ligand" ? `${otherE.name} chelating O/N/S group` : (otherE.type === "protein" ? `${otherE.name} ${isAn ? "basic Arg/Lys/backbone NH pocket" : "Cys/His/Asp/Glu motif"}` : `${otherE.name} phosphate/base O/N`);
+          xSiteShort = ionIsX ? ionTag : otherTag;
+          ySiteShort = ionIsX ? otherTag : ionTag;
+          whereInteract = isAn
+            ? `<strong>${iLbl}</strong> binds electropositive pockets or backbone amide NH donors on <strong>${otherE.name}</strong>.`
+            : `<strong>${iLbl}</strong> coordinates electronegative O/N/S donor atoms on <strong>${otherE.name}</strong> (verify exact tetrahedral/octahedral geometry in 3D).`;
+          siteRows.push(ionIsX
+            ? [ionTag, otherTag, isAn ? "Anion electrostatic / H-bond coordination" : "Inner-sphere metal coordination (HSAB donor match)", isAn ? "Anion-Binding Motif" : "Metal-Binding Motif"]
+            : [otherTag, ionTag, isAn ? "Anion electrostatic / H-bond coordination" : "Inner-sphere metal coordination (HSAB donor match)", isAn ? "Anion-Binding Motif" : "Metal-Binding Motif"]);
+          optTips.push("Co-fold in AlphaFold 3 Server or Boltz-1/2 below and audit the resulting 3D metal geometry (HSAB donor match, bond length, and tetrahedral/octahedral angles) in Tab 1.");
+        }
       } else if (e0.type === "protein" && e1.type === "protein") {
         const prod = s0.q72 * s1.q72;
         const src0 = s0.has3DSurface ? "3D exposed" : "1D sequence";
