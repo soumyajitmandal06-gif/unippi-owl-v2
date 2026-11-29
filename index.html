@@ -396,6 +396,15 @@
       color: var(--text-muted);
       gap: 4px;
     }
+    .param-bar label > span.param-label-text {
+      display: block;
+      line-height: 1.35;
+    }
+    .param-bar label > span.param-label-text sub {
+      line-height: 0;
+      font-size: 0.78em;
+      vertical-align: sub;
+    }
     .param-bar input, .param-bar select {
       padding: 7px 9px;
       border: 1px solid var(--border-strong);
@@ -872,31 +881,31 @@
       <details class="param-accordion">
         <summary><span>Biophysical Conditions, Intra-Chain Domain Split &amp; Docking Merge</span></summary>
         <div class="param-bar">
-          <label>Contact Display Cutoff d<sub>min</sub> (Å; physics 5.5 Å)
+          <label><span class="param-label-text">Contact Display Cutoff d<sub>min</sub> (Å; physics 5.5 Å)</span>
             <input type="number" id="cutoffInput" value="5.5" step="0.5" min="3.5" max="8.0" onchange="updateParamSummaryLabel(true); recomputeActiveSuite()">
           </label>
-          <label>Temperature (K; scales K<sub>d</sub> = exp(ΔG/RT))
+          <label><span class="param-label-text">Temperature (K; scales K<sub>d</sub> = exp(ΔG/RT))</span>
             <input type="number" id="tempInput" value="298.15" step="0.5" min="270" max="350" onchange="updateParamSummaryLabel(true); recomputeActiveSuite()">
           </label>
-          <label>PAE Decay λ<sub>PAE</sub> (Å; active for PAE &gt; 3.5 Å)
+          <label><span class="param-label-text">PAE Decay λ<sub>PAE</sub> (Å; active for PAE &gt; 3.5 Å)</span>
             <input type="number" id="lambdaInput" value="8.0" step="0.5" min="2.0" max="25.0" onchange="updateParamSummaryLabel(true); recomputeActiveSuite()">
           </label>
-          <label>Solution pH (4.0–9.5)
+          <label><span class="param-label-text">Solution pH (4.0–9.5)</span>
             <input type="number" id="phInput" value="7.2" step="0.1" min="4.0" max="9.5" onchange="updateParamSummaryLabel(true); recomputeActiveSuite()">
           </label>
-          <label>Ionic Strength (mM NaCl)
+          <label><span class="param-label-text">Ionic Strength (mM NaCl)</span>
             <input type="number" id="ionicInput" value="150" step="10" min="10" max="1000" onchange="updateParamSummaryLabel(true); recomputeActiveSuite()">
           </label>
-          <label>Helical Proline Penalty (kcal/mol)
+          <label><span class="param-label-text">Helical Proline Penalty (kcal/mol)</span>
             <input type="number" id="prolinePenaltyInput" value="0.0" step="0.5" min="0.0" max="3.0" onchange="updateParamSummaryLabel(true); recomputeActiveSuite()">
           </label>
-          <label>Intra-Chain Domain Split (Optional)
+          <label><span class="param-label-text">Intra-Chain Domain Split (Optional)</span>
             <input type="text" id="splitChainInput" placeholder="e.g. A:1-236,237-406" onchange="updateParamSummaryLabel(true); recomputeActiveSuite()">
           </label>
-          <label>Multi-Chain Partner Grouping (Optional)
+          <label><span class="param-label-text">Multi-Chain Partner Grouping (Optional)</span>
             <input type="text" id="partnerGroupInput" placeholder="e.g. H+L:A or A+B:C+D" onchange="updateParamSummaryLabel(true); recomputeActiveSuite()">
           </label>
-          <label style="justify-content:center;">Multi-File Docking Mode
+          <label style="justify-content:center;"><span class="param-label-text">Multi-File Docking Mode</span>
             <span style="display:flex; align-items:center; gap:6px; font-weight:600; color:var(--text-main); padding:6px 0;">
               <input type="checkbox" id="mergeUploadedCheck" onchange="recomputeActiveSuite()" style="width:auto;">
               Merge uploaded PDB/CIFs as 1 complex
@@ -1054,7 +1063,7 @@
                 <input type="checkbox" id="hideLowConfContactsCheck" checked onchange="renderContactInspectorTable(ALL_RESULTS[ACTIVE_INDEX])">
                 Ordered only (w ≥ 0.25)
               </label>
-              <input type="text" id="contactFilterInput" placeholder="Filter (PHE, SB, PI, XB, MET)" style="padding:6px 10px; font-size:12px; border:1px solid var(--border-strong); border-radius:6px; font-family:var(--font-mono); width:220px; max-width:100%; background:#fff;" oninput="renderContactInspectorTable(ALL_RESULTS[ACTIVE_INDEX])">
+              <input type="text" id="contactFilterInput" placeholder="Filter: PHE, SB, PI, XB" style="padding:6px 10px; font-size:12px; border:1px solid var(--border-strong); border-radius:6px; font-family:var(--font-mono); width:240px; max-width:100%; background:#fff;" oninput="renderContactInspectorTable(ALL_RESULTS[ACTIVE_INDEX])">
             </div>
           </div>
           <p style="font-size:12px; color:var(--text-muted);">
@@ -1258,6 +1267,7 @@
           <div id="studioVerdictBox" style="padding:14px 16px; border-radius:8px; background:var(--primary-soft); border:1px solid var(--border); border-left:4px solid var(--primary); font-size:13.5px; line-height:1.6; margin-bottom:14px;"></div>
           <div id="studioSiteMapWrap" style="margin-bottom:14px;"></div>
           <div id="studioPrescreenGrid" class="descriptor-grid" style="margin-bottom:14px;"></div>
+          <div id="studioExportWrap">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
             <strong style="font-size:12.5px; color:var(--text-muted); text-transform:uppercase;">Generated Co-Folding Job Preview (Run in AF3 Server / Boltz-1 / Chai-1, then drop output .ZIP/.CIF into Tab 1)</strong>
             <select id="studioPreviewFormat" style="padding:4px 8px; font-size:12px; border:1px solid var(--border-strong); border-radius:5px;" onchange="renderStudioJobPreview()">
@@ -1275,6 +1285,7 @@
             <button class="btn btn-secondary btn-sm" onclick="copyStudioPreview()">Copy Preview</button>
           </div>
           <pre id="studioJobPreview" style="background:#0f172a; color:#e2e8f0; padding:14px; border-radius:8px; font-family:var(--font-mono); font-size:12px; max-height:260px; overflow:auto; white-space:pre-wrap;"></pre>
+          </div><!-- /studioExportWrap -->
         </div>
       </section>
     </div><!-- /tabPanelStudio -->
@@ -1401,7 +1412,7 @@
       <section class="about-section">
         <div class="about-section-head"><span>03</span><div><div class="section-kicker">Orthogonal Interpretation Framework</div><h2>Independent Biophysical Evidence Tracks</h2></div></div>
         <div class="evidence-band">
-          <p style="font-size:13.5px; color:var(--text-muted);">UniPPI-OWL reports global topology, local PAE coherence, solvation thermodynamics, and structural integrity separately so disagreements remain transparent rather than hidden in a black-box score.</p>
+          <p style="font-size:13.5px; color:var(--text-muted);">UniPPI-OWL reports five independent evidence tracks—global topology, local PAE coherence, solvation thermodynamics, structural integrity, and ordered binding loci with sequence provenance—separately so disagreements remain transparent rather than hidden in a black-box score.</p>
           <div class="evidence-grid">
             <div><span>Track 1 · Global Topology</span><strong>ipTM · Interface pLDDT · % Disordered</strong><small>Whole-chain structural confidence and flanking disorder fraction.</small></div>
             <div><span>Track 2 · Local Coherence</span><strong>LIS (PAE ≤ 12 Å) · pDockQ<sub>PAE</sub></strong><small>Evaluates interface-only PAE coherence immune to disordered tails.</small></div>
@@ -1452,7 +1463,7 @@
         <div class="scope-grid">
           <div class="scope-box">
             <strong>Software Citation:</strong>
-            <p style="margin-top:6px; color:var(--text-muted); font-size:13px;">Mandal, S. (2026). <em>UniPPI-OWL: Universal Multi-Modal Structure-to-Affinity &amp; Atomic Interface Auditing Resource</em> (Version 1.0). Department of Biochemistry, Central University of Rajasthan.</p>
+            <p style="margin-top:6px; color:var(--text-muted); font-size:13px;">Mandal, S. (2026). <em>UniPPI-OWL v2: Universal Multi-Modal Structure-to-Affinity &amp; Atomic Interface Auditing Resource</em> (UniPPI-OWL v2 · Frozen Physics Model UniPPI-v1.0). Department of Biochemistry, Central University of Rajasthan.</p>
             <button class="btn btn-secondary btn-sm" style="margin-top:10px;" type="button" onclick="copyUniPPICitation(this)">Copy BibTeX Citation</button>
           </div>
           <div class="scope-box">
@@ -5122,18 +5133,34 @@
       const outPanel = document.getElementById("studioOutputPanel");
       if (errors && errors.length) {
         if (outPanel) outPanel.style.display = "block";
+        LAST_STUDIO_JOBS = null;
+        for (const cid of ["studioSummaryCards", "studioSiteMapWrap", "studioPrescreenGrid"]) {
+          const el = document.getElementById(cid);
+          if (el) el.innerHTML = "";
+        }
+        const jp = document.getElementById("studioJobPreview");
+        if (jp) jp.textContent = "";
+        const expW = document.getElementById("studioExportWrap");
+        if (expW) expW.style.display = "none";
         const warnBox = document.getElementById("studioWarningBanner");
         if (warnBox) {
           warnBox.style.display = "block";
           warnBox.style.background = "var(--rose-bg)";
           warnBox.style.color = "var(--rose)";
           warnBox.style.border = "1px solid #fda4af";
-          warnBox.innerHTML = errors.map(e => `✕ INPUT TYPE ERROR: ${e}`).join("<br>");
+          warnBox.innerHTML = errors.map(e => `<strong>&times; INPUT TYPE ERROR:</strong> ${e}`).join("<br>");
         }
         const vb = document.getElementById("studioVerdictBox");
-        if (vb) vb.innerHTML = "<strong>Stopped due to input molecule-type mismatch above.</strong> Fix the dropdown selection or pasted input and click Run again.";
+        if (vb) {
+          vb.style.background = "var(--rose-bg)";
+          vb.style.border = "1px solid #fda4af";
+          vb.style.borderLeft = "4px solid var(--rose)";
+          vb.innerHTML = "<strong>Stopped due to input validation error above.</strong> Previous Stage 1 outputs and co-folding jobs were cleared so no stale file can be downloaded. Fix the input or molecule type and click Run again.";
+        }
         return;
       }
+      const _expShow = document.getElementById("studioExportWrap");
+      if (_expShow) _expShow.style.display = "block";
       if (entities.length < 2) { showToast("Please enter or upload at least Partner X and Partner Y."); return; }
       if (outPanel) outPanel.style.display = "block";
 
