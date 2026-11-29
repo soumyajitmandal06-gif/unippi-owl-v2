@@ -775,9 +775,12 @@
     #unippiToast.toast-error { background: #9f1239; color: #fff1f2; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: auto; }
     .wrap-table td, .wrap-table th { white-space: normal; word-break: break-word; line-height: 1.45; }
+    #leaderboardTable { border-collapse: separate; border-spacing: 0; }
     #leaderboardTable th, #leaderboardTable td { padding: 7px 8px; font-size: 11.5px; }
-    #leaderboardTable th:nth-child(1), #leaderboardTable td:nth-child(1) { position: sticky; left: 0; z-index: 3; background: var(--bg-soft); }
-    #leaderboardTable th:nth-child(2), #leaderboardTable td:nth-child(2) { position: sticky; left: 42px; z-index: 3; background: var(--bg-card); box-shadow: 2px 0 4px rgba(15,23,42,0.06); }
+    #leaderboardTable th:nth-child(1), #leaderboardTable td:nth-child(1) { position: sticky; left: 0; width: 44px; min-width: 44px; max-width: 44px; box-sizing: border-box; z-index: 3; background: var(--bg-soft); }
+    #leaderboardTable th:nth-child(2), #leaderboardTable td:nth-child(2) { position: sticky; left: 44px; z-index: 3; background: var(--bg-card); box-shadow: 2px 0 4px rgba(15,23,42,0.06); }
+    #leaderboardTable tbody tr:hover td:nth-child(1), #leaderboardTable tbody tr:hover td:nth-child(2) { background: var(--primary-soft); }
+    #leaderboardTable tbody tr.selected-row td:nth-child(1), #leaderboardTable tbody tr.selected-row td:nth-child(2) { background: #e6f2fb; }
     #leaderboardTable thead th:nth-child(1), #leaderboardTable thead th:nth-child(2) { z-index: 5; background: var(--bg-soft); }
     .scroll-hint { font-size: 11.5px; color: var(--text-light); margin-bottom: 6px; }
   </style>
@@ -1928,6 +1931,16 @@
         ordered = ordered.filter(r => keptSet.has(r));
       }
       return { ordered, chains };
+    }
+
+    function isCcdCodeJS(str) {
+      const s = (str || "").trim();
+      if (!s || s.length > 5 || !/^[A-Za-z0-9]+$/.test(s)) return false;
+      const up = s.toUpperCase();
+      if (AF3_ALLOWED_CCDS.has(up) || Object.prototype.hasOwnProperty.call(CCD_TO_SMILES, up)) return true;
+      // Treat pure 2-5 char organic SMILES (e.g., CCO, CCN, CCC, CCCO, CCl) as SMILES, not CCD
+      if (/^(?:Cl|Br|[CNOSPFI]){2,5}$/.test(s)) return false;
+      return true;
     }
 
     function validateSmilesSyntaxJS(smiles) {
@@ -3373,8 +3386,8 @@
         const text = sf.text;
         const { atoms, meta } = parseStructureText(text, sf.name);
         if (!atoms.length) continue;
-        let { ordered, chains } = buildResidues(atoms);
         const splitSpec = getValidatedPhysicsParams(false).splitSpec;
+        let { ordered, chains } = buildResidues(atoms, !splitSpec);
         ({ ordered, chains } = applyDomainSplitJS(ordered, chains, splitSpec, queueLogs));
         const cIds = Object.keys(chains);
         if (cIds.length < 2) continue;
@@ -3947,7 +3960,7 @@
       } else if (["RNA-RNA","DNA-DNA","RNA-DNA"].includes(r.modality)) {
         tips.push(`Nucleic duplex stability is governed by Watson–Crick base-pair H-bonding (${r.hb_base || 0} base H-bonds), base-stacking (${r.pi_stacking || 0} π-stacks), GC content, and ionic shielding (Mg²⁺/NaCl).`);
       } else {
-        if ((r.salt_bridges || 0) < 2) tips.push(`Low electrostatic complementation (${r.salt_bridges} salt bridges) — engineering a complementary Asp/Glu ↔ Arg/Lys pair at peripheral residues can strengthen binding.`);
+        if ((r.salt_bridges || 0) < 2) tips.push(`Low electrostatic complementation (${r.salt_bridges} salt bridge${r.salt_bridges === 1 ? '' : 's'}) — engineering a complementary Asp/Glu ↔ Arg/Lys pair at peripheral residues can strengthen binding.`);
         if ((r.hydrophobic_contacts || 0) < 12) tips.push(`Modest apolar packing (${r.hydrophobic_contacts} HP contacts, wBSA = ${r.wBSA_A2} Å²) — substituting small exposed polar interface residues with Leu/Ile/Phe/Tyr improves hydrophobic burial.`);
       }
       const hs = computeHotspotList(r);
@@ -4551,6 +4564,7 @@
     const STUDIO_SLOT_FILES = { X: null, Y: null };
     const STUDIO_SLOT_PARSED = { X: null, Y: null };
     const STUDIO_SLOT_RESNUMS = { X: null, Y: null };
+    const STUDIO_SLOT_AUTO_NAME = { X: "", Y: "" };
     let EXTRA_STUDIO_COMPONENTS = [];
     let EXTRA_COMP_NEXT_ID = 1;
 
@@ -4626,7 +4640,7 @@
         if (!seq.length) throw new Error("Empty FASTA sequence");
         STUDIO_SLOT_RESNUMS[slot] = null;
         document.getElementById(`slot${slot}Type`).value = "protein";
-        document.getElementById(`slot${slot}Name`).value = hdr || `UniProt_${acc}`;
+        const _autoNmU = hdr || `UniProt_${acc}`; document.getElementById(`slot${slot}Name`).value = _autoNmU; STUDIO_SLOT_AUTO_NAME[slot] = _autoNmU;
         document.getElementById(`slot${slot}Seq`).value = seq;
         const pick = document.getElementById(`slot${slot}ChainPick`);
         if (pick) pick.style.display = "none";
@@ -4639,12 +4653,22 @@
 
     function updateStudioSlotUI(slot) {
       const tp = document.getElementById(`slot${slot}Type`)?.value || "protein";
+      const nmEl = document.getElementById(`slot${slot}Name`);
+      if (nmEl && STUDIO_SLOT_AUTO_NAME[slot] && nmEl.value === STUDIO_SLOT_AUTO_NAME[slot]) {
+        nmEl.value = `Partner_${slot}`;
+        STUDIO_SLOT_AUTO_NAME[slot] = "";
+      }
       const mutEl = document.getElementById(`slot${slot}Mut`);
       if (mutEl) mutEl.style.display = (tp === "protein" || tp === "rna" || tp === "dna") ? "block" : "none";
       refreshSlotBadge(slot);
     }
 
     function onManualSeqEdit(slot) {
+      const nmEl = document.getElementById(`slot${slot}Name`);
+      if (nmEl && STUDIO_SLOT_AUTO_NAME[slot] && nmEl.value === STUDIO_SLOT_AUTO_NAME[slot] && STUDIO_SLOT_FILES[slot]) {
+        nmEl.value = `Partner_${slot}`;
+        STUDIO_SLOT_AUTO_NAME[slot] = "";
+      }
       STUDIO_SLOT_RESNUMS[slot] = null;
       STUDIO_SLOT_FILES[slot] = null;
       STUDIO_SLOT_PARSED[slot] = null;
@@ -4686,7 +4710,7 @@
       if (tp === "protein") badge.textContent = `${val.length} aa${chk.warning ? " (check type)" : ""}`;
       else if (tp === "rna" || tp === "dna") badge.textContent = `${val.length} nt (${tp.toUpperCase()})`;
       else if (tp === "ion") badge.textContent = `Ion: ${val.toUpperCase()}`;
-      else badge.textContent = val.length <= 5 && /^[A-Z0-9]+$/i.test(val) ? `CCD: ${val.toUpperCase()}` : `SMILES (${val.length} chars)`;
+      else badge.textContent = isCcdCodeJS(val) ? `CCD: ${val.toUpperCase()}` : `SMILES (${val.length} chars)`;
     }
 
     function populateSlotFromText(slot, fname, text, fileObj=null) {
@@ -4711,6 +4735,12 @@
       }
       const mergeBtn = document.getElementById("btnMergeXYStructs");
       if (mergeBtn) mergeBtn.style.display = (STUDIO_SLOT_FILES.X && STUDIO_SLOT_FILES.Y) ? "inline-flex" : "none";
+      const _pkEl = document.getElementById(`slot${slot}ChainPick`);
+      if (_pkEl) {
+        const _optM = (_pkEl.innerHTML || "").match(/value="([^"]+)"/);
+        if (_optM) _pkEl.value = _optM[1];
+        else _pkEl.value = Object.keys(STUDIO_SLOT_PARSED[slot] || {})[0] || "";
+      }
       applyPickedSlotChain(slot);
     }
 
@@ -4777,6 +4807,8 @@
         STUDIO_SLOT_RESNUMS[slot] = null;
       }
       updateStudioSlotUI(slot);
+    
+      const _autoNmP = document.getElementById(`slot${slot}Name`)?.value || ""; if (_autoNmP) STUDIO_SLOT_AUTO_NAME[slot] = _autoNmP;
     }
 
     async function runSlotXIntraDomainNow() {
@@ -4924,7 +4956,7 @@
     }
 
     function analyzeLigandStats(val) {
-      const isCcd = val.length <= 5 && /^[A-Z0-9]+$/i.test(val);
+      const isCcd = isCcdCodeJS(val);
       if (isCcd) return { isCcd: true, code: val.toUpperCase(), heavyEst: 0, aromAtoms: 0, halogens: 0, hba: 0, anionicHint: ["ATP","ANP","ADP","GTP","GNP","AMP"].includes(val.toUpperCase()) };
       const hal = (val.match(/Cl|Br|F|I/g) || []).length;
       const arom = (val.match(/[cnos]/g) || []).length;
@@ -4986,7 +5018,7 @@
           }
         }
       } else if (kind === "ligand") {
-        const isCcd = compact.length >= 1 && compact.length <= 5 && /^[A-Za-z0-9]+$/.test(compact);
+        const isCcd = isCcdCodeJS(compact);
         if (!isCcd) {
           if (compact.length >= 25 && /^[ACDEFGHIKLMNPQRSTVWY]+$/.test(compact)) {
             return { error: `Partner ${slotLabel} is set to Small Molecule (SMILES/CCD), but this input looks like a ${compact.length}-aa protein sequence. Switch Partner ${slotLabel} type to Protein.`, warning: "" };
@@ -5539,14 +5571,18 @@
         if ((lS.heavyHalogens || 0) === 0) optTips.push("Test a Cl or Br halogen-bond donor or lipophilic substituent to increase pocket burial and residence time.");
         if (lS.anionicHint && pS.q72 < -5 && !hasIonZ) optTips.push("Anionic ligand paired with acidic protein — add Mg²⁺/Mn²⁺/Zn²⁺ in Slot Z if this is a kinase/metalloenzyme site.");
       } else if (e0.type === "ion" || e1.type === "ion") {
-        const ionE = e0.type === "ion" ? e0 : e1, otherE = e0.type === "ion" ? e1 : e0;
-        const mHit = scanMetalBindingSites(otherE.seq, otherE.type);
-        ci = clamp(0.35 + mHit.strength * 0.18, 0.25, 0.92);
-        xSiteShort = e0 === ionE ? `${ionE.seq.toUpperCase()}²⁺` : `${mHit.motif.slice(0,22)} (${mHit.start}–${mHit.end})`;
-        ySiteShort = e0 === ionE ? `${mHit.motif.slice(0,22)} (${mHit.start}–${mHit.end})` : `${ionE.seq.toUpperCase()}²⁺`;
-        whereInteract = `<strong>${ionE.seq.toUpperCase()}²⁺</strong> is predicted to coordinate <strong>${otherE.name}</strong> at <strong>${mHit.motif}</strong> (positions ${mHit.start}–${mHit.end}: <code>${mHit.seq}</code>).`;
-        siteRows.push([`${ionE.seq.toUpperCase()}²⁺ coordination shell`, `${otherE.name}: ${mHit.start}–${mHit.end} (${mHit.motif})`, "Inner-sphere N/O/S or hydrated outer-sphere chelation", mHit.strength >= 2 ? "Strong Chelating Motif" : "General Electrostatic"]);
-        optTips.push("Confirm tetrahedral (Zn²⁺) vs. octahedral (Mg²⁺/Ca²⁺/Mn²⁺) geometry in 3D via Boltz-1/2 or AF3 co-folding, then audit inner/outer-sphere bonds in Tab 1.");
+        const ionIsX = (e0.type === "ion");
+        const ionE = ionIsX ? e0 : e1;
+        const otherE = ionIsX ? e1 : e0;
+        const ionTag = `${ionE.seq.toUpperCase()}²⁺ coordination shell`;
+        const otherTag = otherE.type === "ligand" ? `${otherE.name} chelating O/N/S group` : (otherE.type === "protein" ? `${otherE.name} Cys/His/Asp/Glu motif` : `${otherE.name} phosphate/base O/N`);
+        xSiteShort = ionIsX ? ionTag : otherTag;
+        ySiteShort = ionIsX ? otherTag : ionTag;
+        whereInteract = `<strong>${ionE.seq.toUpperCase()}²⁺</strong> coordinates electronegative O/N/S donor atoms on <strong>${otherE.name}</strong> (verify exact tetrahedral/octahedral geometry in 3D).`;
+        siteRows.push(ionIsX
+          ? [ionTag, otherTag, "Inner-sphere metal coordination (HSAB donor match)", "Metal-Binding Motif"]
+          : [otherTag, ionTag, "Inner-sphere metal coordination (HSAB donor match)", "Metal-Binding Motif"]);
+        optTips.push("Co-fold in AlphaFold 3 Server or Boltz-1/2 below and audit the resulting 3D metal geometry (HSAB donor match, bond length, and tetrahedral/octahedral angles) in Tab 1.");
       } else if (e0.type === "protein" && e1.type === "protein") {
         const prod = s0.q72 * s1.q72;
         const src0 = s0.has3DSurface ? "3D exposed" : "1D sequence";
@@ -5693,7 +5729,7 @@
 
       LAST_STUDIO_JOBS = { jobName, af3: af3Json, boltz: boltzYaml, chai: chaiFasta, colab: colabSh, colabCell, hasCustomSmiles: hasUnsupportedAf3Lig };
       const fmtSel = document.getElementById("studioPreviewFormat");
-      if (fmtSel && hasUnsupportedAf3Lig) fmtSel.value = "boltz";
+      if (fmtSel && hasUnsupportedAf3Lig && fmtSel.value === "af3") fmtSel.value = "boltz";
       const af3Btn = document.getElementById("btnExportAf3Json");
       if (af3Btn) {
         af3Btn.disabled = !!hasUnsupportedAf3Lig;

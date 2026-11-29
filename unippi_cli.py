@@ -2366,7 +2366,7 @@ def process_structure_file(
     if not atoms:
         return []
 
-    ordered_residues, chains = build_residues(atoms)
+    ordered_residues, chains = build_residues(atoms, auto_split_monomer=(not bool(split_chain)))
     if split_chain:
         try:
             sc_cid, sc_spec = split_chain.split(":", 1)
