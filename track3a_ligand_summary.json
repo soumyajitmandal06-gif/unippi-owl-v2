@@ -1,0 +1,271 @@
+{
+  "git_sha": "c226772",
+  "n_curated": 285,
+  "n_non_covalent": 281,
+  "n_covalent_excluded": 1,
+  "covalent_ids": [
+    "4EZ8_NOH"
+  ],
+  "n_unique_uniprot_clusters": 101,
+  "overall_row_boot": {
+    "n": 281,
+    "r": 0.5786,
+    "r_ci95": [
+      0.492,
+      0.6657
+    ],
+    "rho": 0.5726,
+    "rmse": 2.75,
+    "rmse_ci95": [
+      2.526,
+      2.972
+    ],
+    "mae": 2.203,
+    "bias": 1.539,
+    "baseline_r": 0.5679,
+    "delta_r": 0.0107,
+    "delta_r_ci95": [
+      -0.0509,
+      0.0717
+    ],
+    "p_two": 0.692
+  },
+  "overall_cluster_boot": {
+    "n": 281,
+    "r": 0.5786,
+    "r_ci95": [
+      0.4297,
+      0.7015
+    ],
+    "rho": 0.5726,
+    "rmse": 2.75,
+    "rmse_ci95": [
+      2.467,
+      3.033
+    ],
+    "mae": 2.203,
+    "bias": 1.539,
+    "baseline_r": 0.5679,
+    "delta_r": 0.0107,
+    "delta_r_ci95": [
+      -0.0675,
+      0.0943
+    ],
+    "p_two": 0.806
+  },
+  "vs_nheavy_row_boot": {
+    "n": 281,
+    "r": 0.5786,
+    "r_ci95": [
+      0.492,
+      0.6657
+    ],
+    "rho": 0.5726,
+    "rmse": 2.75,
+    "rmse_ci95": [
+      2.526,
+      2.972
+    ],
+    "mae": 2.203,
+    "bias": 1.539,
+    "baseline_r": 0.4814,
+    "delta_r": 0.0972,
+    "delta_r_ci95": [
+      0.0228,
+      0.172
+    ],
+    "p_two": 0.008
+  },
+  "vs_nheavy_cluster_boot": {
+    "n": 281,
+    "r": 0.5786,
+    "r_ci95": [
+      0.4297,
+      0.7015
+    ],
+    "rho": 0.5726,
+    "rmse": 2.75,
+    "rmse_ci95": [
+      2.467,
+      3.033
+    ],
+    "mae": 2.203,
+    "bias": 1.539,
+    "baseline_r": 0.4814,
+    "delta_r": 0.0972,
+    "delta_r_ci95": [
+      0.0009,
+      0.1849
+    ],
+    "p_two": 0.048
+  },
+  "non_metallo_row_boot": {
+    "n": 230,
+    "r": 0.6096,
+    "r_ci95": [
+      0.5113,
+      0.6952
+    ],
+    "rho": 0.6011,
+    "rmse": 2.653,
+    "rmse_ci95": [
+      2.423,
+      2.861
+    ],
+    "mae": 2.14,
+    "bias": 1.467
+  },
+  "metallo_row_boot": {
+    "n": 51,
+    "r": 0.3724,
+    "r_ci95": [
+      0.1516,
+      0.5793
+    ],
+    "rho": 0.4063,
+    "rmse": 3.153,
+    "rmse_ci95": [
+      2.511,
+      3.832
+    ],
+    "mae": 2.491,
+    "bias": 1.864
+  },
+  "uis_recall_050": 0.8648,
+  "uis_recall_070": 0.5053,
+  "unmodeled_or_prep_filtered": [
+    "2VUK_P83",
+    "4HT2_V50",
+    "7LD9_XU7"
+  ],
+  "stratifications": {
+    "fragment_lt20": {
+      "n": 70,
+      "r": 0.5386,
+      "rho": 0.5724,
+      "rmse": 2.579,
+      "mae": 1.883,
+      "bias": 1.152
+    },
+    "druglike_20_35": {
+      "n": 160,
+      "r": 0.3683,
+      "rho": 0.3784,
+      "rmse": 2.738,
+      "mae": 2.223,
+      "bias": 1.74
+    },
+    "large_gt35": {
+      "n": 51,
+      "r": 0.1883,
+      "rho": 0.1549,
+      "rmse": 3.006,
+      "mae": 2.582,
+      "bias": 1.438
+    },
+    "pre_2016": {
+      "n": 75,
+      "r": 0.6725,
+      "rho": 0.6506,
+      "rmse": 2.479,
+      "mae": 1.993,
+      "bias": 1.125
+    },
+    "post_2016": {
+      "n": 206,
+      "r": 0.5426,
+      "rho": 0.5394,
+      "rmse": 2.842,
+      "mae": 2.28,
+      "bias": 1.689
+    }
+  },
+  "within_target_ranking_power": {
+    "n_clusters_unippi": 43,
+    "mean_rho_unippi_all": 0.3501,
+    "median_rho_unippi_all": 0.4,
+    "n_clusters_nheavy_defined": 41,
+    "mean_rho_unippi_matched": 0.3403,
+    "mean_rho_nheavy_defined": 0.371,
+    "constant_nheavy_clusters_where_baseline_undefined": [
+      {
+        "uniprot": "P09455",
+        "n_ligs": 5,
+        "unippi_rho": null
+      },
+      {
+        "uniprot": "P26281",
+        "n_ligs": 4,
+        "unippi_rho": 0.4
+      },
+      {
+        "uniprot": "P9WPP7",
+        "n_ligs": 5,
+        "unippi_rho": 0.7
+      }
+    ]
+  },
+  "exclusion_forensics": {
+    "2VUK_P83": {
+      "prep_status": "missing_prot_or_target_lig",
+      "n_raw_coord_lines": 0,
+      "record_groups": {},
+      "elements": {}
+    },
+    "4HT2_V50": {
+      "prep_status": "missing_prot_or_target_lig",
+      "n_raw_coord_lines": 46,
+      "record_groups": {
+        "HETATM": 46
+      },
+      "elements": {
+        "F": 8,
+        "C": 24,
+        "S": 4,
+        "O": 4,
+        "N": 6
+      }
+    },
+    "7LD9_XU7": {
+      "prep_status": "missing_prot_or_target_lig",
+      "n_raw_coord_lines": 10,
+      "record_groups": {
+        "HETATM": 10
+      },
+      "elements": {
+        "B": 1,
+        "O": 4,
+        "C": 4,
+        "N": 1
+      }
+    }
+  },
+  "track3b_ternary_glues_summary": {
+    "n_glues_tested": 8,
+    "n_glues_passed_exact1": 8,
+    "n_metal_bridges_5zc9": 1,
+    "binary_single_chain_controls_clean": "1/1",
+    "diverse_multichain_controls_clean": "10/10",
+    "combined_specificity_controls_clean": "11/11"
+  },
+  "exclusion_forensics_detailed": {
+    "2VUK_P83": "Unmodeled in RCSB structure (0 coordinate lines in _atom_site)",
+    "4HT2_V50": {
+      "n_prot_atom_lines": 2220,
+      "n_lig_coord_lines": 46,
+      "sample_lig_row": "HETATM 2222 F  F13 B V50 F  3 .   ? -2.670  17.477  -4.809  0.50 8.54  ? ? ? ? ? ? 302 V50 A F13 1",
+      "covalent_struct_conn_hits": 0
+    },
+    "7LD9_XU7": {
+      "n_prot_atom_lines": 4264,
+      "n_lig_coord_lines": 10,
+      "sample_lig_row": "HETATM 4377 B  BAI B XU7 N 8 .   ? -22.737 -28.692 -10.665 0.90 13.95  ? ? ? ? ? ? 1104 XU7 B BAI 1",
+      "covalent_struct_conn_hits": 0
+    }
+  },
+  "exclusion_forensics_exact": {
+    "2VUK_P83": "Unmodeled in RCSB _atom_site (0 coordinate lines)",
+    "4HT2_V50": "Excluded by altloc in ('.','A') prep filter (modeled exclusively under label_alt_id='B', occ=0.50)",
+    "7LD9_XU7": "Excluded by altloc in ('.','A') prep filter (boronic-acid inhibitor modeled under label_alt_id='B', occ=0.90)"
+  }
+}

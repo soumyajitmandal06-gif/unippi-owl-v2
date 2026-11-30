@@ -1005,7 +1005,7 @@
         <div id="plainEnglishConclusionBox" style="margin-bottom:14px; padding:15px 18px; border-radius:8px; background:var(--bg-soft); border:1px solid var(--border); border-left:4px solid var(--primary); font-size:13.5px; line-height:1.6;"></div>
         <div id="patternCallout" style="margin-bottom:12px; padding:13px 16px; border-radius:8px; background:var(--bg-soft); border:1px solid var(--border); border-left:4px solid var(--primary); font-size:13.5px;"></div>
         <details class="math-accordion">
-          <summary><span>Transparent Step-by-Step Mathematical Derivation (SASA, PRODIGY, 8-Channel Physics &amp; UIS)</span></summary>
+          <summary><span id="derivationSummaryTitle">Transparent Step-by-Step Mathematical Derivation (SASA, PRODIGY, 8/9-Channel Physics &amp; UIS)</span></summary>
           <div id="stepByStepMathBox" style="padding:14px 16px; background:#ffffff; font-size:13px;"></div>
         </details>
       </div>
@@ -3087,7 +3087,7 @@
       const _wParts = [];
       if (_pResAll.length) _wParts.push(`protein ${_pAtPerRes.toFixed(1)} heavy atoms/res`);
       if (_nResAll.length) _wParts.push(`nucleic ${_nAtPerRes.toFixed(1)} heavy atoms/res`);
-      const incompleteAtomsWarning = ((_pResAll.length && _pAtPerRes < 5.0) || (_nResAll.length && _nAtPerRes < 14.0))
+      const incompleteAtomsWarning = ((_pResAll.length && _pAtPerRes < 5.0) || (_nResAll.length >= 3 && _nAtPerRes < 14.0))
         ? `Backbone-only / incomplete atoms detected (${_wParts.join(", ")}). All-atom side chains & bases are required for accurate ΔG scoring.`
         : "";
       const rnaTotSpec = nSb + nHbBase + nHb2oh + nHbBb + nPi + nCatPi;
@@ -3829,7 +3829,7 @@
               <strong>Step 1 (Chain Topology &amp; Contact Detection at d<sub>min</sub> ≤ ${cutoffA} Å):</strong>
               Parsed 3D coordinates: Chain ${cAName} = <strong>${fLenA} ${uA}</strong>, Chain ${cBName} = <strong>${fLenB} ${uB}</strong> (${r.pct_disordered ?? 0}% flexible/disordered residues).
               Detected <strong>${nConf} confident physics-core pair${nConf === 1 ? '' : 's'} (≤5.5 Å)</strong> (${nRaw} pair${(nRaw) === 1 ? '' : 's'} shown at ≤${cutoffA} Å) across <strong>${r.intf_residues} unique contacting interface residues</strong> within <strong>${(r.lociA && r.lociA.includes(":")) ? r.lociA : `${cAName}:${r.lociA || "—"}`} &leftrightarrow; ${cBName}:${r.lociB || "—"}</strong>
-              (${r.salt_bridges} Salt Bridges [≤4.0 Å], ${r.h_bonds} H-Bonds [≤3.5 Å]${r.covalent_bonds ? `, ${r.covalent_bonds} Covalent [≤1.95 Å]` : ""}${isNucUI ? ` [Base:${r.hb_base||0}, 2'-OH:${r.hb_2oh||0}, BB:${r.hb_backbone||0}]` : ""}, ${r.hydrophobic_contacts} Hydrophobic [≤4.5 Å]${isNucUI ? `, ${r.pi_stacking||0} Base π-Stacks, ${r.cation_pi||0} Cation-π, SSI = ${(r.rna_specificity_idx||0).toFixed(2)}` : ""}${isLigUI ? `, ${r.pi_stacking||0} Ring π-Stacks, ${r.cation_pi||0} Cat-π, ${r.halogen_bonds||0} X-Bonds, Burial = ${(r.lig_burial_pct||0).toFixed(1)}%` : ""}${isMetUI ? `, ${r.metal_coord_bonds||0} Inner-Sphere / ${r.metal_outer_bonds||0} Outer-H2O Metal Bonds` : ""}).
+              (${r.salt_bridges} Salt Bridges [≤4.0 Å], ${r.h_bonds} H-Bonds [≤3.5 Å]${r.covalent_bonds ? `, ${r.covalent_bonds} Covalent [≤1.95 Å]` : ""}${r.disulfides ? `, ${r.disulfides} Inter-Chain Disulfide${r.disulfides === 1 ? "" : "s"} [S–S ≤2.3 Å]` : ""}${isNucUI ? ` [Base:${r.hb_base||0}, 2'-OH:${r.hb_2oh||0}, BB:${r.hb_backbone||0}]` : ""}, ${r.hydrophobic_contacts} Hydrophobic [≤4.5 Å]${isNucUI ? `, ${r.pi_stacking||0} Base π-Stacks, ${r.cation_pi||0} Cation-π, SSI = ${(r.rna_specificity_idx||0).toFixed(2)}` : ""}${isLigUI ? `, ${r.pi_stacking||0} Ring π-Stacks, ${r.cation_pi||0} Cat-π, ${r.halogen_bonds||0} X-Bonds, Burial = ${(r.lig_burial_pct||0).toFixed(1)}%` : ""}${isMetUI ? `, ${r.metal_coord_bonds||0} Inner-Sphere / ${r.metal_outer_bonds||0} Outer-H2O Metal Bonds` : ""}).
             </div>
             <div style="background:#fff; padding:7px 10px; border-radius:6px; border:1px solid var(--border);">
               <strong>Step 2 (IDR-Immune Confidence Weighting w<sub>i,j</sub> &amp; Local Interaction Score LIS):</strong>
@@ -3904,8 +3904,8 @@
         </tr>
         <tr>
           <td><strong>4. Structural Integrity &amp; Kink Audit</strong></td>
-          <td>Strained Helical Prolines = ${r.helical_prolines} · Covalent Bonds = ${r.covalent_bonds || 0} · Steric Clashes = ${r.steric_clashes}</td>
-          <td>${(() => { const notes = []; if (r.helical_prolines > 0) notes.push(`DIAGNOSTIC WARNING: ${r.helical_prolines} strained internal α-helical Proline(s) detected.`); if ((r.steric_clashes || 0) >= 5) notes.push(`SEVERE CLASH WARNING: ${r.steric_clashes} heavy-atom steric clashes (< 2.2 Å) detected — energy minimization required.`); else if ((r.steric_clashes || 0) > 0) notes.push(`MINOR CLOSE CONTACT: ${r.steric_clashes} inter-chain heavy-atom clash(es) (< 2.2 Å) detected — inspect local side-chain packing.`); if (r.covalent_bonds > 0) notes.push(`${r.covalent_bonds} inter-chain covalent bond(s) (≤ 1.95 Å) detected and excluded from clash penalties.`); if (r.incomplete_atoms_warning) notes.push("INCOMPLETE BACKBONE-ONLY TRACE."); return notes.length ? notes.join(" ") : "No strained helical Prolines or steric clashes detected."; })()}</td>
+          <td>Strained Helical Prolines = ${r.helical_prolines} · Covalent Bonds = ${r.covalent_bonds || 0} · Inter-Chain Disulfides = ${r.disulfides || 0} · Steric Clashes = ${r.steric_clashes}</td>
+          <td>${(() => { const notes = []; if (r.helical_prolines > 0) notes.push(`DIAGNOSTIC WARNING: ${r.helical_prolines} strained internal α-helical Proline(s) detected.`); if ((r.steric_clashes || 0) >= 5) notes.push(`SEVERE CLASH WARNING: ${r.steric_clashes} heavy-atom steric clashes (< 2.2 Å) detected — energy minimization required.`); else if ((r.steric_clashes || 0) > 0) notes.push(`MINOR CLOSE CONTACT: ${r.steric_clashes} inter-chain heavy-atom clash(es) (< 2.2 Å) detected — inspect local side-chain packing.`); if (r.covalent_bonds > 0) notes.push(`${r.covalent_bonds} inter-chain covalent bond(s) (≤ 1.95 Å) detected and excluded from clash penalties.`); if ((r.disulfides || 0) > 0) notes.push(`COVALENT DISULFIDE TETHER: ${r.disulfides} inter-chain Cys–Cys disulfide bond(s) (S–S ≤ 2.3 Å) covalently cross-link these chains (excluded from clash penalties); equilibrium non-covalent Kd does not apply under oxidizing conditions.`); if (r.incomplete_atoms_warning) notes.push("INCOMPLETE BACKBONE-ONLY TRACE."); return notes.length ? notes.join(" ") : "No strained helical Prolines or steric clashes detected."; })()}</td>
         </tr>
         <tr>
           <td><strong>5. Full Chain Lengths, Loci &amp; Sequence Fingerprint</strong></td>
@@ -3914,6 +3914,16 @@
         </tr>
       `;
 
+      const derivTitleEl = document.getElementById("derivationSummaryTitle");
+      if (derivTitleEl) {
+        derivTitleEl.textContent = isNucUI
+          ? `Transparent Step-by-Step Mathematical Derivation (SASA, Dedicated 9-Channel ${r.modality} Physics & UIS)`
+          : (isLigUI
+            ? "Transparent Step-by-Step Mathematical Derivation (SASA, Pocket Burial, Small-Molecule Physics & UIS)"
+            : (isMetUI
+              ? "Transparent Step-by-Step Mathematical Derivation (HSAB Metal Coordination Geometry, SASA & UIS)"
+              : "Transparent Step-by-Step Mathematical Derivation (SASA, PRODIGY, 8-Channel Physics & UIS)"));
+      }
       const ligBtn = document.getElementById("btnDownloadLigandSDF");
       if (ligBtn) ligBtn.style.display = (r.sdfText && r.sdfText.length > 0) ? "inline-flex" : "none";
       resetTableScrolls(false);
@@ -3935,6 +3945,9 @@
       const incBanner = r.incomplete_atoms_warning
         ? `<div style="background:var(--amber-bg); color:var(--amber); border:1px solid #fcd34d; padding:8px 11px; border-radius:6px; margin-bottom:8px; font-size:12.5px; font-weight:700;">⚠ INCOMPLETE ALL-ATOM INPUT: ${r.incomplete_atoms_warning}</div>`
         : "";
+      const covBanner = ((r.disulfides || 0) > 0)
+        ? `<div style="background:#eef2ff; color:#3730a3; border:1px solid #c7d2fe; padding:8px 11px; border-radius:6px; margin-bottom:8px; font-size:12.5px; font-weight:700;">⛓ COVALENTLY CROSS-LINKED COMPLEX (${r.disulfides} Inter-Chain Disulfide Bond${r.disulfides === 1 ? "" : "s"}, S–S ≤ 2.3 Å): Chains are covalently tethered under oxidizing conditions; reported ΔG (${r.dG_uni_kcal.toFixed(2)} kcal/mol) and K<sub>d</sub> (${kdStr}) reflect non-covalent interface packing only, not reversible dissociation equilibrium.</div>`
+        : "";
       const verdictTxt = r.incomplete_atoms_warning
         ? `<strong style="color:var(--amber);">UNRELIABLE (INCOMPLETE BACKBONE-ONLY STRUCTURE)</strong> — Missing side-chain/base atoms prevent valid all-atom ΔG evaluation (UIS = ${r.UIS.toFixed(3)}, ΔG = ${r.dG_uni_kcal.toFixed(2)} kcal/mol).`
         : (isMonoSplit
@@ -3950,6 +3963,7 @@
 
       const drivers = [];
       if ((r.covalent_bonds||0) > 0) drivers.push(`${r.covalent_bonds} covalent adduct bond(s) [≤1.95 Å]`);
+      if ((r.disulfides||0) > 0) drivers.push(`${r.disulfides} inter-chain covalent disulfide bond(s) [S–S ≤2.3 Å]`);
       if ((r.metal_coord_bonds||0) > 0) drivers.push(`${r.metal_coord_bonds} inner-sphere metal coordination bond(s)`);
       if ((r.salt_bridges||0) > 0) drivers.push(`${r.salt_bridges} electrostatic salt bridge(s)`);
       if ((r.pi_stacking||0) + (r.cation_pi||0) > 0) drivers.push(`${(r.pi_stacking||0)} π-stack(s) & ${(r.cation_pi||0)} cation–π interaction(s)`);
@@ -3969,6 +3983,7 @@
 
       const tips = [];
       if ((r.covalent_bonds||0) > 0) tips.push(`Covalent adduct note: reported ΔG reflects non-covalent pocket packing (Kᵢ), not the irreversible covalent bond enthalpy (k_inact/K_I).`);
+      if ((r.disulfides||0) > 0) tips.push(`Inter-chain disulfide note: ${r.disulfides} covalent S–S cross-link(s) tether these chains; reported ΔG/Kd reflects non-covalent packing stability (e.g., under reducing conditions), not covalent bond enthalpy.`);
       if (r.steric_clashes > 0) tips.push(`Relieve ${r.steric_clashes} steric clash(es) (<2.2 Å) via side-chain repacking or local energy minimization (FoldX/Rosetta).`);
       if (r.helical_prolines > 0) tips.push(`Inspect ${r.helical_prolines} strained internal helical Proline(s) — mutating Pro to Ala/Leu may restore helical packing.`);
       if (["PROTEIN-LIGAND","RNA-LIGAND","DNA-LIGAND","TERNARY-GLUE"].includes(r.modality)) {
@@ -3988,12 +4003,45 @@
         if ((r.hydrophobic_contacts || 0) < 12) tips.push(`Modest apolar packing (${r.hydrophobic_contacts} HP contacts, wBSA = ${r.wBSA_A2} Å²) — substituting small exposed polar interface residues with Leu/Ile/Phe/Tyr improves hydrophobic burial.`);
       }
       const hs = computeHotspotList(r);
-      if (hs.length) tips.push(`Protect top anchoring hotspots (${hs.slice(0,3).map(h=>h.label.split(" ")[0]).join(", ")}) — mutating these will strongly weaken binding; target lower-ranked peripheral residues instead for affinity maturation.`);
+      const _PROT_AA_SET = new Set(["ALA","ARG","ASN","ASP","CYS","GLN","GLU","GLY","HIS","ILE","LEU","LYS","MET","PHE","PRO","SER","THR","TRP","TYR","VAL","MSE","SEP","TPO","PTR","TYS","CSO","CSD","CME","HYP","KCX","MLY","M3L","ALY","PCA","CGU","LLP","FME","OCS","SEC","PYL","CAS","CSS","M3R","SNN"]);
+      const _isPureNuc = ["RNA-RNA","DNA-DNA","RNA-DNA"].includes(r.modality);
+      const _isLigProtMod = ["PROTEIN-LIGAND","TERNARY-GLUE"].includes(r.modality);
+      const _isNoProtMod = ["RNA-RNA","DNA-DNA","RNA-DNA","RNA-LIGAND","DNA-LIGAND","RNA-METAL","DNA-METAL","LIGAND-METAL","LIGAND-LIGAND"].includes(r.modality);
+      const _protHs = hs.filter(h => {
+        const tok = (h.label || "").split(" ")[0];
+        const idxCol = tok.indexOf(":");
+        if (idxCol < 0) return false;
+        const ch = tok.slice(0, idxCol);
+        const resName = tok.slice(idxCol + 1).replace(/-?\d+[A-Za-z]?$/, "");
+        if (["PROTEIN-LIGAND","PROTEIN-METAL"].includes(r.modality) && ch === cB) return false;
+        return _PROT_AA_SET.has(resName);
+      });
+      if (_isPureNuc) {
+        if (hs.length) tips.push(`Key base-pair anchors (${hs.slice(0,3).map(h=>h.label.split(" ")[0]).join(", ")}) dominate duplex stability — mismatches or abasic lesions at these positions will sharply lower Tₘ.`);
+      } else if (!_isNoProtMod && _protHs.length) {
+        if (_isLigProtMod) {
+          tips.push(`Protect key pocket-lining protein residues (${_protHs.slice(0,3).map(h=>h.label.split(" ")[0]).join(", ")}) — mutating these anchors will weaken binding; optimize peripheral pocket contacts or ligand substituents instead.`);
+        } else {
+          tips.push(`Protect top anchoring protein hotspots (${_protHs.slice(0,3).map(h=>h.label.split(" ")[0]).join(", ")}) — mutating these will strongly weaken binding; target lower-ranked peripheral residues instead for affinity maturation.`);
+        }
+      }
+
+      const maeNote = isMonoSplit
+        ? "Single-chain intra-domain packing score only — not an intermolecular binding Kd."
+        : (_isPureNuc
+          ? "Nucleic duplex ΔG is an effective contact-based stability estimate (ionic strength & nearest-neighbor Tₘ dependent); evaluate alongside UIS for relative duplex ranking."
+          : (["PROTEIN-LIGAND","RNA-LIGAND","DNA-LIGAND","TERNARY-GLUE"].includes(r.modality)
+            ? "Zero-shot rigid-structure ΔG carries ~2.2 kcal/mol typical MAE on small-molecule complexes; prioritize relative ranking and UIS together rather than absolute Kd alone."
+            : (["PROTEIN-RNA","PROTEIN-DNA"].includes(r.modality)
+              ? "Zero-shot rigid-structure ΔG carries ~2.7–2.9 kcal/mol typical MAE on protein–nucleic acid complexes (salt-dependent); prioritize relative ranking and UIS together."
+              : (["PROTEIN-METAL","RNA-METAL","DNA-METAL","LIGAND-METAL","METAL-BRIDGE"].includes(r.modality)
+                ? "Metal coordination ΔG reflects effective HSAB/geometry stability rather than absolute aqueous metal-exchange Kd; evaluate alongside Q_met and UIS."
+                : "Rigid-structure ΔG carries ~2.5 kcal/mol typical MAE on experimental PPIs; prioritize relative ΔΔG ranking and UIS together rather than absolute Kd alone."))));
 
       const lociStr = (r.lociA && r.lociA !== "None") ? `${r.lociA.includes(":") ? r.lociA : `${cA}:${r.lociA}`} ↔ ${cB}:${r.lociB}` : "No ordered binding core";
       box.innerHTML = `
-        ${incBanner}<div style="font-weight:800; text-transform:uppercase; font-size:11.5px; letter-spacing:0.06em; color:var(--text-muted); margin-bottom:6px;">Plain-English Conclusion &amp; Affinity Optimization Advisor (3D Atomic Audit)</div>
-        <div><strong>1. Interaction Verdict:</strong> ${verdictTxt} <span style="color:var(--text-muted); font-size:12px;">(Rigid-structure ΔG carries ~2.5 kcal/mol typical MAE on experimental PPIs; prioritize relative ΔΔG ranking and UIS together rather than absolute Kd alone.)</span></div>
+        ${incBanner}${covBanner}<div style="font-weight:800; text-transform:uppercase; font-size:11.5px; letter-spacing:0.06em; color:var(--text-muted); margin-bottom:6px;">Plain-English Conclusion &amp; Affinity Optimization Advisor (3D Atomic Audit)</div>
+        <div><strong>1. Interaction Verdict:</strong> ${verdictTxt} <span style="color:var(--text-muted); font-size:12px;">(${maeNote})</span></div>
         <div style="margin-top:5px;"><strong>2. Which Part of X Interacts with Which Part of Y:</strong> Binding spans <strong>${lociStr}</strong> (${r.confContactCount} confident atomic pairs), driven by ${driverStr}. Key anchors: ${pairDesc}.</div>
         <div style="margin-top:5px;"><strong>3. How to Make This Interaction Stronger:</strong> ${tips.slice(0,3).join(" ")}</div>
       `;

@@ -1,0 +1,649 @@
+pdb_id,na_type,pdb_cell_raw,n_assays,dG_exp_kcal,dG_exp_iqr,temp_K,pH,stoichiometry,method,year,protein_name,na_name
+1A73,DNA,1a73,1,-15.0,0.0,298.0,10.0,-,Gel shift,2000,Intron-encoded endonuclease I-PpoI,DNA
+1AAY,DNA,1aay,3,-11.28,1.26,298.0,7.4,-,Gel shift,1999,Early growth response protein 1,zinc finger binding site
+1AIS,DNA,1ais,18,-9.145,1.302,308.0,7.0,0.74,Isothermal Titration Calorimetry (ITC),1998,TATA-box-binding protein,TATA-box
+1AZ0,DNA,1az0,2,-14.735,2.695,295.0,7.5,1,Gel shift,1999,Type-2 restriction enzyme EcoRV,16-mer
+1AZP,DNA,1azp,1,-8.22,0.0,298.0,6.8,1,Fluorescence,1996,DNA-binding protein 7d,poly(dGdC)poly(dGdC)
+1B3T,DNA,1b3t,2,-10.29,1.98,298.0,7.5,-,Gel shift,2000,Epstein-Barr nuclear antigen 1,EBNA1 recognition site 1
+1B69,DNA,1b69,1,-9.6,0.0,298.0,6.0,-,Fluorescence,1999,Transposase from transposon Tn916,DNA
+1B72,DNA,1b72,4,-7.365,0.612,298.0,7.5,-,Gel shift,2003,Homeobox protein Hox-B1,ds DNA(TGAT)
+1B8I,DNA,1b8i,3,-13.69,1.14,295.0,10.0,-,Gel shift,2009,Homeotic protein ultrabithorax,Sal
+1B94,DNA,1b94,6,-15.75,3.96,295.0,7.5,-,Gel shift,2011,Type-2 restriction enzyme EcoRV,DNA
+1BDI,DNA,1bdi,1,-11.73,0.0,298.0,7.5,-,Fluorescence anisotropy,,HTH-type transcriptional repressor PurR,24 mer
+1BDT,DNA,1bdt,1,-9.63,0.0,298.0,7.5,-,Gel shift,1999,Transcriptional repressor arc,calf-thymus DNA
+1BDV,DNA,1bdv,1,-14.89,0.0,298.0,7.5,-,Gel shift,1999,Transcriptional repressor arc,Operator subsite DNA
+1BF5,DNA,1bf5,1,-9.8,0.0,298.0,7.0,-,Surface plasmon resonance (SPR),2016,Signal transducer and activator of transcription 1-alpha/bet,DNA (5'-D(*AP*CP*AP*GP*TP*TP*TP*CP*CP*CP*GP*TP*AP*AP*AP*TP*G
+1BHM,DNA,1bhm,5,-12.26,0.1,294.0,7.3,2,Filter binding,2001,Type-2 restriction enzyme BamHI,23bp oligomer
+1BNZ,DNA,1bnz,1,-7.65,0.0,298.0,7.5,1,Isothermal Titration Calorimetry (ITC),1998,DNA-binding protein 7d,poly(dAdT)
+1BUA,DNA,1bua,1,-13.85,0.0,295.0,7.5,-,Gel shift,1999,Type-2 restriction enzyme EcoRV,DNA
+1BY4,DNA,1by4,2,-8.68,0.09,298.0,7.3,-,Fluorescence anisotropy,2000,Retinoic acid receptor RXR-alpha,DNA
+1CIT,DNA,1cit,1,-12.27,0.0,298.0,7.2,-,Gel shift,1992,Nuclear receptor subfamily 4 group A member 1,ssDNA
+1CKQ,DNA,1ckq,1,-15.71,0.0,298.0,7.5,-,Filter binding,1990,Type-2 restriction enzyme EcoRI,dsDNA
+1CKT,DNA,1ckt,8,-8.575,0.385,284.0,7.0,-,Fluorescence stopped-flow,2000,High mobility group protein B1,Probe A
+1CLQ,DNA,1clq,2,-9.595,0.125,298.0,7.4,-,Fluorescence anisotropy,2011,DNA-directed DNA polymerase,HS2B
+1CMA,DNA,1cma,13,-10.34,3.29,298.0,7.0,1,Surface plasmon resonance (SPR),1995,Met repressor,met-box
+1CW0,DNA,1cw0,2,-12.6,0.35,310.0,7.25,1,Gel shift,2001,Very short patch repair protein,35-mers (Dcm methylation site)
+1D02,DNA,1d02,41,-7.99,0.53,298.0,7.5,0.9,Isothermal Titration Calorimetry (ITC),2001,Type-2 restriction enzyme MunI,SP(specific site)
+1DE8,DNA,1de8,59,-7.92,1.3,310.0,7.6,-,Gel shift,2004,DNA-,ds 14R8
+1DH3,DNA,1dh3,3,-11.86,0.13,298.0,7.5,-,Fluorescence anisotropy,2000,Cyclic AMP-responsive element-binding protein 1,DNA
+1DP7,DNA,1dp7,1,-9.29,0.0,298.0,7.4,1,Surface plasmon resonance (SPR),1998,MHC class II regulatory factor RFX1,EF-C/MDBP target site(13bp biotinylated DNA)
+1E7J,DNA,1e7j,1,-8.32,0.0,303.0,6.0,-,Gel shift,2001,High mobility group protein D,dsDNA
+1EBM,DNA,1ebm,1,-10.25,0.0,277.0,7.6,-,Gel shift,2004,N-glycosylase/DNA lyase Includes: 8-oxoguanine DNA glycosyla,o 8-oxoG.
+1ECR,DNA,1ecr,1,-9.16,0.0,298.0,7.5,1,Surface plasmon resonance (SPR),2000,DNA replication terminus site-binding protein,ss-rTerB
+1EMH,DNA,1emh,1,-6.88,0.0,298.0,7.6,-,Fluorescence,2006,Uracil-DNA glycosylase,HAP-G DNA
+1EWQ,DNA,1ewq,1,-7.29,0.0,294.0,7.8,-,Gel shift,2001,DNA mismatch repair protein MutS,ds DNA
+1EYG,DNA,1eyg,8,-10.865,1.695,298.0,8.1,-,Fluorescence,1994,Single-stranded DNA-binding protein,dC(pC)34
+1F4K,DNA,1f4k,1,-13.51,0.0,277.0,7.5,-,Gel shift,2000,Replication termination protein,DNA
+1F5T,DNA,1f5t,1,-8.64,0.0,298.0,7.3,-,Gel shift,2000,Diphtheria toxin repressor,probe A DNA
+1FOS,DNA,1fos,3,-9.13,0.025,298.0,8.0,-,Isothermal Titration Calorimetry (ITC),2011,Transcription factor AP-1,TRE duplex
+1FZP,DNA,1fzp,2,-13.37,0.32,298.0,7.6,-,Gel shift,2003,Transcriptional regulator SarA,hla
+1G9Z,DNA,1g9z,1,-13.76,0.0,310.0,8.0,-,Gel shift,2007,DNA endonuclease I-CreI,5'-D(*GP*CP*AP*AP*AP*AP*CP*GP*TP*CP*GP*TP*GP*A)-3'
+1GCC,DNA,1gcc,1,-13.33,0.0,298.0,7.5,-,Gel shift,1998,Ethylene-responsive transcription factor 1A,GCC box(16 bp)
+1GJI,DNA,1gji,1,-10.78,0.0,310.0,7.5,-,Fluorescence polarization,2001,Proto-oncogene c-Rel,IL-2 CD28RE
+1GLU,DNA,1glu,20,-15.15,7.953,293.0,7.4,2,Fluorescence,1996,Glucocorticoid receptor,pGE
+1GU4,DNA,1gu4,2,-10.41,0.0,318.0,7.5,-,Isothermal Titration Calorimetry (ITC),2019,CCAAT/enhancer-binding protein beta,DNA
+1H88,DNA,1h88,1,-10.16,0.0,298.0,7.4,-,Surface plasmon resonance (SPR),2002,Transcriptional activator Myb,DNA(5'-(*GP*AP*TP*GP*TP*GP*GP*CP*GP*CP*AP* AP*TP*CP*CP*TP*TP
+1H8A,DNA,1h8a,2,-10.925,0.895,294.0,7.4,-,Surface plasmon resonance (SPR),2002,Transcriptional activator Myb,mim-1
+1H9T,DNA,1h9t,1,-12.98,0.0,298.0,7.5,-,Gel shift,1992,Fatty acid metabolism regulator protein,fadB operator
+1HCQ,DNA,1hcq,5,-9.68,0.83,298.0,7.0,-,Isothermal Titration Calorimetry (ITC),2010,Estrogen receptor,21-mer DNA
+1HCR,DNA,1hcr,9,-10.62,0.21,298.0,8.0,1,Gel shift,1996,DNA-invertase hin,Hin recombination site 26-bp(hixL)
+1HJB,DNA,1hjb,1,-10.15,0.0,298.0,7.5,-,Surface plasmon resonance (SPR),2001,Runt-related transcription factor 1,DNA
+1HRY,DNA,1hry,4,-13.725,4.033,293.0,6.0,-,Isothermal Titration Calorimetry (ITC),2004,Sex-determining region Y protein,SRY-specific
+1HVN,DNA,1hvn,1,-7.35,0.0,303.0,6.5,-,NMR,1993,Gag polyprotein,DNA
+1HVO,DNA,1hvo,1,-6.87,0.0,303.0,6.5,2:1;,NMR,1993,Gag polyprotein,DNA
+1I8M,DNA,1I8M,14,-8.25,2.683,293.0,7.0,-,Fluorescence,2003,Immunoglobulin IgG,ssDNA 1
+1IG4,DNA,1ig4,3,-9.99,0.585,298.0,6.5,-,Quartz Crystal Microbalance (QCM),2008,Methyl-CpG-binding domain protein 1,Methylated DNA
+1IGN,DNA,1ign,1,-14.844,0.0,298.0,8.0,-,Gel shift,1996,DNA-binding protein RAP1,DNA
+1IHF,DNA,1ihf,13,-8.64,1.2,293.0,8.3,-,Gel shift,2006,Integration host factor subunit alpha,ds DNA
+1IJW,DNA,1ijw,1,-11.4,0.0,296.0,7.5,-,Gel shift,2002,DNA-invertase hin,DNA
+1IMH,DNA,1imh,1,-10.26,0.0,298.0,7.4,-,Gel shift,2002,Nuclear factor of activated T-cells 5,DNA
+1J1V,DNA,1j1v,1,-12.13,0.0,293.0,8.0,1,Gel shift,1995,Chromosomal replication initiator protein DnaA,Box R1/oriC
+1J5K,DNA,1j5k,1,-7.78,0.0,308.0,6.8,-,NMR chemical shift,2002,Heterogeneous nuclear ribonucleoprotein K,DNA
+1J5N,DNA,1j5n,2,-10.945,0.145,299.0,7.5,-,Gel shift,1999,Non-histone chromosomal protein 6A,98-bp DNA
+1J75,DNA,1j75,1,-9.65,0.0,283.0,7.5,-,ultracentrifugation,2001,Z-DNA-binding protein 1,DNA
+1JE8,DNA,1je8,1,-13.4,0.0,298.0,7.5,-,Gel shift,2002,Nitrate/nitrite response regulator protein NarL,20-mer oligonucleotide
+1JEY,DNA,1jey,1,-12.03,0.0,298.0,7.5,-,Gel shift,1993,X-ray repair cross-complementing protein 6,Nicked DNA
+1JJ4,DNA,1jj4,1,-11.99,0.0,298.0,7.9,-,Gel shift,2000,Regulatory protein E2,HARIPIN DNA
+1JK1,DNA,1jk1,1,-13.19,0.0,298.0,7.8,-,Gel shift,2001,Early growth response protein 1,DNA duplex
+1JMC,DNA,1jmc,10,-10.235,2.19,298.0,7.8,-,Fluorescence,2008,Replication protein A 70 kDa DNA-binding subunit,duplex 42-mer-ICL
+1K82,DNA,1k82,2,-9.73,1.07,282.5,7.6,-,Gel shift,2006,Formamidopyrimidine-DNA glycosylase,DNA
+1LAU,DNA,1lau,1,-6.94,0.0,298.0,8.0,-,Fluorescence,2006,Uracil-DNA glycosylase,HAP-G DNA
+1LBG,DNA,1lbg,4,-12.695,6.373,296.5,7.5,-,Filter binding,2006,Lactose operon repressor,Osym DNA
+1LE8,DNA,1le8,1,-9.85,0.0,293.0,7.0,0.94,Isothermal Titration Calorimetry (ITC),2002,Mating-type protein ALPHA2,23-bp DNA duplex
+1LEI,DNA,1lei,1,-12.81,0.0,298.0,7.5,-,Gel shift,2002,Nuclear factor NF-kappa-B p105 subunit,HIV-Sp1
+1LMB,DNA,1lmb,14,-9.45,2.635,293.0,8.0,2,Fluorescence,1997,Repressor protein cI,OR1-21
+1LO1,DNA,1lo1,1,-11.11,0.0,298.0,8.0,-,Gel shift,2003,Steroid hormone receptor ERR2,DNA
+1LRR,DNA,1lrr,1,-6.53,0.0,277.0,8.0,-,Sedimentation Equilibrium Analysis,2002,Negative modulator of initiation of replication,hemimethlyated DNA
+1MDM,DNA,1mdm,1,-14.94,0.0,298.0,8.0,-,Gel shift,2002,Protein C-ets-1,SC1-27
+1MDY,DNA,1mdy,1,-11.43,0.0,310.0,7.9,1,Gel shift,2002,Myoblast determination protein 1,enhancer
+1MHD,DNA,1mhd,1,-9.47,0.0,298.0,7.5,-,Gel shift,1998,Mothers against decapentaplegic homolog 3,DNA
+1MHT,DNA,1mht,2,-12.94,0.38,295.0,8.0,-,Gel shift,2006,Modification methylase HhaI,DM BOX
+1MSE,DNA,1mse,9,-10.1,1.19,293.0,7.5,2,Filter binding,1997,Transcriptional activator Myb,22-mer MBS-I
+1N6Q,DNA,1n6q,1,-10.93,0.0,310.0,7.5,-,Gel shift,2008,Gag-Pol polyprotein,5'-D(*AP*T*GP*CP*AP*TP*GP*GP*CP*GP*CP*CP*CP*GP*AP*AP*CP*AP*G
+1NFK,DNA,1nfk,11,-10.31,0.69,310.0,8.0,2,Fluorescence anisotropy,2000,Nuclear factor NF-kappa-B p105 subunit,Ig-KB target site
+1NH2,DNA,1nh2,46,-11.24,0.338,298.0,8.0,-,Internal reflectance fluorescence spectoscopy (TIRF),2009,Transcription initiation factor IIA large subunit,ds DNA
+1NK2,DNA,1nk2,1,-12.32,0.0,277.0,7.9,1,Gel shift,2002,Homeobox protein vnd,oligo 1
+1NOY,DNA,1noy,3,-10.86,0.52,293.0,7.5,-,Fluorescence,2003,DNA-directed DNA polymerase,16-20mer p-t DNA
+1OCT,DNA,1oct,9,-10.56,0.74,273.0,7.5,-,Gel shift,1997,"POU domain, class 2, transcription factor 1",ds DNA
+1OMH,DNA,1omh,1,-9.59,0.0,293.0,7.6,-,Gel shift,2003,TrwC,dsDNA
+1OTC,DNA,1otc,7,-9.45,0.875,293.0,7.5,1,Isothermal Titration Calorimetry (ITC),2006,Telomere-binding protein subunit alpha,ssDNA
+1OWG,DNA,1owg,1,-9.13,0.0,298.0,7.5,-,Gel shift,2003,IHF,Phage lambda H' 44A site
+1OWR,DNA,1owr,1,-11.68,0.0,298.0,7.4,-,Gel shift,2003,"Nuclear factor of activated T-cells, cytoplasmic 2",dsDNA
+1P47,DNA,1p47,1,-20.01,0.0,298.0,7.0,-,Gel shift,1998,Early growth response protein 1,NZ
+1P51,DNA,1p51,1,-10.34,0.0,298.0,8.0,1,Gel shift,1996,DNA-binding protein HU,TF1 protein site(hmU content)
+1P8K,DNA,1p8k,1,-11.29,0.0,310.0,8.0,-,Filter binding,2003,Intron-encoded DNA endonuclease I-AniI,dsDNA
+1PAR,DNA,1par,2,-12.26,2.63,298.0,7.5,-,Gel shift,1999,Transcriptional repressor arc,arc operator-subsite DNA
+1PNR,DNA,1pnr,14,-12.295,2.595,298.0,7.6,1,Filter binding,2001,HTH-type transcriptional repressor PurR,purF operator (30 bp)
+1PO6,DNA,1po6,1,-9.28,0.0,298.0,7.0,-,Fluorescence,2003,Heterogeneous nuclear ribonucleoprotein A1,TR2-6F
+1PP8,DNA,1pp8,1,-9.16,0.0,298.0,7.0,-,Fluorescence polarization,2003,39 kDa initiator binding protein,12 bp -SCS
+1PUE,DNA,1pue,13,-10.26,0.21,295.0,7.6,1,Footprinting,1998,Transcription factor PU.1,CRYSK
+1PUF,DNA,1puf,2,-9.125,0.075,298.0,7.5,-,Gel shift,2003,Homeobox protein Hox-A9,ds DNA(TTAC)
+1PVI,DNA,1pvi,4,-9.785,1.047,298.0,7.5,-,Gel shift,2012,Type-2 restriction enzyme PvuII,S6P6S
+1Q0T,DNA,1q0t,16,-9.37,2.287,273.0,8.0,-,Gel shift,1997,DNA adenine methylase,DNA
+1QBJ,DNA,1qbj,1,-9.18,0.0,298.0,7.5,-,Bio-layer interferometry,2014,Double-stranded RNA-specific adenosine deaminase,dsDNA
+1QP0,DNA,1qp0,1,-10.17,0.0,298.0,7.5,-,Fluorescence anisotropy,1999,HTH-type transcriptional repressor PurR,F-CpC
+1QP4,DNA,1qp4,1,-10.91,0.0,298.0,7.5,-,Fluorescence anisotropy,1999,HTH-type transcriptional repressor PurR,F-TpC
+1QPZ,DNA,1qpz,1,-11.71,0.0,298.0,7.5,-,Fluorescence anisotropy,1999,HTH-type transcriptional repressor PurR,F-ApC
+1QRV,DNA,1qrv,6,-7.41,5.845,293.0,6.0,-,Fluorescence Resonance Energy Transfer (FRET),2003,High mobility group protein D,Non-specific DNA
+1QZG,DNA,1qzg,27,-9.54,4.03,277.0,8.0,1,Filter binding,2006,Protection of telomeres protein 1,13-mer DNA
+1R4I,DNA,1r4i,5,-11.21,0.52,298.0,7.9,-,Gel shift,1999,Androgen receptor,C3(1)ARE
+1R8D,DNA,1r8d,1,-9.57,0.0,298.0,7.6,-,Fluorescence polarization,2004,HTH-type transcriptional activator mta,mtaT1T2
+1R8E,DNA,1r8e,1,-11.75,0.0,298.0,7.6,-,Fluorescence polarization,2004,Multidrug-efflux transporter 1 regulator,bmrT1A2
+1RPE,DNA,1rpe,2,-13.555,0.005,298.0,7.0,1,Gel shift,2001,Repressor protein CI,DNA
+1RUN,DNA,1run,5,-14.39,0.85,296.0,7.3,1,Filter binding,1989,cAMP-activated global transcriptional regulator CRP,consensus DNA site for CAP (ICAP)
+1S40,DNA,1s40,1,-12.91,0.0,298.0,7.8,-,Gel shift,2004,Cell division control protein 13,DNA
+1SFU,DNA,1sfu,1,-9.63,0.0,298.0,7.5,-,Bio-layer interferometry,2014,34L protein,dsDNA
+1SKR,DNA,1skr,1,-10.62,0.0,293.0,7.5,-,Rapid chemical quench,1999,DNA-directed DNA polymerase,32/44-mer
+1SSP,DNA,1ssp,1,-9.64,0.0,288.0,7.4,-,Surface plasmon resonance (SPR),1998,Uracil-DNA glycosylase,undamaged
+1SVC,DNA,1svc,1,-15.77,0.0,298.0,7.5,1,Gel shift,1991,Nuclear factor NF-kappa-B p105 subunit,Cognate kappa B 26-mer DNA
+1T2T,DNA,1t2t,1,-11.28,0.0,298.0,8.0,-,Gel shift,2004,Intron-associated endonuclease 1,Operator Site
+1TAU,DNA,1tau,40,-10.71,1.12,310.5,7.9,1.1,Fluorescence anisotropy,2003,"DNA polymerase I, thermostable",63/70-mer DNA
+1TC3,DNA,1tc3,27,-9.68,0.895,298.0,7.6,-,Fluorescence,2001,Transposable element Tc3 transposase,TC3
+1TDZ,DNA,1tdz,1,-11.62,0.0,298.0,7.6,-,Gel shift,2004,Formamidopyrimidine-DNA glycosylase,cFapydG
+1TF3,DNA,1tf3,9,-9.75,0.99,298.0,7.5,1,Gel shift,2000,Transcription factor IIIA,72 bp DNA
+1TN9,DNA,1tn9,43,-9.03,0.585,293.0,6.0,-,Isothermal Titration Calorimetry (ITC),2003,Transposase from transposon Tn916,13 bp duplex DNA
+1TRO,DNA,1tro,6,-13.31,0.922,296.0,7.6,2,Footprinting,1993,Trp operon repressor,Operator DNA
+1TSR,DNA,1tsr,11,-11.08,1.205,277.0,7.5,1,Filter binding,2001,Cellular tumor antigen p53,P53 consensus DNA operator (20-mer)
+1TW8,DNA,1tw8,2,-10.76,1.93,304.0,7.5,-,Gel shift,2004,Type-2 restriction enzyme HincII,16 mer
+1U1K,DNA,1u1k,1,-8.86,0.0,298.0,7.4,-,Fluorescence polarization,2004,Heterogeneous nuclear ribonucleoprotein A1,A(9)7deazaA
+1U1L,DNA,1u1l,1,-9.5,0.0,298.0,7.4,-,Fluorescence polarization,2004,Heterogeneous nuclear ribonucleoprotein A1,A(9)Neb
+1U1M,DNA,1u1m,1,-8.9,0.0,298.0,7.4,-,Fluorescence polarization,2004,Heterogeneous nuclear ribonucleoprotein A1,G(10)TdeazaG
+1U1N,DNA,1u1n,1,-8.86,0.0,298.0,7.4,-,Fluorescence polarization,2004,Heterogeneous nuclear ribonucleoprotein A1,G(10)Neb
+1U1O,DNA,1u1o,1,-9.86,0.0,298.0,7.4,-,Fluorescence polarization,2004,Heterogeneous nuclear ribonucleoprotein A1,G(11)Ino
+1U1P,DNA,1u1p,1,-9.11,0.0,298.0,7.4,-,Fluorescence polarization,2004,Heterogeneous nuclear ribonucleoprotein A1,G(10)2AP
+1U1Q,DNA,1u1q,1,-9.71,0.0,298.0,7.4,-,Fluorescence polarization,2004,Heterogeneous nuclear ribonucleoprotein A1,G(10)Ino
+1U1R,DNA,1u1r,1,-9.05,0.0,298.0,7.4,-,Fluorescence polarization,2004,Heterogeneous nuclear ribonucleoprotein A1,G(11)2AP
+1UBD,DNA,1ubd,10,-8.42,0.293,294.5,7.5,1.06,Isothermal Titration Calorimetry (ITC),2001,Transcriptional repressor protein YY1,AAV P5 promoter
+1VFC,DNA,1vfc,1,-8.35,0.0,298.0,6.8,-,Surface plasmon resonance (SPR),2005,Telomeric repeat-binding factor 2,DNA duplex
+1VKX,DNA,1vkx,4,-10.205,1.325,310.0,7.75,2,Fluorescence anisotropy,2000,Nuclear factor NF-kappa-B p105 subunit,Ig-KB target site
+1W36,DNA,1w36,74,-10.565,1.238,298.0,7.0,-,Fluorescence,2005,RecBCD enzyme subunit RecD,DNA IV
+1W7A,DNA,1w7a,2,-8.235,1.245,287.5,7.5,-,Gel shift,2010,DNA mismatch repair protein MutS,82 bp DNA
+1WET,DNA,1wet,1,-8.72,0.0,298.0,7.5,1.1,Gel shift,1992,HTH-type transcriptional repressor PurR,PurF operator DNA
+1WNE,DNA,1wne,2,-5.071,1.108,310.0,7.5,-,Chemical quench,2015,Ribonuclease E,dna
+1XJV,DNA,1xjv,1,-10.96,0.0,298.0,8.0,-,Gel shift,2004,Protection of telomeres protein 1,ssDNA
+1XSN,DNA,1xsn,58,-7.79,0.795,310.0,8.4,-,Rapid chemical quench,2006,DNA polymerase lambda,H-DNA
+1YSA,DNA,1ysa,7,-9.99,0.77,290.0,7.5,2,Isothermal Titration Calorimetry (ITC),1996,General control transcription factor GCN4,AP-1 (20-mer oligonucleotide)
+1YTB,DNA,1ytb,1,-12.15,0.0,298.0,8.0,-,Internal reflectance fluorescence spectoscopy (TIRF),2009,TATA-box-binding protein,ds DNA
+1YUI,DNA,1yui,1,-10.49,0.0,277.0,7.9,1,Gel shift,1996,Transcription factor GAGA,20-bp oligonucleotide h3/h4 GAGA
+1Z63,DNA,1z63,1,-9.45,0.0,295.0,5.5,-,Filter binding,2005,Helicase of the snf2/rad54 family,DNA duplex
+1ZG1,DNA,1zg1,1,-8.04,0.0,277.0,7.5,-,Gel shift,2005,Nitrate/nitrite response regulator protein NarL,Heptamers
+1ZG5,DNA,1zg5,1,-8.14,0.0,277.0,7.5,-,Gel shift,2005,Nitrate/nitrite response regulator protein NarL,Heptamers
+1ZJM,DNA,1zjm,1,-10.71,0.0,298.0,7.4,-,Filter binding,2004,DNA polymerase beta,(A/A):C
+1ZJN,DNA,1zjn,1,-12.91,0.0,298.0,7.4,-,Filter binding,2004,DNA polymerase beta,dsDNA
+1ZQ3,DNA,1zq3,1,-12.77,0.0,298.0,7.0,-,Gel shift,2006,Homeotic protein bicoid,dsDNA
+2A0I,DNA,2a0i,2,-12.77,0.0,298.0,7.5,1,Fluorescence,2005,Multifunctional conjugation protein TraI Includes: DNA relax,OriT ssDNA
+2A66,DNA,2a66,1,-9.33,0.0,295.0,7.4,-,Fluorescence anisotropy,2005,Nuclear receptor subfamily 5 group A member 2,DNA duplex
+2AC0,DNA,2ac0,1,-9.64,0.0,277.0,7.5,-,Gel shift,2006,Cellular tumor antigen p53,DNA
+2ADY,DNA,2ady,1,-9.95,0.0,277.0,7.5,-,Gel shift,2006,Cellular tumor antigen p53,DNA
+2AHI,DNA,2ahi,1,-9.76,0.0,277.0,7.5,-,Gel shift,2006,Cellular tumor antigen p53,DNA
+2AOQ,DNA,2aoq,1,-6.92,0.0,277.0,8.0,-,Sedimentation Equilibrium Analysis,2005,DNA mismatch repair protein MutH,12 bp DNA
+2AOR,DNA,2aor,1,-7.66,0.0,277.0,8.0,-,Sedimentation Equilibrium Analysis,2005,DNA mismatch repair protein MutH,12 bp hemi-methylated DNA
+2ATA,DNA,2ata,1,-8.97,0.0,277.0,7.5,-,Gel shift,2006,Cellular tumor antigen p53,DNA
+2AYB,DNA,2ayb,1,-11.66,0.0,293.0,7.9,-,Gel shift,2003,Regulatory protein E2,DNA
+2B0D,DNA,2b0d,1,-8.16,0.0,295.0,7.5,-,Fluorescence,2005,Type-2 restriction enzyme EcoRV,16 mer
+2BNW,DNA,2bnw,1,-10.92,0.0,310.0,7.5,-,DNase I footprinting,2004,Omega transcriptional repressor,dsDNA
+2BOP,DNA,2bop,5,-9.17,0.0,296.0,7.9,-,Gel shift,1998,Regulatory protein E2,ssDNA
+2BPF,DNA,2bpf,2,-5.74,0.44,293.0,7.5,1,Gel shift,2002,DNA polymerase beta,35T-19-15 (tk)
+2BSQ,DNA,2bsq,1,-11.3,0.0,296.0,7.5,-,Fluorescence anisotropy,2005,Antitoxin FitA,IR36
+2C22,DNA,2c22,1,-6.48,0.0,310.0,7.8,-,Chemical quench,2006,DNA polymerase IV,13-mer
+2C7A,DNA,2c7a,1,-8.72,0.0,277.0,7.5,-,Gel shift,2006,Progesterone receptor,DNA
+2CCZ,DNA,2ccz,1,-9.54,0.0,298.0,7.0,-,Filter binding,2006,Primosomal replication protein N,dT15
+2ERE,DNA,2ere,1,-9.54,0.0,277.0,7.5,-,Gel shift,2006,Regulatory protein LEU3,5'-D(*CP*CP*CP*GP*GP*TP*AP*CP*CP*GP*GP*G)-3'
+2ES2,DNA,2es2,1,-8.55,0.0,288.0,7.0,1,Fluorescence,2006,Cold shock protein CspB,dT6
+2EZD,DNA,2ezd,40,-5.32,2.93,293.0,6.0,-,Isothermal Titration Calorimetry (ITC),2003,High mobility group protein HMG-I/HMG-Y,12bp DNA
+2FR4,DNA,2fr4,2,-7.975,0.615,298.0,7.5,-,Gel shift,2010,AP2 domain of PF14_0633,dsDNA
+2G1P,DNA,2g1p,2,-9.495,0.055,295.0,8.0,-,Fluorescence polarization,2009,DNA adenine methylase,N-P
+2GAT,DNA,2gat,2,-10.99,1.0,285.5,7.9,-,Gel shift,2004,Erythroid transcription factor,ds DNA
+2GE5,DNA,2ge5,1,-8.66,0.0,295.0,7.5,-,Fluorescence Resonance Energy Transfer (FRET),2006,Type-2 restriction enzyme EcoRV,DNA
+2GLO,DNA,2glo,1,-9.54,0.0,277.0,7.6,-,Gel shift,2006,Brinker,oligos omb12
+2GZK,DNA,2gzk,1,-9.35,0.0,298.0,7.8,-,Gel shift,2006,High mobility group protein B1,16-R
+2H1K,DNA,2h1k,1,-12.16,0.0,298.0,7.9,-,Gel shift,2007,Pancreas/duodenum homeobox protein 1,A1
+2H3A,DNA,2h3a,1,-5.22,0.0,298.0,7.2,-,NMR Chemical shift,2006,Antitoxin CcdA,12bp
+2H3C,DNA,2h3c,1,-5.62,0.0,303.0,6.5,-,Isothermal Titration Calorimetry (ITC),2006,Antitoxin CcdA,33 bp ccd OP DNA
+2HAX,DNA,2hax,7,-7.92,4.065,298.0,8.0,-,Fluorescence,2017,Cold shock protein CspB,hexathymidine (dT6)
+2HHU,DNA,2hhu,1,-4.03,0.0,298.0,8.0,-,Gel shift,2006,DNA polymerase I,template
+2HR1,DNA,2hr1,1,-13.79,0.0,310.0,8.0,-,Gel shift,2006,Modification methylase HhaI,DNA-Abox
+2HVH,DNA,2hvh,1,-6.47,0.0,298.0,8.0,-,Gel shift,2006,DNA polymerase I,template
+2I05,DNA,2i05,1,-11.7,0.0,293.0,7.6,-,Surface plasmon resonance (SPR),2015,DNA replication terminus site-binding protein,dsTerB
+2IRF,DNA,2irf,1,-8.58,0.0,277.0,7.0,-,Gel shift,1999,Interferon regulatory factor 2,DNA
+2ISO,DNA,2iso,1,-7.5,0.0,296.0,7.9,-,Single-TurnoVer Gap-Filling Assays,2007,DNA polymerase beta,Gapped DNA
+2ISP,DNA,2isp,1,-8.3,0.0,296.0,7.9,-,Single-TurnoVer Gap-Filling Assays,2007,DNA polymerase beta,Gapped DNA
+2ISZ,DNA,2isz,1,-7.32,0.0,298.0,7.0,-,Fluorescence anisotropy,2007,Iron-dependent repressor IdeR,fxbA
+2IT0,DNA,2it0,1,-6.28,0.0,298.0,7.0,-,Fluorescence anisotropy,2007,Iron-dependent repressor IdeR,fxbA
+2IX1,DNA,2ix1,1,-10.377,0.0,277.0,8.0,-,Surface plasmon resonance (SPR),2009,Exoribonuclease 2,25-mer ssDNA
+2JXI,DNA,2jxi,1,-8.76,0.0,296.0,7.4,-,Gel shift,2009,Bifunctional protein PutA Includes: Proline dehydrogenase,O2-12
+2KAE,DNA,2kae,1,-11.04,0.0,298.0,8.0,-,Isothermal Titration Calorimetry (ITC),2009,MED-1,dsDNA
+2KDZ,DNA,2kdz,2,-12.14,0.0,298.0,7.4,1,Surface plasmon resonance (SPR),2009,MYB24,MRE-1/MRE-2r DNA
+2KEI,DNA,2kei,1,-14.05,0.0,298.0,8.1,-,Gel shift,2009,Lactose operon repressor,O1
+2KEJ,DNA,2kej,1,-9.54,0.0,298.0,8.1,-,Gel shift,2009,Lactose operon repressor,O3
+2KEK,DNA,2kek,1,-13.64,0.0,298.0,8.1,-,Gel shift,2009,Lactose operon repressor,O2
+2KKF,DNA,2kkf,1,-5.94,0.0,298.0,7.0,-,Isothermal Titration Calorimetry (ITC),2010,Histone-lysine N-methyltransferase 2A,DNA-PAL
+2KMK,DNA,2kmk,1,-13.07,0.0,298.0,6.0,-,Isothermal Titration Calorimetry (ITC),2010,Zinc finger protein Gfi-1,16-mer
+2KO0,DNA,2ko0,1,-8.62,0.0,298.0,6.8,-,Fluorescence anisotropy,2010,THAP domain-containing protein 1,16-bp rrm1 oligonucleotide
+2KY8,DNA,2ky8,1,-7.74,0.0,298.0,7.4,-,Surface plasmon resonance (SPR),2011,Methyl-CpG-binding domain protein 2,dsDNA
+2L4L,DNA,2l4l,1,-7.77,0.0,293.0,7.5,-,Isothermal Titration Calorimetry (ITC),2011,Gag-Pol polyprotein,mini-cTAR
+2LD5,DNA,2ld5,1,-10.71,0.0,288.0,7.5,-,Isothermal Titration Calorimetry (ITC),2011,Homeobox protein Hox-A13,DNA
+2LEF,DNA,2lef,7,-9.08,6.215,293.0,6.0,-,Fluorescence,2004,Lymphoid enhancer-binding factor 1,Lef-specific
+2LEV,DNA,2lev,1,-8.12,0.0,298.0,7.5,-,Gel shift,2011,Transcription regulator Ler,LeeH
+2LKX,DNA,2lkx,2,-10.65,0.86,295.5,7.25,-,Gel shift,2005,Pituitary homeobox 2,bicoid consensus DNA element
+2LTT,DNA,2ltt,1,-10.63,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2013,PC4 domain-containing protein,ssDNA
+2MOE,DNA,2moe,4,-6.675,0.242,298.0,6.5,-,Surface plasmon resonance (SPR),2014,Methyl-CpG-binding domain protein 4,mCpG
+2MRU,DNA,2mru,1,-7.16,0.0,298.0,6.5,1,Isothermal Titration Calorimetry (ITC),2015,Antitoxin MazE,DNA'a'
+2MXF,DNA,2mxf,1,-4.46,0.0,283.0,7.9,-,Isothermal Titration Calorimetry (ITC),2015,MvaT,DNA
+2N8A,DNA,2n8a,1,-9.58,0.0,298.0,7.4,-,Isothermal Titration Calorimetry (ITC),2015,Poly ADP-ribose polymerase 1,gapped DNA
+2NP2,DNA,2np2,1,-9.2,0.0,277.0,7.5,-,Gel shift,2007,DNA-binding protein HU,WT Hbb
+2NTC,DNA,2ntc,2,-8.66,0.31,293.0,7.0,-,Isothermal Titration Calorimetry (ITC),2011,Large T antigen,MCV-P4-P5-P6
+2NTZ,DNA,2ntz,1,-9.97,0.0,298.0,7.5,-,Fluorescence polarization,2007,ParB,Box B
+2O8K,DNA,2o8k,1,-9.47,0.0,298.0,6.9,-,Fluorescence anisotropy,2007,RNA polymerase sigma factor RpoN,Non-template/template
+2OXV,DNA,2oxv,1,-13.48,0.0,295.0,7.3,-,Filter binding,2014,Type-2 restriction enzyme EcoRI,24 base-pair
+2P7C,DNA,2p7c,2,-9.465,4.395,298.0,7.6,-,Gel shift,2007,Penicillinase repressor,OpmecA
+2PI5,DNA,2pi5,1,-8.45,0.0,298.0,7.9,-,Fluorescence,2007,T7 RNA polymerase,T-CC
+2Q2K,DNA,2q2k,1,-10.58,0.0,298.0,7.5,-,Fluorescence polarization,2007,Conserved domain protein,20 bp DNA
+2QBY,DNA,2qby,4,-8.325,1.665,310.0,7.5,-,Fluorescence anisotropy,2011,ORC1-type DNA replication protein 3,c3-SITE 18-MER
+2QFJ,DNA,2qfj,2,-6.66,1.03,298.0,8.0,-,Fluorescence anisotropy,2008,Poly,DNA (5'-D(*DTP*DCP*DGP*DGP*DGP*DAP*DTP*DTP*DTP*DTP*DTP*DTP*D
+2QL2,DNA,2ql2,1,-10.69,0.0,277.0,7.2,-,Gel shift,2008,Transcription factor E2-alpha,E47-NeuroD1-specific E2-box
+2R5Y,DNA,2r5y,1,-10.89,0.0,298.0,7.5,-,Gel shift,2007,Homeotic protein Sex combs reduced,fkh250-con
+2R5Z,DNA,2r5z,1,-11.0,0.0,298.0,7.5,-,Gel shift,2007,Homeotic protein Sex combs reduced,fkh250
+2RBF,DNA,2rbf,1,-9.11,0.0,298.0,8.0,1,Isothermal Titration Calorimetry (ITC),2008,Bifunctional protein PutA Includes: Proline dehydrogenase,O2
+2VLA,DNA,2vla,1,-11.09,0.0,298.0,6.5,-,Gel shift,2008,Restriction endonuclease R.BpuJI,COGNATE DNA
+2VS7,DNA,2vs7,1,-9.49,0.0,298.0,8.0,-,Fluorescence,2015,Homing endonuclease I-DmoI,DNA
+2VY1,DNA,2vy1,2,-8.9,0.0,277.0,7.5,-,Gel shift,2008,Protein LEAFY,5'-D(*TP*TP*AP*CP*GP*GP*AP*CP*CP*AP *CP*TP*GP*GP*TP*CP*CP*TP
+2VYE,DNA,2vye,1,-9.83,0.0,293.0,7.4,-,Surface plasmon resonance (SPR),2009,Replicative DNA helicase,(dT)15 ssDNA
+2W42,DNA,2w42,1,-10.1,0.0,293.0,7.5,1.01,Isothermal Titration Calorimetry (ITC),2009,Piwi protein AF_1318,dsDNA
+2W7N,DNA,2w7n,1,-10.83,0.0,310.0,8.0,-,Isothermal Titration Calorimetry (ITC),2009,TrfB transcriptional repressor protein,18-bp DNA
+2W8K,DNA,2w8k,1,-6.19,0.0,298.0,7.4,-,Rapid chemical quench,2009,DNA polymerase IV,24-mer/36-mer (N2-Naph)
+2X6V,DNA,2x6v,1,-9.49,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2010,T-box transcription factor TBX5,NKE/TBE 21bl
+2XE0,DNA,2xe0,1,-10.16,0.0,310.0,8.0,-,Fluorescence polarization,2011,I-CreI,DNA
+2XRO,DNA,2xro,1,-10.71,0.0,303.0,8.0,-,Gel shift,2009,HTH-type transcriptional regulator TtgV,ttgG
+2XRZ,DNA,2xrz,1,-10.03,0.0,298.0,8.0,3.7,Gel shift,2011,DNA photolyase,UV-damaged Specific
+2XZF,DNA,2xzf,1,-12.99,0.0,310.0,7.6,-,Gel shift,2011,Formamidopyrimidine-DNA glycosylase,Chyd:C
+2YPF,DNA,2ypf,1,-9.62,0.0,298.0,8.0,0.9,Isothermal Titration Calorimetry (ITC),2013,Hax2,BS3
+3A46,DNA,3a46,1,-13.75,0.0,291.0,7.8,-,Gel shift,2009,Probable formamidopyrimidine-DNA glycosylase,23-mer THF:C
+3AAF,DNA,3aaf,1,-9.0,0.0,298.0,7.5,-,Fluorescence polarization,2010,Werner syndrome ATP-dependent helicase,blunt-ended duplex
+3BEP,DNA,3bep,1,-9.34,0.0,295.0,7.5,-,Fluorescence,2008,Beta sliding clamp,18/28 mer duplex
+3BRD,DNA,3brd,1,-10.22,0.0,298.0,6.5,-,Isothermal Titration Calorimetry (ITC),2008,Protein lin-12,19-mer DNA
+3BRF,DNA,3brf,1,-7.76,0.0,298.0,6.5,-,Isothermal Titration Calorimetry (ITC),2008,Protein lin-12,19-mer DNA
+3BRG,DNA,3brg,1,-5.76,0.0,298.0,6.5,-,Isothermal Titration Calorimetry (ITC),2008,Recombining binding protein suppressor of hairless,19-mer DNA
+3BS1,DNA,3bs1,1,-9.68,0.0,298.0,7.0,-,Isothermal Titration Calorimetry (ITC),2008,Accessory gene regulator protein A,19-mer duplex DN
+3C58,DNA,3c58,1,-11.53,0.0,277.0,7.6,-,Gel shift,2008,Formamidopyrimidine-DNA glycosylase,cFapydG
+3CO6,DNA,3co6,1,-9.15,0.0,277.0,8.0,-,Gel shift,2008,Forkhead box protein O1,DBE1 DNA
+3CO7,DNA,3co7,1,-10.04,0.0,277.0,8.0,-,Gel shift,2008,Forkhead box protein O1,DBE2 DNA
+3COA,DNA,3coa,1,-8.74,0.0,277.0,8.0,-,Gel shift,2008,Forkhead box protein O1,IRE DNA
+3COQ,DNA,3coq,1,-10.38,0.0,298.0,7.5,-,Gel shift,2008,Regulatory protein GAL4,dsDNA
+3CRO,DNA,3cro,1,-9.13,0.0,298.0,7.8,-,Footprinting,1987,Regulatory protein cro,14mer
+3CVV,DNA,3cvv,1,-6.91,0.0,298.0,8.0,-,absorption,2009,RE11660p,DNA
+3D2W,DNA,3d2w,1,-9.35,0.0,298.0,8.0,-,Filter binding,2009,TAR DNA-binding protein 43,TAR32
+3D6Y,DNA,3d6y,1,-7.03,0.0,308.0,7.3,-,Isothermal Titration Calorimetry (ITC),2008,Multidrug-efflux transporter 1 regulator,22-bp DNA
+3D6Z,DNA,3d6z,1,-8.48,0.0,308.0,7.3,-,Isothermal Titration Calorimetry (ITC),2008,Multidrug-efflux transporter 1 regulator,22-bp DNA
+3EH8,DNA,3eh8,1,-8.18,0.0,298.0,7.5,-,Fluorescence,2009,Intron-encoded DNA endonuclease I-AniI,20 base pair
+3EYI,DNA,3eyi,1,-8.6,0.0,298.0,7.5,-,Bio-layer interferometry,2014,Z-DNA-binding protein 1,dsDNA
+3F27,DNA,3f27,1,-10.88,0.0,277.0,8.0,-,Gel shift,2009,Transcription factor SOX-17,Lama 1
+3FD2,DNA,3fd2,1,-10.25,0.0,303.0,8.0,-,Isothermal Titration Calorimetry (ITC),2009,Site-specific DNA endonuclease I-MsoI,dsDNA
+3FYL,DNA,3fyl,1,-8.88,0.0,293.0,7.7,-,Fluorescence anisotropy,2009,Glucocorticoid receptor,Cgt
+3G6P,DNA,3g6p,1,-8.52,0.0,293.0,7.7,-,Fluorescence anisotropy,2009,Glucocorticoid receptor,FKBPS
+3G73,DNA,3g73,1,-6.89,0.0,292.0,7.5,-,Fluorescence anisotropy,2010,Forkhead box protein M1,11-bp DNA
+3G8U,DNA,3g8u,1,-8.11,0.0,293.0,7.7,-,Fluorescence anisotropy,2009,Glucocorticoid receptor,GilZ
+3G99,DNA,3g99,1,-9.51,0.0,293.0,7.7,-,Fluorescence anisotropy,2009,Glucocorticoid receptor,Pal
+3G9M,DNA,3g9m,1,-9.15,0.0,293.0,7.7,-,Fluorescence anisotropy,2009,Glucocorticoid receptor,Sgk
+3GFI,DNA,3gfi,3,-8.83,0.35,298.0,7.5,-,Fluorescence,2009,Putative MarR family transcriptional regulator,ST1 DNA
+3GLF,DNA,3glf,1,-6.47,0.0,298.0,7.5,-,Fluorescence anisotropy,2009,DNA polymerase III subunit tau,DNA
+3GLI,DNA,3gli,1,-8.75,0.0,298.0,7.5,-,Fluorescence anisotropy,2009,DNA polymerase III subunit tau,DNA
+3GQC,DNA,3gqc,4,-10.19,0.457,298.0,7.5,-,Fluorescence polarization,2016,DNA repair protein REV1,11-mer/28-FAM-G4-mer
+3GUT,DNA,3gut,1,-12.03,0.0,298.0,7.4,-,Gel shift,2009,Nuclear factor NF-kappa-B p105 subunit,HIV-LTR
+3GX4,DNA,3gx4,1,-12.89,0.0,298.0,7.4,-,Surface plasmon resonance (SPR),2009,Alkyltransferase-like protein 1,O6-mG
+3GXQ,DNA,3gxq,1,-9.4,0.0,298.0,7.5,-,Fluorescence polarization,2009,Antitoxin MazE,operator DNA
+3GYH,DNA,3gyh,1,-14.72,0.0,298.0,7.4,-,Surface plasmon resonance (SPR),2009,Alkyltransferase-like protein 1,O6-pobG
+3H0D,DNA,3h0d,1,-10.61,0.0,303.0,7.5,-,Isothermal Titration Calorimetry (ITC),2009,Transcriptional regulator CtsR,26-bp DNA duplex containing thec ctsr box
+3H15,DNA,3h15,1,-7.46,0.0,298.0,7.5,-,Fluorescence anisotropy,2009,Protein MCM10 homolog,ssDNA
+3HDD,DNA,3hdd,2,-6.43,4.43,293.0,5.0,1,Fluorescence,2006,Segmentation polarity homeobox protein engrailed,dsDNA
+3HXQ,DNA,3hxq,1,-12.52,0.0,298.0,7.2,-,Microtiter plates,2009,von Willebrand factor,ARC1172
+3HZI,DNA,3hzi,1,-6.58,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2009,Antitoxin HipB,DNA
+3IAG,DNA,3iag,1,-8.54,0.0,288.0,6.5,-,Isothermal Titration Calorimetry (ITC),2010,Recombining binding protein suppressor of hairless,non-consensus DNA
+3IMB,DNA,3imb,1,-12.68,0.0,298.0,8.3,-,Gel shift,2011,R.BcnI,CG
+3IV5,DNA,3iv5,2,-12.76,0.47,287.5,7.5,-,Gel shift,2016,DNA-binding protein Fis,F1(±8T)
+3JR9,DNA,3jr9,1,-12.29,0.0,277.0,7.5,-,Gel shift,2010,DNA-binding protein Fis,F2
+3JRA,DNA,3jra,1,-10.26,0.0,277.0,7.5,-,Gel shift,2010,DNA-binding protein Fis,F6
+3JRB,DNA,3jrb,1,-11.79,0.0,277.0,7.5,-,Gel shift,2010,DNA-binding protein Fis,F24
+3JRC,DNA,3jrc,1,-8.69,0.0,277.0,7.5,-,Gel shift,2010,DNA-binding protein Fis,F29
+3JRD,DNA,3jrd,1,-11.41,0.0,277.0,7.5,-,Gel shift,2010,DNA-binding protein Fis,F25
+3JRE,DNA,3jre,1,-11.79,0.0,277.0,7.5,-,Gel shift,2010,DNA-binding protein Fis,F26
+3JRF,DNA,3jrf,1,-11.69,0.0,277.0,7.5,-,Gel shift,2010,DNA-binding protein Fis,F27
+3JRG,DNA,3jrg,1,-11.03,0.0,277.0,7.5,-,Gel shift,2010,DNA-binding protein Fis,F18
+3JRH,DNA,3jrh,1,-9.38,0.0,277.0,7.5,-,Gel shift,2010,DNA-binding protein Fis,F21
+3JRI,DNA,3jri,1,-9.48,0.0,277.0,7.5,-,Gel shift,2010,DNA-binding protein Fis,F23
+3JSO,DNA,3jso,1,-12.4,0.0,298.0,7.6,-,Gel shift,2010,LexA repressor,AT-repeater spacer
+3JSP,DNA,3jsp,1,-12.0,0.0,298.0,7.6,-,Gel shift,2010,LexA repressor,AT-GC spacer
+3K3R,DNA,3k3r,1,-11.97,0.0,298.0,7.6,-,Gel shift,2010,LexA repressor,RecA SOS box
+3KDE,DNA,3kde,2,-9.27,0.0,298.0,8.0,-,Gel shift,2010,Transposable element P transposase,15-mer duplex DN
+3KMD,DNA,3kmd,2,-11.04,0.11,277.0,8.0,-,Gel shift,2015,Cellular tumor antigen p53,5'-D(*GP*GP*GP*CP*AP*TP*GP*CP*CP*TP*AP*GP*GP*CP*AP*TP*GP*CP*
+3KMP,DNA,3kmp,1,-8.81,0.0,277.0,8.0,-,Gel shift,2010,Mothers against decapentaplegic homolog 1,SB DNA
+3KTU,DNA,3ktu,5,-6.24,1.54,310.0,7.5,-,Gel shift,2011,N-glycosylase/DNA lyase Includes: 8-oxoguanine DNA glycosyla,G11:comp11
+3KXT,DNA,3kxt,1,-7.04,0.0,298.0,7.6,-,Surface plasmon resonance (SPR),2019,Chromatin protein Cren7,DNA
+3L2C,DNA,3l2c,1,-8.71,0.0,295.0,7.5,-,Fluorescence anisotropy,2007,Forkhead box protein O4,SIFLC/S2FLC
+3LSP,DNA,3lsp,4,-6.52,3.383,295.0,7.5,-,Gel shift,2010,DesT,DNA (5'-D(*TP*TP*AP*CP*AP*TP*CP*AP*GP*TP*GP*AP*AP*CP*GP*CP*T
+3LWH,DNA,3lwh,1,-7.76,0.0,298.0,7.6,-,Surface plasmon resonance (SPR),2019,Chromatin protein Cren7,DNA
+3LWL,DNA,3lwl,1,-5.43,0.0,310.0,7.5,-,Rapid chemical quench,2010,"DNA polymerase I, thermostable",F
+3LWM,DNA,3lwm,1,-5.05,0.0,310.0,7.5,-,Rapid chemical quench,2010,"DNA polymerase I, thermostable",Blunt-end
+3M8R,DNA,3m8r,1,-5.59,0.0,310.0,7.5,-,Chemical quench,2010,"DNA polymerase I, thermostable",primer/template
+3M8S,DNA,3m8s,1,-5.57,0.0,310.0,7.5,-,Chemical quench,2010,"DNA polymerase I, thermostable",primer/template
+3M9E,DNA,3m9e,1,-8.73,0.0,277.0,8.0,1.49,Fluorescence anisotropy,2010,Thyroid hormone receptor beta,TRE
+3MFK,DNA,3mfk,2,-10.32,0.48,298.0,7.4,-,Surface plasmon resonance (SPR),2010,Protein C-ets-1,stromelysin-1 promoter
+3MKW,DNA,3mkw,7,-10.71,0.245,298.0,7.4,-,Surface plasmon resonance (SPR),2013,Protein SopB,C2
+3MQ6,DNA,3mq6,1,-12.57,0.0,298.0,8.0,-,Fluorescence polarization,2010,SgraIR restriction enzyme,18-1 DNA
+3MQY,DNA,3mqy,5,-10.84,1.94,277.0,8.0,-,Fluorescence anisotropy,2015,SgraIR restriction enzyme,40-1 DNA
+3NAE,DNA,3nae,1,-4.22,0.0,296.0,7.4,-,Chemical quench,2010,DNA-directed DNA polymerase,Gh Template
+3NCI,DNA,3nci,2,-5.965,0.335,297.0,7.4,-,Fluorescence quenching,2013,DNA-directed DNA polymerase,P/T sequence
+3NGI,DNA,3ngi,2,-9.63,0.42,298.0,8.0,-,Gel shift,2013,DNA-directed DNA polymerase,13/18-mer DNA duplex
+3O9X,DNA,3o9x,1,-12.4,0.0,298.0,7.0,-,Gel shift,2011,Antitoxin MqsA,mqsRA DNA
+3OD8,DNA,3od8,1,-7.78,0.0,298.0,8.0,-,Fluorescence polarization,2011,Poly ADP-ribose polymerase 1,DNA
+3ODE,DNA,3ode,1,-10.22,0.0,298.0,8.0,-,Fluorescence polarization,2011,Poly ADP-ribose polymerase 1,DNA
+3ODH,DNA,3odh,1,-10.76,0.0,298.0,7.5,-,Fluorescence anisotropy,2011,OkrAI,cognate DNA
+3ON0,DNA,3on0,1,-11.34,0.0,298.0,7.4,-,Gel shift,2011,Relaxosome protein TraM,cognate sbmA
+3OOL,DNA,3ool,1,-10.46,0.0,297.0,8.0,-,Filter binding,2011,Intron-encoded endonuclease I-SceI,C:G+4
+3OQM,DNA,3oqm,1,-11.99,0.0,298.0,7.4,-,Fluorescence polarization,2011,Phosphocarrier protein HPr,syn Cre
+3OQN,DNA,3oqn,1,-7.53,0.0,298.0,7.4,-,Fluorescence polarization,2011,Phosphocarrier protein HPr,ack A1 cre
+3OSF,DNA,3osf,1,-10.21,0.0,298.0,7.4,-,Isothermal Titration Calorimetry (ITC),2011,MYB21,MRE-2-20
+3OSG,DNA,3osg,1,-9.49,0.0,298.0,7.4,-,Isothermal Titration Calorimetry (ITC),2011,MYB21,MRE-1-20
+3PIH,DNA,3pih,1,-11.89,0.0,298.0,7.0,-,Filter binding,2011,UvrABC system protein A,Unmodified Palindromic 32-mer DNA
+3POV,DNA,3pov,1,-7.12,0.0,298.0,8.5,-,Fluorescence anisotropy,2011,Shutoff alkaline exonuclease,dsDNA
+3PVP,DNA,3pvp,1,-9.85,0.0,298.0,7.5,12.8,Isothermal Titration Calorimetry (ITC),2011,Chromosomal replication initiator protein DnaA,DnaA-box DNA
+3PVV,DNA,3pvv,15,-9.46,1.67,298.0,7.5,5.2,Isothermal Titration Calorimetry (ITC),2011,Chromosomal replication initiator protein DnaA,DnaA-box DNA
+3Q05,DNA,3q05,1,-11.06,0.0,298.0,6.8,-,Fluorescence anisotropy,2011,Cellular tumor antigen p53,specific
+3Q0B,DNA,3q0b,1,-8.14,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2011,"Histone-lysine N-methyltransferase, H3 lysine-9 specific SUV",DNA
+3Q0D,DNA,3q0d,1,-7.23,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2011,"Histone-lysine N-methyltransferase, H3 lysine-9 specific SUV",DNA
+3Q0F,DNA,3q0f,1,-6.9,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2011,"Histone-lysine N-methyltransferase, H3 lysine-9 specific SUV",DNA
+3QFQ,DNA,3qfq,3,-8.94,0.685,293.0,7.0,-,Isothermal Titration Calorimetry (ITC),2011,Large T antigen,SV40 SITE II P1-P2-P3-P4
+3QI5,DNA,3qi5,4,-9.745,0.197,277.0,7.5,-,Gel shift,2011,DNA-3-methyladenine glycosylase,Epsolon C:G-25 mer
+3QYM,DNA,3qym,1,-6.72,0.0,298.0,7.0,-,Surface plasmon resonance (SPR),2011,Tumor protein 63,20 bp DNA
+3R8F,DNA,3r8f,1,-9.49,0.0,298.0,7.5,-,Fluorescence polarization,2011,Chromosomal replication initiator protein DnaA,Duplex DNA
+3RN2,DNA,3rn2,8,-9.715,1.46,298.0,7.4,-,Fluorescence polarization,2012,Interferon-inducible protein AIM2,ODN 787/788
+3RNU,DNA,3rnu,5,-8.53,1.24,298.0,7.4,-,Fluorescence polarization,2012,Gamma-interferon-inducible protein 16,ODN 787/788
+3SPD,DNA,3spd,2,-6.91,0.41,298.0,7.5,-,Surface plasmon resonance (SPR),2011,Aprataxin-like protein,DNA
+3SQ2,DNA,3sq2,1,-6.04,0.0,293.0,7.6,-,fluorescence,2011,DNA-directed DNA polymerase,primer?template (P/T)
+3SQ4,DNA,3sq4,1,-7.4,0.0,293.0,7.6,-,fluorescence,2011,DNA-directed DNA polymerase,primer?template (P/T)
+3SZQ,DNA,3szq,1,-8.52,0.0,277.0,7.5,-,Fluorescence polarization,2011,Aprataxin-like protein,1-BP GAPED
+3THW,DNA,3thw,1,-14.05,0.0,298.0,8.0,-,Gel shift,2011,DNA mismatch repair protein Msh3,Loop4
+3THX,DNA,3thx,1,-13.85,0.0,298.0,8.0,-,Gel shift,2011,DNA mismatch repair protein Msh3,Loop3
+3THZ,DNA,3thz,1,-13.64,0.0,298.0,8.0,-,Gel shift,2011,DNA mismatch repair protein Msh3,Loop6
+3TMM,DNA,3tmm,1,-11.21,0.0,298.0,7.5,-,Fluorescence Resonance Energy Transfer (FRET),2011,"Transcription factor A, mitochondrial",LSP dsDNA
+3UBY,DNA,3uby,1,-9.73,0.0,277.0,7.5,-,Gel shift,2012,DNA-3-methyladenine glycosylase,ssDNA
+3UFD,DNA,3ufd,1,-12.56,0.0,298.0,7.4,-,Surface plasmon resonance (SPR),2012,Regulatory protein,OM
+3UPU,DNA,3upu,1,-10.18,0.0,298.0,7.5,-,Fluorescence anisotropy,2012,ATP-dependent DNA helicase dda,dsDNA
+3V7E,DNA,3v7e,1,-9.32,0.0,310.0,7.5,-,Isothermal Titration Calorimetry (ITC),2012,Ribosome-associated protein L7Ae-like,yitJ
+3V7Q,DNA,3v7q,1,-8.0,0.0,310.0,7.5,-,Isothermal Titration Calorimetry (ITC),2012,Probable ribosomal protein YlxQ,yitJ
+3VOK,DNA,3vok,1,-13.23,0.0,298.0,7.4,-,Fluorescence polarization,2012,Transcriptional regulator,19-bp DNA
+3VXV,DNA,3vxv,1,-9.55,0.0,298.0,7.4,-,Isothermal Titration Calorimetry (ITC),2013,Methyl-CpG-binding domain protein 4,5mCG/TG
+3VXX,DNA,3vxx,1,-9.56,0.0,298.0,7.4,-,Isothermal Titration Calorimetry (ITC),2013,Methyl-CpG-binding domain protein 4,5mCG/5mCG
+3VYB,DNA,3vyb,1,-9.26,0.0,298.0,7.4,-,Isothermal Titration Calorimetry (ITC),2013,Methyl-CpG-binding domain protein 4,5mCG/hmCG
+3W3C,DNA,3w3c,1,-10.27,0.0,288.0,7.5,0.9,Fluorescence anisotropy,2013,Virulence regulon transcriptional activator VirB,FAM-icsB-wt-50 b
+3W6V,DNA,3w6v,1,-7.22,0.0,277.0,7.5,-,Gel shift,2013,AdpA,DNA
+3WPC,DNA,3wpc,1,-10.5,0.0,298.0,6.0,-,Isothermal Titration Calorimetry (ITC),2015,Toll-like receptor 9,DNA1668_12MER
+3WPD,DNA,3wpd,6,-8.785,1.112,298.0,7.0,-,Isothermal Titration Calorimetry (ITC),2015,Toll-like receptor 9,DNA4084
+3WTS,DNA,3wts,4,-12.12,0.685,277.0,7.2,-,Gel shift,2015,Protein C-ets-1,dsDNA
+3WTT,DNA,3wtt,8,-9.155,1.99,277.0,7.2,-,Gel shift,2015,Protein C-ets-1,dsDNA
+3WTU,DNA,3wtu,1,-12.24,0.0,277.0,7.2,-,Gel shift,2015,Protein C-ets-1,dsDNA
+3ZDA,DNA,3zda,1,-8.31,0.0,298.0,6.0,-,Fluorescence anisotropy,2013,Flap endonuclease Xni,Dup1
+3ZH2,DNA,3zh2,1,-10.06,0.0,298.0,7.5,0.664,Isothermal Titration Calorimetry (ITC),2013,L-lactate dehydrogenase,ssDNA
+3ZI5,DNA,3zi5,1,-11.86,0.0,298.0,8.3,-,Gel shift,2014,Restriction endonuclease,dna
+3ZKC,DNA,3zkc,1,-4.7,0.0,298.0,7.0,2.38,Isothermal Titration Calorimetry (ITC),2013,HTH-type transcriptional regulator SinR,Inverted DNA
+3ZPL,DNA,3zpl,1,-11.56,0.0,293.0,7.4,-,Surface plasmon resonance (SPR),2013,Putative MarR-family transcriptional repressor,O3205
+3ZVK,DNA,3zvk,1,-9.53,0.0,298.0,8.0,-,Surface plasmon resonance (SPR),2012,Ribonuclease VapC2,cognate DNA
+4A15,DNA,4a15,1,-9.84,0.0,298.0,8.0,-,Bio-layer interferometry,2012,ATP-dependent DNA helicase Ta0057,22-mer oligonucleotide
+4A75,DNA,4a75,1,-9.08,0.0,293.0,7.5,-,Fluorescence titrations,2012,Uncharacterized protein,dT6
+4A76,DNA,4a76,1,-9.69,0.0,293.0,7.5,-,Fluorescence titrations,2012,Uncharacterized protein,dT7
+4AIJ,DNA,4aij,1,-10.41,0.0,310.0,7.0,-,Gel shift,2009,Transcriptional regulator SlyA,upstream of promoter P2
+4AIK,DNA,4aik,1,-10.02,0.0,298.0,7.0,-,Gel shift,2009,Transcriptional regulator SlyA,inv promoter
+4AQU,DNA,4aqu,1,-11.73,0.0,298.0,8.0,-,Fluorescence anisotropy,2012,DNA endonuclease I-CreI,C1234
+4ATI,DNA,4ati,1,-11.73,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2012,Microphthalmia-associated transcription factor,M-Box
+4ATK,DNA,4atk,1,-11.96,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2012,Microphthalmia-associated transcription factor,E-Box
+4AUD,DNA,4aud,1,-11.64,0.0,310.0,7.2,-,Gel shift,2015,ATP-DEPENDENT DNA HELICASE Q1,19-bp forked duplex DNA substrate
+4B20,DNA,4b20,1,-9.49,0.0,298.0,7.5,-,Surface plasmon resonance (SPR),2013,Endonuclease V,Undamaged DNA
+4B5F,DNA,4b5f,5,-9.05,0.15,298.0,7.5,-,Fluorescence anisotropy,2012,Exodeoxyribonuclease III,Nape DNA with orphan cytosine base
+4BNC,DNA,4bnc,9,-10.59,2.26,298.0,7.2,-,Gel shift,2015,ETS translocation variant 1,dsDNA
+4BQA,DNA,4bqa,1,-12.98,0.0,298.0,7.5,-,Gel shift,2015,Protein C-ets-2,Est binding single site
+4BXO,DNA,4bxo,6,-9.645,0.688,298.0,8.0,-,Fluorescence polarization,2013,Fanconi anemia group M protein,ssDNA
+4C2T,DNA,4c2t,1,-8.79,0.0,298.0,8.0,-,Fluorescence anisotropy,2013,DNA helicase,3' dsDNA
+4CH1,DNA,4ch1,1,-9.52,0.0,298.0,6.5,-,Isothermal Titration Calorimetry (ITC),2014,RRM domain-containing protein,DNA
+4CJA,DNA,4cja,1,-10.37,0.0,298.0,9.0,1.1,Isothermal Titration Calorimetry (ITC),2014,BurrH,BurrH
+4CN2,DNA,4cn2,1,-10.12,0.0,298.0,8.0,1.1,Isothermal Titration Calorimetry (ITC),2015,Retinoic acid receptor RXR-alpha,Ramp2-DR1
+4CN3,DNA,4cn3,1,-10.03,0.0,298.0,8.0,1.3,Isothermal Titration Calorimetry (ITC),2015,Retinoic acid receptor RXR-alpha,GdeSpA-DR1
+4CN5,DNA,4cn5,1,-10.09,0.0,298.0,8.0,1.1,Isothermal Titration Calorimetry (ITC),2015,Retinoic acid receptor RXR-alpha,Nr1d1-DR1
+4CN7,DNA,4cn7,1,-9.29,0.0,298.0,8.0,1.2,Isothermal Titration Calorimetry (ITC),2015,Retinoic acid receptor RXR-alpha,idDR1
+4CRO,DNA,4cro,5,-15.4,1.5,288.0,7.0,2,Pulsed-flow microcalorimetry,1992,Regulatory protein cro,OR3 operator
+4DQI,DNA,4dqi,3,-5.28,1.185,298.0,8.0,-,rapid chemical quench,2012,DNA polymerase I,dsDNA
+4DTM,DNA,4dtm,1,-3.87,0.0,296.0,7.4,-,Chemical quench,2012,DNA-directed DNA polymerase,primer?template (P/T)
+4DU1,DNA,4du1,1,-10.15,0.0,298.0,7.4,-,Fluorescence polarization,2012,DNA-directed DNA polymerase,seqA1
+4DU3,DNA,4du3,1,-8.42,0.0,298.0,7.4,-,Fluorescence polarization,2012,DNA-directed DNA polymerase,seqA2
+4DU4,DNA,4du4,1,-10.12,0.0,298.0,7.4,-,Fluorescence polarization,2012,DNA-directed DNA polymerase,seqA5
+4EGY,DNA,4egy,1,-9.0,0.0,298.0,7.6,-,DNase I footprinting,2013,Arabinose metabolism transcriptional repressor,ORA1
+4EJY,DNA,4ejy,1,-12.36,0.0,298.0,7.4,-,Surface plasmon resonance (SPR),2013,3-Methyladenine DNA glycosylase,dsDNA
+4ENJ,DNA,4enj,1,-13.01,0.0,298.0,7.2,-,Surface plasmon resonance (SPR),2012,Alkyltransferase-like protein 1,HoEt containing DNA
+4ENK,DNA,4enk,1,-13.85,0.0,298.0,7.2,-,Surface plasmon resonance (SPR),2012,Alkyltransferase-like protein 1,Pr containing DNA
+4ENM,DNA,4enm,1,-13.77,0.0,298.0,7.2,-,Surface plasmon resonance (SPR),2012,Alkyltransferase-like protein 1,Bn containing DNA
+4ENN,DNA,4enn,1,-12.47,0.0,298.0,7.2,-,Surface plasmon resonance (SPR),2012,Alkyltransferase-like protein 1,CM containing DNA
+4EOT,DNA,4eot,1,-12.73,0.0,298.0,7.9,2.9,Gel shift,2012,Transcription factor MafA,19 bp DNA
+4F2J,DNA,4f2j,1,-10.37,0.0,298.0,7.0,-,Isothermal Titration Calorimetry (ITC),2013,Zinc finger protein 217,Wild-type
+4F6N,DNA,4f6n,1,-13.26,0.0,298.0,7.0,-,Gel shift,2012,Transcriptional regulator Kaiso,MeECad
+4FB3,DNA,4fb3,1,-10.12,0.0,298.0,7.0,1.06,Isothermal Titration Calorimetry (ITC),2013,Large T antigen,P1 only
+4FGN,DNA,4fgn,1,-10.79,0.0,298.0,7.0,-,Isothermal Titration Calorimetry (ITC),2013,Large T antigen,28-bp DNA
+4FLW,DNA,4flw,2,-9.29,0.29,298.0,8.5,-,Fluorescence anisotropy,2014,DNA polymerase 1,dsDNA
+4FTH,DNA,4fth,1,-9.13,0.0,298.0,8.0,-,Gel shift,2014,Transcriptional regulator,DNA
+4G92,DNA,4g92,1,-11.56,0.0,298.0,7.4,-,Surface plasmon resonance (SPR),2012,HapE,cycAp30
+4GCK,DNA,4gck,2,-9.59,0.33,298.0,7.5,-,Fluorescence polarization,2013,Nucleoid occlusion factor SlmA,20 mer SBS DNA
+4GCL,DNA,4gcl,1,-9.28,0.0,298.0,7.5,-,Fluorescence polarization,2013,Nucleoid occlusion factor SlmA,12 mer SBS DNA
+4GZN,DNA,4gzn,1,-9.68,0.0,298.0,7.5,-,Fluorescence polarization,2012,Zinc finger protein 57,M/C
+4H10,DNA,4h10,1,-7.93,0.0,298.0,7.8,0.82,Isothermal Titration Calorimetry (ITC),2013,Aryl hydrocarbon receptor nuclear translocator-like protein ,16-bp DNA
+4HDU,DNA,4hdu,1,-10.95,0.0,298.0,7.2,-,Fluorescence,2012,Alkyltransferase-like protein 1,DNA with 2-aminopurine (2-AP)
+4HDV,DNA,4hdv,1,-11.33,0.0,298.0,7.2,-,Fluorescence,2012,Alkyltransferase-like protein 1,"DNA with 2,6-diaminopurine (DAP)"
+4HF1,DNA,4hf1,1,-10.59,0.0,298.0,7.9,-,Fluorescence polarization,2013,HTH-type transcriptional regulator IscR,hya
+4HF2,DNA,4hf2,1,-10.59,0.0,298.0,7.9,-,Fluorescence polarization,2013,HTH-type transcriptional regulator IscR,26-bp hya
+4HIK,DNA,4hik,1,-10.39,0.0,298.0,8.0,-,Isothermal Titration Calorimetry (ITC),2013,Protection of telomeres protein 1,9mer
+4HN5,DNA,4hn5,3,-8.57,1.055,298.0,7.4,-,Fluorescence polarization,2013,Glucocorticoid receptor,thymic stromal lymphopoetin (TSLP) nGRE
+4HP1,DNA,4hp1,1,-7.03,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2012,Methylcytosine dioxygenase tet3,DNA
+4HP3,DNA,4hp3,1,-7.77,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2012,Methylcytosine dioxygenase tet3,DNA
+4HQB,DNA,4hqb,1,-7.42,0.0,298.0,8.0,-,Fluorescence anisotropy,2013,Single-stranded DNA-binding protein DdrB,20bp dT
+4HQU,DNA,4hqu,2,-15.18,0.0,310.0,7.5,-,Filter binding,2012,Platelet-derived growth factor subunit B,SL1
+4HQX,DNA,4hqx,1,-12.65,0.0,310.0,7.5,-,Filter binding,2012,Platelet-derived growth factor subunit B,SL4
+4HT4,DNA,4ht4,1,-10.55,0.0,298.0,7.5,-,Fluorescence anisotropy,2013,Nicking enzyme,DNA
+4IHV,DNA,4ihv,1,-9.57,0.0,277.0,7.5,-,Gel shift,2013,Fis protein,F28-DNA
+4IHW,DNA,4ihw,1,-11.79,0.0,277.0,7.5,-,Gel shift,2013,Fis protein,F28-dI
+4IHX,DNA,4ihx,1,-9.07,0.0,277.0,7.5,-,Gel shift,2013,Fis protein,F28-2AP
+4IHY,DNA,4ihy,1,-11.12,0.0,277.0,7.5,-,Gel shift,2013,Fis protein,F29-dI
+4IQR,DNA,4iqr,1,-9.6,0.0,296.0,7.8,-,Fluorescence polarization,2013,Hepatocyte nuclear factor 4-alpha,dsDNA
+4IRI,DNA,4iri,1,-9.86,0.0,290.0,7.5,1.04,Isothermal Titration Calorimetry (ITC),2013,Transcriptional regulator ERG,16-mer
+4IVZ,DNA,4ivz,1,-12.67,0.0,298.0,7.4,-,Surface plasmon resonance (SPR),2014,Regulatory protein,OM
+4J1J,DNA,4j1j,1,-8.44,0.0,293.0,7.5,-,Isothermal Titration Calorimetry (ITC),2013,Nucleoprotein,ssDNA
+4J2X,DNA,4j2x,1,-10.85,0.0,298.0,6.5,-,Isothermal Titration Calorimetry (ITC),2014,Recombining binding protein suppressor of hairless,5'-D(*AP*AP*TP*CP*TP*TP*TP*CP*CP*CP*AP*CP*AP*GP*T)-3'
+4K8Z,DNA,4k8z,1,-8.94,0.0,298.0,8.5,-,Fluorescence anisotropy,2014,DNA polymerase,dsDNA
+4KB1,DNA,4kb1,1,-9.26,0.0,298.0,7.0,-,Filter binding,2011,Ribonuclease T,STEM-LOOP DNA
+4KMF,DNA,4kmf,1,-8.28,0.0,298.0,7.5,-,Bio-layer interferometry,2014,Interferon-inducible and double-stranded-dependent eIF-2kina,dsDNA
+4L0Y,DNA,4l0y,1,-11.6,0.0,298.0,7.5,-,Surface plasmon resonance (SPR),2014,Protein C-ets-1,TCR alpha enhancer
+4L0Z,DNA,4l0z,10,-11.6,0.435,298.0,7.5,-,Surface plasmon resonance (SPR),2014,Runt-related transcription factor 1,TCR alpha enhancer
+4L5R,DNA,4l5r,1,-7.87,0.0,298.0,7.5,-,Fluorescence polarization,2013,Interferon-activable protein 202,20-mer dsDNA
+4L5S,DNA,4l5s,1,-7.02,0.0,298.0,7.5,-,Fluorescence polarization,2013,Interferon-activable protein 202,12-mer dsDNA
+4LJR,DNA,4ljr,5,-10.23,2.54,298.0,7.0,-,microscale thermophoresis (MST),2014,DNA processing chain A,dT35
+4LLL,DNA,4lll,1,-10.36,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2014,MarR family HTH-type transcriptional regulator mepR,26bp palindromized mepR site
+4LNQ,DNA,4lnq,1,-8.01,0.0,298.0,8.0,-,Fluorescence polarization,2014,Interferon-activable protein 202,dsDNA
+4M8B,DNA,4m8b,1,-11.81,0.0,298.0,8.0,-,Gel shift,2014,Uncharacterized protein YHR177W,dsDNA
+4M9E,DNA,4m9e,9,-9.76,0.23,295.0,7.5,-,Fluorescence polarization,2014,Krueppel-like factor 4,dsDNA
+4M9V,DNA,4m9v,1,-11.04,0.0,298.0,7.5,-,Fluorescence polarization,2013,Zinc finger protein 57,dsDNA
+4MHG,DNA,4mhg,1,-6.82,0.0,298.0,6.5,-,Isothermal Titration Calorimetry (ITC),2014,Transcription factor ETV6,dsDNA
+4MZR,DNA,4mzr,1,-11.13,0.0,298.0,6.8,-,Surface plasmon resonance (SPR),2014,Cellular tumor antigen p53,CONS
+4NHJ,DNA,4nhj,1,-7.21,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2014,Response regulator,DNA-22
+4NI7,DNA,4ni7,1,-13.23,0.0,298.0,7.5,-,absorbance,2014,Interleukin-6,SL1025
+4NM6,DNA,4nm6,1,-7.57,0.0,277.0,7.0,-,Fluorescence polarization,2013,Methylcytosine dioxygenase TET2,18 bp-DNA
+4NNU,DNA,4nnu,1,-11.09,0.0,298.0,7.5,-,fluorescence,2014,"Transcription factor A, mitochondrial",Non-specific DNA
+4NOD,DNA,4nod,1,-11.11,0.0,298.0,7.5,-,fluorescence,2014,"Transcription factor A, mitochondrial",HSP1 DNA
+4O3M,DNA,4o3m,1,-10.76,0.0,298.0,7.2,-,microscale thermophoresis (MST),2014,Bloom syndrome protein,16/24-nucleotide 3'-overhang duplex DNA
+4OI0,DNA,4oi0,1,-5.675,0.0,313.0,7.0,-,ATPase assay,2014,Protein clpf-1,-
+4ON0,DNA,4on0,1,-8.17,0.0,277.0,8.5,0.98,Isothermal Titration Calorimetry (ITC),2014,NolR,22-bp duplex (AA)
+4OWX,DNA,4owx,1,-6.94,0.0,298.0,7.2,-,Isothermal Titration Calorimetry (ITC),2014,Integrator complex subunit 3,dT12
+4PU3,DNA,4pu3,1,-11.26,0.0,298.0,7.5,0.165,Isothermal Titration Calorimetry (ITC),2014,Serine/threonine-protein kinase toxin HipA,hipBA SO operator DNA
+4PXI,DNA,4pxi,1,-9.13,0.0,298.0,7.0,0.52,Isothermal Titration Calorimetry (ITC),2014,CprB,DNA
+4PZI,DNA,4pzi,1,-7.19,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2018,Histone-lysine N-methyltransferase 2B,CpG
+4QJU,DNA,4qju,1,-8.77,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2014,DNA-binding protein HU,21-mer
+4QLC,DNA,4qlc,1,-8.8,0.0,298.0,8.0,0.96,Isothermal Titration Calorimetry (ITC),2015,Histone H5,167bpDNA
+4QPQ,DNA,4qpq,1,-9.13,0.0,298.0,7.5,-,Gel shift,2014,Relaxosome protein TraM,symmetric
+4QTK,DNA,4qtk,1,-8.72,0.0,277.0,8.0,-,Gel shift,2014,White-opaque regulator 1,20-bp DNA sequence
+4R22,DNA,4r22,1,-10.82,0.0,298.0,7.5,-,Fluorescence polarization,2015,HTH-type transcriptional regulator TnrA,21-mer
+4R56,DNA,4r56,1,-9.37,0.0,298.0,7.5,-,Surface plasmon resonance (SPR),2015,Chromatin protein Cren7,dsDNA
+4RBO,DNA,4rbo,1,-7.13,0.0,298.0,8.0,-,Bio-layer interferometry,2015,Homeobox protein NANOG,12-bp duplex
+4RI9,DNA,4ri9,1,-11.91,0.0,277.0,7.5,-,Gel shift,2014,Fanconi-associated nuclease 1,DNA - T8
+4RIB,DNA,4rib,1,-10.12,0.0,277.0,7.5,-,Gel shift,2014,Fanconi-associated nuclease 1,DNA - T1
+4RKG,DNA,4rkg,1,-6.26,0.0,298.0,6.0,-,NMR,2014,E3 ubiquitin-protein ligase msl-2,(GC)6
+4RKH,DNA,4rkh,1,-7.58,0.0,298.0,6.0,-,NMR,2014,E3 ubiquitin-protein ligase msl-2,S12
+4S04,DNA,4s04,1,-9.15,0.0,298.0,7.0,-,Fluorescence polarization,2015,DNA-binding transcriptional regulator BasR,DNA (25-MER)
+4S0N,DNA,4s0n,1,-10.75,0.0,298.0,7.6,-,Gel shift,2015,Helicase-like transcription factor,40-mer ssDNA
+4TMU,DNA,4tmu,1,-12.03,0.0,298.0,8.0,-,Fluorescence anisotropy,2015,DNA helicase,ssDNA
+4UNO,DNA,4uno,2,-10.93,1.25,298.0,7.2,-,Gel shift,2015,ETS translocation variant 5,dsDNA
+4UUV,DNA,4uuv,2,-11.795,1.115,298.0,7.2,-,Gel shift,2015,ETS translocation variant 4,dsDNA
+4UX5,DNA,4ux5,1,-8.31,0.0,298.0,8.0,-,Surface plasmon resonance (SPR),2015,Transcription factor MBP1,dsDNA
+4UZB,DNA,4uzb,1,-9.74,0.0,298.0,6.5,-,Isothermal Titration Calorimetry (ITC),2015,Protein LANA1,LBS1
+4WCG,DNA,4wcg,5,-8.73,0.42,298.0,6.5,-,Isothermal Titration Calorimetry (ITC),2015,Protein ORF112,T(CG)6
+4WZW,DNA,4wzw,1,-9.65,0.0,298.0,7.4,-,Fluorescence polarization,2014,Pumilio homolog 3,dsDNA
+4X23,DNA,4x23,1,-9.54,0.0,298.0,7.4,-,Isothermal Titration Calorimetry (ITC),2013,CENP-C,DNA
+4X5V,DNA,4x5v,1,-6.407,0.0,298.0,8.5,-,fluorescence,2015,DNA polymerase lambda,-
+4X9J,DNA,4x9j,1,-10.73,0.0,293.0,7.5,-,Fluorescence anisotropy,2015,Early growth response protein 1,Completely methylated DNA
+4XQ8,DNA,4xq8,4,-6.302,0.8,298.0,6.5,-,ITC,2016,DNA polymerase lambda,-
+4XR0,DNA,4xr0,1,-12.97,0.0,293.0,7.6,-,Surface plasmon resonance (SPR),2015,DNA replication terminus site-binding protein,forked TerB
+4Y5W,DNA,4y5w,2,-10.365,0.685,298.0,7.0,-,Isothermal Titration Calorimetry (ITC),2016,Signal transducer and activator of transcription 6,N4 site (Cs4)
+4Y60,DNA,4y60,1,-11.2,0.0,298.0,8.0,-,Fluorescence,2016,Transcription factor SOX-18,Prox1-DNA
+4YG4,DNA,4yg4,1,-9.96,0.0,298.0,7.5,-,fluorescence,2015,Antitoxin HipB,O1-O2-DNA WITH HipB
+4YGI,DNA,4ygi,1,-7.94,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2016,"Histone-lysine N-methyltransferase, H3 lysine-9 specific SUV",Fully 5hmCG
+4YIR,DNA,4yir,1,-8.68,0.0,298.0,6.8,-,Gel shift,2015,DNA repair protein RAD4,undamaged DNA
+4ZBN,DNA,4zbn,1,-9.93,0.0,310.0,7.5,-,phosphorimager,2015,Beta-nerve growth factor,SL1048
+4ZPK,DNA,4zpk,1,-10.02,0.0,298.0,8.0,-,Fluorescence polarization,2015,Aryl hydrocarbon receptor nuclear translocator,dsDNA
+4ZQ9,DNA,4zq9,1,-9.4,0.0,298.0,7.0,-,Fluorescence anisotropy,2015,Protein Rep68,41-mer DNA
+4ZSF,DNA,4zsf,1,-11.64,0.0,298.0,8.3,-,Gel shift,2015,BsaWI endonuclease,SP oligoduplex
+5A77,DNA,5a77,3,-10.51,0.845,298.0,7.4,-,microscale thermophoresis (MST),2015,DNA endonuclease I-CvuI,Sro1.3
+5C51,DNA,5c51,1,-5.96,0.0,310.0,7.8,-,Chemical quench,2015,DNA polymerase subunit gamma-1,(-)FTC-TP
+5CBX,DNA,5cbx,1,-9.49,0.0,298.0,7.4,-,Fluorescence polarization,2016,Glucocorticoid receptor,(+)GRE
+5CBY,DNA,5cby,1,-9.44,0.0,298.0,7.4,-,Fluorescence polarization,2016,Glucocorticoid receptor,(+)GRE
+5CBZ,DNA,5cbz,1,-9.51,0.0,298.0,7.4,-,Fluorescence polarization,2016,Glucocorticoid receptor,(+)GRE
+5CC0,DNA,5cc0,1,-8.77,0.0,298.0,7.4,-,Fluorescence polarization,2016,Progesterone receptor,TSLP nGRE
+5CD4,DNA,5cd4,1,-12.69,0.0,310.0,7.5,-,Gel shift,2015,CRISPR system Cascade subunit CasB,21 bp DNA
+5CO8,DNA,5co8,1,-10.88,0.0,293.0,7.5,-,Gel shift,2015,Nuclease-like protein,dsDNA
+5D39,DNA,5d39,1,-7.83,0.0,298.0,7.0,-,Isothermal Titration Calorimetry (ITC),2016,Signal transducer and activator of transcription 6,N3 site(M67)
+5D3G,DNA,5d3g,1,-13.35,0.0,298.0,8.0,-,Filter binding,2016,Gag-Pol polyprotein,38NTSELEX
+5D4R,DNA,5d4r,1,-9.01,0.0,298.0,8.0,-,Fluorescence anisotropy,2016,Arabinose metabolism transcriptional repressor,ORE1
+5D4S,DNA,5d4s,1,-8.94,0.0,298.0,8.0,-,Fluorescence anisotropy,2016,Arabinose metabolism transcriptional repressor,ORX1
+5D8C,DNA,5d8c,1,-10.36,0.0,298.0,7.6,-,microscale thermophoresis (MST),2016,Uncharacterized HTH-type transcriptional regulator HI_0186,PadhC-estD/nmlR IR operator
+5D9Y,DNA,5d9y,1,-8.24,0.0,298.0,7.4,-,Surface plasmon resonance (SPR),2015,Methylcytosine dioxygenase TET2,FAM-18-bp-dsDNA(5fC)
+5DEU,DNA,5deu,1,-8.12,0.0,298.0,7.4,-,Surface plasmon resonance (SPR),2015,Methylcytosine dioxygenase TET2,FAM-18-bp-dsDNA (5hmC)
+5DFF,DNA,5dff,1,-11.49,0.0,293.0,7.0,-,Fluorescence anisotropy,2015,DNA-,nicked product
+5DWB,DNA,5dwb,2,-11.145,1.185,298.0,8.3,-,Gel shift,2017,Type-2 restriction enzyme AgeI,SP
+5E24,DNA,5e24,1,-11.86,0.0,298.0,6.5,-,Isothermal Titration Calorimetry (ITC),2016,Maltose/maltodextrin-binding periplasmic protein,dsDNA
+5E5O,DNA,5e5o,1,-9.3,0.0,298.0,7.9,-,Gel shift,2016,Uncharacterized protein,dna
+5E69,DNA,5e69,1,-6.5,0.0,298.0,7.4,-,Fluorescence polarization,2018,Glucocorticoid receptor,Response element IL8
+5E6A,DNA,5e6a,1,-5.86,0.0,298.0,7.4,-,Fluorescence polarization,2018,Glucocorticoid receptor,Response element PLAU
+5E6C,DNA,5e6c,2,-7.355,1.675,298.0,7.4,-,Fluorescence polarization,2018,Glucocorticoid receptor,Response element IL8
+5E8I,DNA,5e8i,1,-10.52,0.0,295.0,8.0,-,Fluorescence anisotropy,2015,Friend leukemia integration 1 transcription factor,6FAM-labeled DNA
+5ED4,DNA,5ed4,1,-10.52,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2016,Possible two component system response transcriptional posit,Pho-DNA
+5EDN,DNA,5edn,1,-10.0,0.0,298.0,7.5,0.941,Isothermal Titration Calorimetry (ITC),2018,Homeobox protein Hox-B13,DNA-TCG
+5EEA,DNA,5eea,1,-10.07,0.0,298.0,7.5,0.94,Isothermal Titration Calorimetry (ITC),2018,Homeobox protein Hox-B13,DNA-CAA
+5EGB,DNA,5egb,1,-10.18,0.0,298.0,7.5,-,Fluorescence polarization,2016,Histone-lysine N-methyltransferase PRDM9,THE1B
+5EH2,DNA,5eh2,1,-10.3,0.0,298.0,7.5,-,Fluorescence polarization,2016,Histone-lysine N-methyltransferase PRDM9,THE1B
+5EI9,DNA,5ei9,1,-10.15,0.0,298.0,7.5,-,Fluorescence polarization,2016,Histone-lysine N-methyltransferase PRDM9,THE1B
+5EXH,DNA,5exh,1,-7.16,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2016,Methylcytosine dioxygenase TET3,CmCG
+5EYO,DNA,5eyo,10,-10.68,1.81,298.0,7.5,-,Fluorescence polarization,2017,Protein max,DNA (5'-D(*AP*GP*TP*AP*GP*CP*AP*(1CC)P*GP*TP*GP*CP*TP*AP*CP*
+5F55,DNA,5f55,1,-9.766,0.0,303.0,7.5,-,Fluorescence,2016,Single-stranded-DNA-specific exonuclease RecJ,drRecJ
+5FD3,DNA,5fd3,1,-7.58,0.0,298.0,8.0,-,Isothermal Titration Calorimetry (ITC),2016,Protein lin-54 homolog,CHR13
+5FLV,DNA,5flv,1,-9.96,0.0,298.0,7.5,-,Filter binding,2016,Homeobox protein Nkx-2.5,DNA
+5GAT,DNA,5gat,2,-11.89,1.51,295.5,7.9,1,Gel shift,2000,Nitrogen regulatory protein areA,ds DNA
+5GKG,DNA,5gkg,1,-12.132,0.0,310.0,8.0,-,Gel shift,2016,Endonuclease NucS,GG mismatch DNA1
+5GKR,DNA,5gkr,1,-11.37,0.0,298.0,7.4,-,Surface plasmon resonance (SPR),2017,71F12,DNA
+5GNJ,DNA,5gnj,1,-8.17,0.0,293.0,7.0,-,Isothermal Titration Calorimetry (ITC),2017,Transcription factor MYC2,G-box DNA
+5GPC,DNA,5gpc,1,-9.54,0.0,298.0,7.5,-,Gel shift,2017,Transcriptional regulator,fadRpromoter (IR30)
+5GZB,DNA,5gzb,1,-9.05,0.0,298.0,8.0,-,Isothermal Titration Calorimetry (ITC),2017,Transcriptional enhancer factor TEF-3,dsDNA
+5HLG,DNA,5hlg,1,-8.8,0.0,295.0,7.4,-,Fluorescence anisotropy,2017,"Transcriptional regulator, MarR family",DNA
+5HRL,DNA,5hrl,2,-8.33,0.44,298.0,8.0,-,Isothermal Titration Calorimetry (ITC),2017,Repair DNA polymerase X,dGTP
+5HRT,DNA,5hrt,1,-12.12,0.0,298.0,7.4,-,Surface plasmon resonance (SPR),2016,Ectonucleotide pyrophosphatase/phosphodiesterase family memb,DNA
+5I44,DNA,5i44,1,-6.87,0.0,298.0,7.5,-,Bio-layer interferometry,2016,Chromosome-anchoring protein RacA,14 mer centromeric site
+5I50,DNA,5i50,1,-8.36,0.0,285.0,8.0,-,Gel shift,2017,Myc proto-oncogene protein,dsDNA
+5IIN,DNA,5IIN,1,-8.313,0.0,298.0,8.5,-,Fluorescence,2016,DNA polymerase lambda,DNA
+5ITH,DNA,5ith,1,-10.26,0.0,298.0,7.0,-,Fluorescence anisotropy,2017,Nucleolysin TIA-1 isoform p40,DNA
+5IUD,DNA,5iud,1,-8.62,0.0,296.0,6.5,-,Fluorescence anisotropy,2016,DNA polymerase alpha catalytic subunit,dsDNA
+5JH0,DNA,5jh0,2,-9.585,0.345,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2017,"ARS-binding factor 2, mitochondrial",AF2_22
+5JK0,DNA,5jk0,1,-9.46,0.0,303.0,7.5,-,Gel shift,2016,Tyrosine recombinase XerH,difH
+5K07,DNA,5k07,1,-6.12,0.0,298.0,7.5,-,Surface plasmon resonance (SPR),2016,Chromatin protein Cren7,octamer
+5K17,DNA,5k17,1,-6.89,0.0,298.0,7.5,-,Surface plasmon resonance (SPR),2016,Chromatin protein Cren7,octamer
+5K5H,DNA,5k5h,1,-8.89,0.0,298.0,7.5,-,Fluorescence polarization,2017,Transcriptional repressor CTCF,Control
+5K83,DNA,5k83,1,-7.91,0.0,298.0,7.5,1.47,Isothermal Titration Calorimetry (ITC),2016,DNA dC->dU-editing enzyme APOBEC-3G,ssDNA
+5KE6,DNA,5ke6,3,-8.94,0.18,295.0,7.5,-,Fluorescence polarization,2016,Krueppel-like factor 4,dsDNA
+5KKQ,DNA,5kkq,1,-10.97,0.0,298.0,7.5,-,Fluorescence polarization,2017,Transcriptional repressor CTCF,Core
+5KRB,DNA,5krb,1,-9.23,0.0,298.0,7.4,-,Fluorescence polarization,2016,Nuclear receptor subfamily 6 group A member 1,Oct4 Dro
+5L0M,DNA,5l0m,1,-9.85,0.0,298.0,7.4,-,Fluorescence polarization,2016,Nuclear receptor subfamily 5 group A member 2,Oct4 Dro
+5L1Z,DNA,5l1z,1,-13.36,0.0,301.0,7.3,-,Gel shift,2016,Cyclin-T1,TAR
+5MEY,DNA,5mey,1,-9.11,0.0,293.0,7.0,-,Isothermal Titration Calorimetry (ITC),2017,Mothers against decapentaplegic homolog 4,GGCGC
+5MEZ,DNA,5mez,1,-8.85,0.0,293.0,7.0,-,Isothermal Titration Calorimetry (ITC),2017,Mothers against decapentaplegic homolog 4,GGCT
+5MHK,DNA,5mhk,1,-11.99,0.0,298.0,7.4,-,Surface plasmon resonance (SPR),2017,Major viral transcription factor ICP4,IE3_19mer
+5MPF,DNA,5mpf,1,-9.6,0.0,298.0,7.4,-,Isothermal Titration Calorimetry (ITC),2018,Grainyhead-like protein 1 homolog,DNA
+5NJ8,DNA,5nj8,1,-9.45,0.0,293.0,8.0,0.7,Isothermal Titration Calorimetry (ITC),2017,Aryl hydrocarbon receptor nuclear translocator,12 mer
+5NW5,DNA,5nw5,1,-10.89,0.0,310.0,8.0,-,Gel shift,2017,Telomere length regulator protein RIF1,3?-tailed DNA
+5SY7,DNA,5sy7,1,-10.58,0.0,298.0,8.0,-,Fluorescence anisotropy,2016,Aryl hydrocarbon receptor nuclear translocator,21-mer
+5SZX,DNA,5szx,17,-9.39,0.99,298.0,7.5,-,Fluorescence polarization,2017,Trans-activator protein BZLF1,dsDNA
+5T01,DNA,5T01,1,-8.62,0.0,298.0,7.5,-,Fluorescence polarization,2022,General control transcription factor GCN4,mcZRE2
+5T1J,DNA,5t1j,1,-10.53,0.0,298.0,6.0,-,fluorescence,2016,T-box transcription factor TBX21,TAMRA-DNA
+5U1J,DNA,5u1j,1,-9.46,0.0,298.0,7.5,-,Fluorescence polarization,2017,AAA_31 domain-containing protein,dsDNA
+5U2R,DNA,5u2r,1,-8.721,0.0,310.0,8.4,-,Chemical quench,2017,DNA polymerase beta,16-mer template
+5UAN,DNA,5uan,8,-10.29,0.465,298.0,7.5,-,Fluorescence polarization,2017,Retinoic acid receptor beta,DR1 DNA
+5UC6,DNA,5uc6,1,-11.09,0.0,298.0,7.5,-,SELEX,2017,Interleukin-1 alpha,DNA
+5UI5,DNA,5ui5,1,-9.53,0.0,298.0,7.2,-,Filter binding,2017,RNA polymerase sigma factor RpoN,dhsU
+5V0L,DNA,5v0l,1,-11.34,0.0,298.0,8.0,-,Bio-layer interferometry,2017,Aryl hydrocarbon receptor nuclear translocator,DRE
+5V0Q,DNA,5v0q,1,-13.36,0.0,298.0,7.4,-,flow cytometric DNA binding assay,2017,HIVInt engineered meganucleases (eOnu_HIVInt_v1),dsDNA
+5VA0,DNA,5va0,1,-8.72,0.0,298.0,7.4,-,Fluorescence polarization,2017,Glucocorticoid receptor,VCAM1
+5VA7,DNA,5va7,1,-10.8,0.0,298.0,7.4,-,Fluorescence polarization,2017,Glucocorticoid receptor,IL11
+5VFX,DNA,5vfx,1,-8.42,0.0,293.0,7.4,-,Surface plasmon resonance (SPR),2018,HTH_56 domain-containing protein,oriT1
+5VMU,DNA,5vmu,1,-13.23,0.0,298.0,7.0,-,Bio-layer interferometry,2018,Transcriptional regulator Kaiso,MeKBS
+5VMV,DNA,5vmv,1,-12.77,0.0,298.0,7.0,-,Bio-layer interferometry,2018,Transcriptional regulator Kaiso,MeCG2
+5W34,DNA,5w34,1,-8.51,0.0,295.0,8.8,-,Fluorescence anisotropy,2018,DNA primase,dsDNA
+5X07,DNA,5x07,2,-9.215,0.305,298.0,7.0,1.2,Isothermal Titration Calorimetry (ITC),2017,Hepatocyte nuclear factor 3-beta,DNA
+5X11,DNA,5x11,1,-11.02,0.0,298.0,8.0,-,Fluorescence polarization,2017,Transcriptional regulator,operator dsDNA
+5X5L,DNA,5x5l,1,-7.71,0.0,298.0,8.0,1.85,Isothermal Titration Calorimetry (ITC),2017,AdeR,DNA
+5XFP,DNA,5xfp,14,-6.63,1.56,283.0,7.0,-,Isothermal Titration Calorimetry (ITC),2017,PHD finger protein 1,14-mer-GCpGC
+5YEJ,DNA,5yej,1,-10.72,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2018,"Transcriptional regulator, TetR family protein",19 bp DNA
+5YI2,DNA,5yi2,3,-9.74,0.985,298.0,8.0,-,Fluorescence anisotropy,2017,Zinc transport transcriptional regulator,DNA
+5YJ3,DNA,5yj3,1,-9.08,0.0,293.0,7.5,-,Fluorescence,2018,Telomere zinc finger-associated protein,DNA
+5YZZ,DNA,5yzz,1,-7.11,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2018,B3 domain-containing transcription repressor VAL1,13-bp DNA
+5Z2T,DNA,5z2t,1,-7.01,0.0,298.0,8.0,-,Bio-layer interferometry,2018,Double homeobox protein 4,DNA - DRE
+5Z6Z,DNA,5z6z,1,-10.02,0.0,298.0,8.0,0.815,Isothermal Titration Calorimetry (ITC),2018,Double homeobox protein 4,DNA1 duplex
+5ZD4,DNA,5zd4,1,-10.8,0.0,298.0,7.5,2.05,Isothermal Titration Calorimetry (ITC),2018,Maltose/maltodextrin-binding periplasmic protein,G-box
+5ZKI,DNA,5zki,1,-8.02,0.0,298.0,7.4,-,Fluorescence polarization,2019,"Nuclease EXOG, mitochondrial",DNA/DNA
+5ZKL,DNA,5zkl,1,-10.3,0.0,293.0,4.5,-,Isothermal Titration Calorimetry (ITC),2020,PC4 domain-containing protein,dT12
+5ZMD,DNA,5zmd,1,-7.71,0.0,310.0,7.0,-,Fluorescence anisotropy,2019,Alpha-ketoglutarate-dependent dioxygenase FTO,FAM-6mA-DNA
+5ZMO,DNA,5zmo,1,-7.96,0.0,298.0,8.0,-,Fluorescence polarization,2018,HNHc domain-containing protein,PT-DNA
+5ZUX,DNA,5zux,1,-10.27,0.0,277.0,6.0,-,Isothermal Titration Calorimetry (ITC),2018,Repressor Rok,Seq1 DNA
+5ZVA,DNA,5zva,1,-5.81,0.0,298.0,7.5,-,Fluorescence polarization,,DNA dC->dU-editing enzyme APOBEC-3F,TCAAC
+5ZVB,DNA,5zvb,2,-6.06,0.07,298.0,7.5,-,Fluorescence polarization,,DNA dC->dU-editing enzyme APOBEC-3F,TCATC
+6A2H,DNA,6a2h,1,-8.83,0.0,298.0,7.6,-,Surface plasmon resonance (SPR),2019,Chromatin protein Cren7,P20
+6A2I,DNA,6a2i,1,-8.7,0.0,298.0,7.6,-,Surface plasmon resonance (SPR),2019,Chromatin protein Cren7,P18
+6AKO,DNA,6ako,1,-8.32,0.0,298.0,7.0,-,Isothermal Titration Calorimetry (ITC),2019,Forkhead box protein C2,DBE2
+6AKP,DNA,6akp,1,-5.34,0.0,298.0,7.0,-,Isothermal Titration Calorimetry (ITC),2019,Forkhead box protein C2,DNA4
+6AMK,DNA,6amk,1,-10.61,0.0,298.0,7.5,-,Fluorescence anisotropy,2018,Putative DNA-binding protein,dsDNA
+6AS7,DNA,6as7,1,-9.87,0.0,298.0,7.8,-,Gel shift,2018,DNA polymerase alpha catalytic subunit,dsDNA
+6ASB,DNA,6asb,1,-7.32,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2018,F-box/LRR-repeat protein 19,CpG
+6ASD,DNA,6asd,1,-7.51,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2018,Methylcytosine dioxygenase TET1,CpG
+6B0O,DNA,6b0o,1,-10.26,0.0,298.0,7.5,-,Fluorescence polarization,2018,Wilms tumor protein,A
+6BUX,DNA,6bux,1,-5.81,0.0,298.0,6.5,-,Gel shift,2018,DNA dC->dU-editing enzyme APOBEC-3G,ssDNA
+6BUZ,DNA,6buz,1,-9.35,0.0,277.0,7.4,-,Gel shift,2018,Histone H2A type 1-B/E,alpha-satellite DNA
+6BWY,DNA,6bwy,1,-6.5,0.0,310.0,8.0,-,Chemical quench,2018,DNA dC->dU-editing enzyme APOBEC-3G,oligoDNA
+6C1A,DNA,6c1a,1,-7.01,0.0,298.0,7.5,0.81,Isothermal Titration Calorimetry (ITC),2018,Methyl-CpG-binding domain protein 2,mCAT
+6C1V,DNA,6c1v,1,-6.66,0.0,298.0,7.5,0.81,Isothermal Titration Calorimetry (ITC),2018,Methyl-CpG-binding domain protein 2,CAC
+6C31,DNA,6c31,1,-8.79,0.0,298.0,7.5,0.66,Isothermal Titration Calorimetry (ITC),2018,Probable transcriptional regulatory protein,13/8 DNA
+6CNP,DNA,6cnp,1,-8.39,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2018,Methyl-CpG-binding domain protein 2,12-mer mCG
+6CNQ,DNA,6cnq,1,-8.24,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2018,Methyl-CpG-binding domain protein 2,12-mer mCG
+6CRM,DNA,6crm,1,-7.26,0.0,298.0,8.0,-,Fluorescence anisotropy,2018,DNA helicase,G4 binding
+6DNW,DNA,6dnw,1,-11.39,0.0,305.0,7.4,-,Gel shift,2018,Putative integrase Bacteriophage A118,attP
+6E93,DNA,6e93,1,-11.32,0.0,298.0,7.0,-,Gel shift,2018,Zinc finger and BTB domain-containing protein 38,mCZ38BS_27-mer
+6EO7,DNA,6eo7,1,-11.66,0.0,298.0,7.1,-,Bio-layer interferometry,2018,Prothrombin,Thrombin-binding aptamer
+6ES2,DNA,6es2,1,-9.52,0.0,298.0,7.5,0.942,Isothermal Titration Calorimetry (ITC),2018,Homeobox protein CDX-2,DNA-CAA
+6ES3,DNA,6es3,1,-10.23,0.0,298.0,7.5,0.964,Isothermal Titration Calorimetry (ITC),2018,Homeobox protein CDX-2,DNA-TCG
+6FWR,DNA,6fwr,1,-8.87,0.0,298.0,8.0,-,microscale thermophoresis (MST),2018,ATP-dependent DNA helicase DinG,ssDNA
+6GAT,DNA,6gat,1,-6.41,0.0,298.0,6.5,-,Gel shift,1998,AREA DBD,dsDNA
+6GIS,DNA,6gis,1,-4.45,0.0,308.0,7.0,-,NMR Titration,2017,Proliferating cell nuclear antigen,dsDNA
+6H8Q,DNA,6h8q,1,-7.71,0.0,298.0,7.5,-,Fluorescence polarization,2018,Cohesin subunit SCC3,32 - bp dsDNA
+6HMS,DNA,6hms,3,-10.15,0.555,298.0,6.0,-,Fluorescence anisotropy,2019,DNA polymerase II small subunit,18mer and 25mer
+6JIP,DNA,6jip,1,-6.13,0.0,293.0,4.5,-,Isothermal Titration Calorimetry (ITC),2020,PC4 domain-containing protein,dT6
+6JNL,DNA,6jnl,1,-9.73,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2019,Lysine-specific demethylase REF6,NAc004P
+6JNM,DNA,6jnm,1,-9.49,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2019,Lysine-specific demethylase REF6,NAc004P_5mc3
+6JNN,DNA,6jnn,1,-9.79,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2019,Lysine-specific demethylase REF6,NAc004P_5mc1
+6KBS,DNA,6kbs,1,-7.71,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2019,Abasic site processing protein,ssDNA
+6KDI,DNA,6kdi,3,-9.16,1.1,298.0,7.2,-,Fluorescence quenching,2019,isoAsp-containing 64M-5 Fab.,dT(6-4)T
+6KI6,DNA,6ki6,3,-8.97,1.37,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2019,B-cell lymphoma/leukemia 11A,12-bp double-stranded olig
+6KKS,DNA,6kks,1,-9.94,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2020,Transcription factor WER,DNA
+6MHT,DNA,6mht,1,-10.47,0.0,298.0,7.0,-,Gel shift,2018,Modification methylase HhaI,DNA
+6P0G,DNA,6p0g,12,-8.595,0.378,303.0,6.5,-,Filter binding,2020,GTPase subunit of restriction endonuclease,m6A dsDNA mm
+6R64,DNA,6r64,1,-11.81,0.0,298.0,8.3,-,Gel shift,2019,5-methylcytosine-specific restriction enzyme A,C5mCGG
+6U7T,DNA,6U7T,1,-12.68,0.0,298.0,7.5,-,Fluorescence polarization,2016,Gs MutY,OG:1N
+6UIR,DNA,6uir,1,-9.93,0.0,310.0,7.9,-,rapid chemical quench,2019,Gag-Pol polyprotein,(?)-FTC-TP
+6UIS,DNA,6uis,1,-7.38,0.0,310.0,7.9,-,rapid chemical quench,2019,Gag-Pol polyprotein,dCTP
+6UJY,DNA,6ujy,1,-9.36,0.0,310.0,7.9,-,rapid chemical quench,2019,Gag-Pol polyprotein,(?)-3TC-TP
+6UJZ,DNA,6ujz,1,-9.53,0.0,310.0,7.9,-,rapid chemical quench,2019,Gag-Pol polyprotein,(+)-FTC-TP
+6X6D,DNA,6X6D,1,-9.12,0.0,298.0,7.4,-,Fluorescence polarization,2022,Glucocorticoid receptor,pre-GBS
+6X6E,DNA,6X6E,1,-9.38,0.0,298.0,7.4,-,Fluorescence polarization,2022,Glucocorticoid receptor,5mc-GBS
+6Z8V,DNA,6Z8V,1,-10.821,0.0,298.0,7.4,-,microscale thermophoresis (MST),2021,Prothrombin,DNA
+6Z8W,DNA,6Z8W,1,-10.92,0.0,298.0,7.4,-,microscale thermophoresis (MST),2021,Prothrombin,DNA
+6Z8X,DNA,6Z8X,1,-10.857,0.0,298.0,7.4,-,microscale thermophoresis (MST),2021,Prothrombin,DNA
+7GAT,DNA,7gat,1,-7.51,0.0,298.0,6.5,-,Gel shift,1998,AREA DBD,dsDNA
+7ICR,DNA,7icr,3,-10.81,0.15,298.0,7.4,1,Surface plasmon resonance (SPR),2002,DNA polymerase beta,ssDNA
+9ANT,DNA,9ant,4,-7.575,8.488,293.0,5.0,1,Fluorescence,2006,Homeotic protein antennapedia,dsDNA

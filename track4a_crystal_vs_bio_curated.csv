@@ -1,0 +1,191 @@
+pdb_id,label,class_name,uniprot,resolution_A,deposit_year,asu_chains,bio_oligo,seq_len_max,protein_desc
+9YKP,1,BIO_DIMER,P03367,1.96,2025,2,2,99,Protease
+9RQC,1,BIO_DIMER,A0A086IRG1,1.15,2025,2,2,145,FosA family fosfomycin resistance glutathione transferase
+9DU9,1,BIO_DIMER,B5XU49,1.35,2024,2,2,218,ADP-ribose pyrophosphatase
+7HQY,1,BIO_DIMER,Q42561,1.68,2024,2,2,295,"Oleoyl-acyl carrier protein thioesterase 1, chloroplastic"
+9KVA,1,BIO_DIMER,M5EQJ7,1.40,2024,2,2,410,Putative crotonyl-CoA reductase
+9TPD,1,BIO_DIMER,Q13418+Q9NVD7,1.50,2025,2,2,271,Alpha-parvin
+9KPG,1,BIO_DIMER,A6NHX0,1.85,2024,2,2,337,Cytosolic arginine sensor for mTORC1 subunit 2
+9O6F,1,BIO_DIMER,P0DTD1,1.97,2025,2,2,306,3C-like proteinase nsp5
+9W11,1,BIO_DIMER,P03372,1.83,2025,2,2,263,Estrogen receptor
+9N6O,1,BIO_DIMER,E9AI53,1.90,2025,2,2,347,Dihydroorotate dehydrogenase
+30PL,1,BIO_DIMER,A0A2A4B7C5,1.60,2026,2,2,433,Amidase
+9GYY,1,BIO_DIMER,D5E1T1,1.50,2024,2,2,243,DUF4867 domain-containing protein
+9K00,1,BIO_DIMER,Q9UY56,2.00,2024,2,2,321,Phosphoribosylformylglycinamidine cyclo-ligase
+9RHS,1,BIO_DIMER,P0DTC1,1.64,2025,2,2,306,3C-like proteinase nsp5
+9SYZ,1,BIO_DIMER,Q86U44+Q9HCE5,2.13,2025,2,2,290,N(6)-adenosine-methyltransferase non-catalytic subunit METTL
+9XGM,1,BIO_DIMER,P0A018,2.10,2025,2,2,78,D-alanyl carrier protein
+9VVU,1,BIO_DIMER,D5G1X9,1.80,2025,2,2,321,LysR family transcriptional regulator
+9I25,1,BIO_DIMER,A0A6N3AEW7+Q3Y1R0,1.91,2025,2,2,277,WxL domain surface protein
+9SYO,1,BIO_DIMER,P07900,1.29,2025,2,2,228,Heat shock protein HSP 90-alpha
+9HZJ,1,BIO_DIMER,P19597,2.06,2025,2,2,144,Circumsporozoite protein
+9OLU,1,BIO_DIMER,A0A2S1TZT6,1.55,2025,2,2,297,VP1
+9GVP,1,BIO_DIMER,P37231,2.05,2024,2,2,273,Peroxisome proliferator-activated receptor gamma
+9SNG,1,BIO_DIMER,Q6VN19,1.74,2025,2,2,148,Ran-binding protein 10
+9EJW,1,BIO_DIMER,A8E1J2+P15379,1.40,2024,2,2,154,M11 protein
+9X50,1,BIO_DIMER,A0A1C3YKE0,2.10,2025,2,2,408,Aminotransferase-like protein FGM3
+9M0Q,1,BIO_DIMER,A0AAC9VP02,2.18,2025,2,2,390,cysteine-S-conjugate beta-lyase
+22WM,1,BIO_DIMER,P18669,1.91,2026,2,2,262,Phosphoglycerate mutase 1
+9EB2,1,BIO_DIMER,P21611+Q9BCW3,2.00,2024,2,2,275,Beta-2-microglobulin
+13TD,1,BIO_DIMER,P0DTD2,1.70,2025,2,2,97,ORF9b protein
+9SCD,1,BIO_DIMER,O74535+Q9UT39,1.52,2025,2,2,341,Cleavage and polyadenylation factor complex subunit C74.02c
+9H11,1,BIO_DIMER,Q6XEC0,1.38,2024,2,2,245,Beta-lactamase
+9OHL,1,BIO_DIMER,Q9NRN9+Q9UI30,1.29,2025,2,2,209,rRNA N(6)-adenosine-methyltransferase METTL5
+9DSB,1,BIO_DIMER,Q836M4,1.50,2024,2,2,151,Spermine/spermidine acetyltransferase
+9KUP,1,BIO_DIMER,A0ABF7PFR0,1.50,2024,2,2,179,Methyl-accepting chemotaxis sensory transducer
+9JVI,1,BIO_DIMER,Q0INZ4,1.68,2024,2,2,326,"Probable solanesyl-diphosphate synthase 3, chloroplastic"
+9U9C,1,BIO_DIMER,C7C422,1.25,2025,2,2,242,Metallo-beta-lactamase type 2
+9MVX,1,BIO_DIMER,P01857,1.84,2025,2,2,223,Isoform 1 of Immunoglobulin heavy constant gamma 1 HC2 (Knob
+9WOC,1,BIO_DIMER,K9N7C7,2.09,2025,2,2,303,3C-like proteinase nsp5
+9RSI,1,BIO_DIMER,A0A0H2URD1,1.80,2025,2,2,439,"Sugar ABC transporter, sugar-binding protein"
+9T06,1,BIO_DIMER,L7UXE1,1.84,2025,2,2,254,Beta-lactamase
+9DA9,1,BIO_DIMER,P35439+Q00959,2.05,2024,2,2,292,"Glutamate receptor ionotropic, NMDA 2A"
+9LAC,1,BIO_DIMER,A0A5J6IBS5,1.70,2025,2,2,376,Methyltransferase domain-containing protein
+9LZQ,1,BIO_DIMER,P0C6X7,2.05,2025,2,2,299,3C-like proteinase nsp5
+9VYB,1,BIO_DIMER,Q838Q6,2.12,2025,2,2,63,Addiction module antidote
+9VGT,1,BIO_DIMER,Q06830,1.79,2025,2,2,175,Peroxiredoxin-1
+9NAC,1,BIO_DIMER,Q92918,1.45,2025,2,2,311,Mitogen-activated protein kinase kinase kinase kinase 1
+9KJQ,1,BIO_DIMER,Q91XB0,1.80,2024,2,2,252,Three-prime repair exonuclease 1
+9TVB,1,BIO_DIMER,O31877,1.80,2026,2,2,117,SPbeta prophage-derived uncharacterized protein YosL
+21IH,1,BIO_DIMER,A0A318P116,1.87,2025,2,2,365,Terpene synthase
+9PYX,1,BIO_DIMER,P12497,1.73,2025,2,2,99,Protease
+26JC,1,BIO_DIMER,A0ABY1INU2,1.61,2026,2,2,286,NADP oxidoreductase coenzyme F420-dependent
+9N2K,1,BIO_DIMER,P49850,1.36,2025,2,2,335,DNA mismatch repair protein MutL
+9RUJ,1,BIO_DIMER,Q8DNS0,1.60,2025,2,2,309,Serine/threonine-protein kinase StkP
+10JU,1,BIO_DIMER,Q582V7,2.15,2026,2,2,362,"Serine/threonine-protein kinase, putative"
+9KY9,1,BIO_DIMER,P00954,2.19,2024,2,2,340,Tryptophan--tRNA ligase
+9O2K,1,BIO_DIMER,Q9Y251,1.73,2025,2,2,383,Heparanase 8 kDa subunit
+9HW8,1,BIO_DIMER,P11172,1.50,2025,2,2,258,Uridine 5'-monophosphate synthase
+9OZB,1,BIO_DIMER,Q9I4K6,1.99,2025,2,2,134,Glutathione transferase FosA
+9YGK,1,BIO_DIMER,Q7VTV0,1.95,2025,2,2,285,UTP--glucose-1-phosphate uridylyltransferase
+12TB,1,BIO_DIMER,P08603+Q9S013,1.50,2026,2,2,146,Complement factor H
+9KEH,1,BIO_DIMER,Q04760,1.72,2024,2,2,192,Lactoylglutathione lyase
+9RPO,1,BIO_DIMER,O43598,2.02,2025,2,2,152,5-hydroxymethyl-dUMP N-hydrolase
+44ZA,1,BIO_DIMER,P28332,1.60,2026,2,2,374,Isoform 2 of Alcohol dehydrogenase 6
+26AP,1,BIO_DIMER,Q7LC44,1.50,2026,2,2,128,Activity-regulated cytoskeleton-associated protein
+9Q86,1,BIO_DIMER,G1UBD5,2.00,2025,2,2,158,Cytochrome c
+9YKF,1,BIO_DIMER,Q46948,0.98,2025,2,2,199,Protein/nucleic acid deglycase 3
+9NXU,1,BIO_DIMER,A0A2K9YV03,1.30,2025,2,2,216,Glutathione S transferase class delta
+38TP,1,BIO_DIMER,A0ACD7PR78,1.97,2026,2,2,439,Aspartate semi-aldehyde dehydrogenase
+9M0H,1,BIO_DIMER,Q14249,1.85,2025,2,2,306,"Endonuclease G, mitochondrial"
+9KAU,1,BIO_DIMER,A0A9X7GT53,1.88,2024,2,2,383,cysteine-S-conjugate beta-lyase
+9H29,1,BIO_DIMER,B2ZB02,2.17,2024,2,2,303,Tyrosinase
+9EDM,1,BIO_DIMER,Q91H09,1.98,2024,2,2,303,Capsid
+9H13,1,BIO_DIMER,F6KZJ2,1.44,2024,2,2,241,Beta-lactamase
+9JC7,1,BIO_DIMER,A0AA91DFF9,1.90,2024,2,2,435,Alanine--tRNA ligase
+9ZVR,1,BIO_DIMER,A0A1Y1C9N2,2.10,2025,2,2,116,HTLV-1 Protease
+9HYG,1,BIO_DIMER,Q6XG62,1.65,2025,2,2,97,Protein S100
+37FC,1,BIO_DIMER,P9WPA9,2.05,2026,2,2,228,Cytidylate kinase
+9UUV,1,BIO_DIMER,A0AAU3BQU8,1.87,2025,2,2,172,Allene oxide cyclase barrel-like domain-containing protein
+9LTK,1,BIO_DIMER,A0AAN5PFI7,1.90,2025,2,2,253,Beta-lactamase
+9UUD,1,BIO_DIMER,A2ZEX7,1.64,2025,2,2,397,Stilbene synthase
+9N25,1,BIO_DIMER,D6N7U3,2.15,2025,2,2,251,Estrogen receptor
+9U5V,1,BIO_DIMER,B8GAY9,1.66,2025,2,2,113,histidine kinase
+9W05,1,BIO_DIMER,A0A173M023,1.64,2025,2,2,264,Limiting CO2-inducible protein B/C beta carbonyic anhydrase 
+9UTZ,1,BIO_DIMER,A0A918GGJ7,1.83,2025,2,2,262,PES-H1
+25YR,1,BIO_DIMER,Q1LWJ6,1.65,2026,2,2,216,Arpin
+24IB,1,BIO_DIMER,Q13546,2.05,2026,2,2,294,Receptor-interacting serine/threonine-protein kinase 1
+9VOA,1,BIO_DIMER,P32070,1.93,2025,2,2,191,CaBP4
+9I4L,1,BIO_DIMER,P09382,1.43,2025,2,2,136,Galectin-1
+9MWU,1,BIO_DIMER,P29474,1.74,2025,2,2,441,Nitric oxide synthase 3
+9H4D,1,BIO_DIMER,Q16552,2.12,2024,2,2,123,Interleukin-17A
+31NW,1,BIO_DIMER,O00214,1.90,2026,2,2,317,Galectin-8
+9SYI,1,BIO_DIMER,Q15561,2.10,2025,2,2,220,Transcriptional enhancer factor TEF-3
+9N9T,1,BIO_DIMER,J7IL17,1.50,2025,2,2,302,Nsp5
+9TB8,1,BIO_DIMER,A0A067E666+Q9CAJ0,1.55,2025,2,2,332,Protein phosphatase 2C 16
+9L11,1,BIO_DIMER,L7PH54,1.82,2024,2,2,227,FMN dependent NADH:quinone oxidoreductase
+6NL6,0,CRYSTAL_MONOMER,P19909,1.40,2019,4,1,56,Immunoglobulin G-binding protein G
+7CI4,0,CRYSTAL_MONOMER,P47205,2.00,2020,2,1,299,UDP-3-O-acyl-N-acetylglucosamine deacetylase
+8EWX,0,CRYSTAL_MONOMER,P41811,1.24,2022,2,1,302,Coatomer subunit beta'
+7TTV,0,CRYSTAL_MONOMER,P0AEG4,1.99,2022,2,1,189,Thiol:disulfide interchange protein DsbA
+8SX4,0,CRYSTAL_MONOMER,P06730,1.99,2023,2,1,191,Eukaryotic translation initiation factor 4E
+46WF,0,CRYSTAL_MONOMER,P50851,1.68,2026,2,1,438,Lipopolysaccharide-responsive and beige-like anchor protein
+8FZ9,0,CRYSTAL_MONOMER,A0AAT8XU12,1.78,2023,2,1,138,TIR
+35WL,0,CRYSTAL_MONOMER,Q92831,1.83,2026,2,1,161,Histone acetyltransferase KAT2B
+7U6Z,0,CRYSTAL_MONOMER,P04977,1.30,2022,2,1,184,Pertussis toxin subunit 1
+8HXP,0,CRYSTAL_MONOMER,Q9K2N0,1.94,2023,2,1,231,Beta-lactamase class B VIM-2
+7MOS,0,CRYSTAL_MONOMER,Q92769,1.70,2021,3,1,376,Histone deacetylase 2
+7F3V,0,CRYSTAL_MONOMER,P33644,1.47,2021,4,1,251,Purine nucleoside phosphorylase YfiH
+7VE0,0,CRYSTAL_MONOMER,Q8I6V3,1.90,2021,2,1,331,Plasmepsin II
+8W3W,0,CRYSTAL_MONOMER,Q9NWZ3,1.98,2024,4,1,323,Interleukin-1 receptor-associated kinase 4
+6XQV,0,CRYSTAL_MONOMER,P08149,2.05,2020,2,1,327,"Probable peptidoglycan D,D-transpeptidase PenA"
+8JJW,0,CRYSTAL_MONOMER,Q96HA8,1.40,2023,2,1,204,Protein N-terminal glutamine amidohydrolase
+7F81,0,CRYSTAL_MONOMER,K0IUV6,1.93,2021,4,1,351,Glucanase
+8TGB,0,CRYSTAL_MONOMER,Q84YL2,1.55,2023,2,1,120,root lateral formation protein (RLF)
+7PJ9,0,CRYSTAL_MONOMER,Q96MU7,1.72,2021,2,1,183,YTH domain-containing protein 1
+7LRO,0,CRYSTAL_MONOMER,Q12830,1.45,2021,2,1,123,Nucleosome-remodeling factor subunit BPTF
+7C3G,0,CRYSTAL_MONOMER,Q04771,1.80,2020,2,1,301,Activin receptor type-1
+6L0Q,0,CRYSTAL_MONOMER,Q9YBL2,1.58,2019,4,1,389,Protein CysO
+36CA,0,CRYSTAL_MONOMER,Q2MFI4,1.87,2026,2,1,348,Nucleoside-diphosphate-sugar epimerase
+7VMY,0,CRYSTAL_MONOMER,A0A372DCN7,1.77,2021,2,1,302,LynF/TruF/PatF family peptide O-prenyltransferase
+6NVT,0,CRYSTAL_MONOMER,Q9X6W1,2.20,2019,4,1,276,Beta-lactamase
+7TG5,0,CRYSTAL_MONOMER,A0A2U2H063,1.72,2022,2,1,292,Pirin family protein
+8D9C,0,CRYSTAL_MONOMER,A7YT55,1.82,2022,2,1,364,Hdac6 protein
+7HIS,0,CRYSTAL_MONOMER,Q8JUX6,1.42,2024,4,1,163,Non-structural protein 3
+7V3A,0,CRYSTAL_MONOMER,P13699,2.10,2021,2,1,249,Nucleoprotein
+9BJQ,0,CRYSTAL_MONOMER,G2Q7A5,1.80,2024,2,1,229,Glycoside hydrolase family 61 protein
+8JB7,0,CRYSTAL_MONOMER,F4YXC2,1.35,2023,2,1,360,Beta-lactamase
+6ORA,0,CRYSTAL_MONOMER,O57767,2.20,2019,2,1,300,Quinolinate synthase A
+6U0K,0,CRYSTAL_MONOMER,Q6IQ55,1.74,2019,2,1,300,Tau-tubulin kinase 2
+6UCS,0,CRYSTAL_MONOMER,P61964,1.85,2019,2,1,313,WD repeat-containing protein 5
+6P4E,0,CRYSTAL_MONOMER,P36400,1.35,2019,2,1,217,Cysteine proteinase B
+6KXN,0,CRYSTAL_MONOMER,F8WSX2,1.50,2019,2,1,372,Family 18 chitinase
+9IXF,0,CRYSTAL_MONOMER,D2Z025,1.75,2024,2,1,281,N(omega)-hydroxy-L-arginine amidinohydrolase
+9D9E,0,CRYSTAL_MONOMER,P46598,2.03,2024,2,1,221,Heat shock protein 90 homolog
+9Y7T,0,CRYSTAL_MONOMER,A0A0L0P1H8,1.98,2025,2,1,204,Dihydrofolate reductase
+6VNJ,0,CRYSTAL_MONOMER,O60674,1.90,2020,2,1,308,Tyrosine-protein kinase JAK2
+8I1J,0,CRYSTAL_MONOMER,P36639,1.08,2023,2,1,156,"7,8-dihydro-8-oxoguanine triphosphatase"
+7L4T,0,CRYSTAL_MONOMER,Q99685,2.20,2020,2,1,320,Monoglyceride lipase
+7JU2,0,CRYSTAL_MONOMER,P41212,1.85,2020,2,1,83,Transcription factor ETV6
+7HOD,0,CRYSTAL_MONOMER,Q65900,1.42,2024,2,1,144,Protease 2A
+7CIN,0,CRYSTAL_MONOMER,A7TUE6,1.79,2020,2,1,366,Beta-lactamase
+6UB2,0,CRYSTAL_MONOMER,G9M5R4,1.80,2019,4,1,270,"Endo-beta-1,3-glucanase"
+6O2V,0,CRYSTAL_MONOMER,Q96BY9,1.58,2019,2,1,135,Store-operated calcium entry-associated regulatory factor
+6JE0,0,CRYSTAL_MONOMER,A0A0J5Q413,1.43,2019,2,1,319,Beta-xylanase
+7LI5,0,CRYSTAL_MONOMER,E9PKB7,1.68,2021,2,1,220,Transcriptional enhancer factor TEF-1
+7VM1,0,CRYSTAL_MONOMER,G3XD33,2.00,2021,4,1,184,Heme acquisition protein HasAp
+7DC0,0,CRYSTAL_MONOMER,A0ABR6V2S9,1.88,2020,2,1,133,Lectin
+6X44,0,CRYSTAL_MONOMER,Q9TY95,2.20,2020,2,1,438,Serine repeat antigen 5
+7CDY,0,CRYSTAL_MONOMER,A0A8I3AZU9,1.33,2020,2,1,355,glucose dehydrogenase
+7CGD,0,CRYSTAL_MONOMER,P61889,2.06,2020,4,1,312,Malate dehydrogenase
+7U70,0,CRYSTAL_MONOMER,H6UQI0,1.36,2022,2,1,263,Beta-lactamase
+6Q2Q,0,CRYSTAL_MONOMER,Q8CBB9,1.89,2019,2,1,318,Radical S-adenosyl methionine domain-containing protein 2
+7E38,0,CRYSTAL_MONOMER,A0A0N9HQ36,2.05,2021,2,1,318,Deoxypodophyllotoxin synthase
+8T4V,0,CRYSTAL_MONOMER,P01116,1.47,2023,2,1,187,GTPase KRas
+8D6C,0,CRYSTAL_MONOMER,Q99640,2.20,2022,2,1,311,Membrane-associated tyrosine- and threonine-specific cdc2-in
+7DFN,0,CRYSTAL_MONOMER,A0A7G1MBT0,2.00,2020,4,1,205,"Endo-1,4-beta-xylanase"
+7SVQ,0,CRYSTAL_MONOMER,Q6BDJ2,1.75,2021,2,1,343,L-galactose dehydrogenase
+7SJI,0,CRYSTAL_MONOMER,Q9NAV7,1.76,2021,2,1,137,Dehaloperoxidase B
+7X4Q,0,CRYSTAL_MONOMER,P0DSP3,1.95,2022,2,1,303,Cyclic dipyrimidine nucleotide synthase
+7X4Z,0,CRYSTAL_MONOMER,P30403,1.48,2022,2,1,68,Disintegrin rhodostomin
+7FHY,0,CRYSTAL_MONOMER,B2FHL8,2.20,2021,2,1,316,Polysaccharide lyase
+6M1J,0,CRYSTAL_MONOMER,Q9I7C2,1.70,2020,2,1,214,DNA gyrase subunit B
+7CW1,0,CRYSTAL_MONOMER,S6BC01,1.70,2020,2,1,198,Cutinase-like enzyme
+7XH6,0,CRYSTAL_MONOMER,Q92793,1.75,2022,2,1,133,CREB-binding protein
+7EZE,0,CRYSTAL_MONOMER,A0A135VL07,1.95,2021,2,1,182,Thorarchaeota Rab
+6T5Z,0,CRYSTAL_MONOMER,Q7N4I5,1.60,2019,3,1,174,Chitin-binding type-4 domain-containing protein
+24GH,0,CRYSTAL_MONOMER,E5Y7I1,1.05,2026,2,1,327,DctP family TRAP transporter solute receptor
+9UJ7,0,CRYSTAL_MONOMER,P52682,2.20,2025,2,1,275,Beta-lactamase SME-1
+7NAI,0,CRYSTAL_MONOMER,Q6SZW1,1.74,2021,2,1,144,Sterile alpha and TIR motif-containing protein 1
+6NPN,0,CRYSTAL_MONOMER,Q99986,2.20,2019,4,1,364,Serine/threonine-protein kinase VRK1
+9OOY,0,CRYSTAL_MONOMER,P05637,1.88,2025,2,1,286,Bis(5'-nucleosyl)-tetraphosphatase [symmetrical]
+6P1B,0,CRYSTAL_MONOMER,Q9XJQ6,1.94,2019,2,1,162,Q protein
+6UVY,0,CRYSTAL_MONOMER,P56817,1.71,2019,2,1,442,Beta-secretase 1
+7X3O,0,CRYSTAL_MONOMER,P42330,2.00,2022,2,1,329,Aldo-keto reductase family 1 member C3
+7SHJ,0,CRYSTAL_MONOMER,A0A6B2IEQ3,2.13,2021,2,1,286,Zinc ABC transporter solute-binding protein
+6O4U,0,CRYSTAL_MONOMER,Q07820,1.70,2019,2,1,156,Induced myeloid leukemia cell differentiation protein Mcl-1
+7CY9,0,CRYSTAL_MONOMER,A0A060N399,1.36,2020,2,1,195,Cutinase
+7KQ8,0,CRYSTAL_MONOMER,Q9Y316,2.15,2020,4,1,294,Protein MEMO1
+7L9I,0,CRYSTAL_MONOMER,Q9NX46,1.80,2021,4,1,366,ADP-ribose glycohydrolase ARH3
+7CFL,0,CRYSTAL_MONOMER,Q181Y8,1.56,2020,4,1,138,Putative cell wall hydrolase phosphatase-associated protein
+9LRQ,0,CRYSTAL_MONOMER,A0A088D986,1.70,2025,4,1,420,Alanine-phosphoribitol ligase
+9JQI,0,CRYSTAL_MONOMER,P0DP23,2.10,2024,3,1,155,Calmodulin-1
+8GDL,0,CRYSTAL_MONOMER,A2IA89,1.75,2023,2,1,361,Secreted salivary acid phosphatase
+7F8P,0,CRYSTAL_MONOMER,I6Y9J2,1.70,2021,2,1,370,"L,D-transpeptidase 2"
+7C1E,0,CRYSTAL_MONOMER,A7TM80,1.75,2020,2,1,342,Epimerase domain-containing protein
+6OL8,0,CRYSTAL_MONOMER,A0A024FRL9,2.10,2019,2,1,243,Metallo-beta-lactamase NDM-12
+6JEX,0,CRYSTAL_MONOMER,B0VNL8,2.11,2019,2,1,172,Peptide deformylase
+7O88,0,CRYSTAL_MONOMER,O60844,1.20,2021,2,1,148,Zymogen granule membrane protein 16
+8YTU,0,CRYSTAL_MONOMER,A0A1H3QT72,1.34,2024,3,1,265,cutinase
+43ZY,0,CRYSTAL_MONOMER,P11362,1.90,2026,2,1,304,Fibroblast growth factor receptor 1
+6JS9,0,CRYSTAL_MONOMER,Q8NTB9,2.00,2019,2,1,193,Hypothetical membrane protein

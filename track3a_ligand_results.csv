@@ -1,0 +1,283 @@
+pdb_id,comp_id,target_uniprot,deposit_year,resolution_A,aff_type,provenance,n_heavy,lig_mw,has_pocket_metal,pocket_metals,dG_exp_kcal,dG_lig_pred,err,UIS,wBSA_A2,lig_burial_pct,pocket_quality,SB,HB,XB,PI,CatPI,HP,covalent_bonds,protein_desc
+6SBH,L4K,P00918,2019,0.95,Ki,BindingDB,15,227.3,True,ZN,-16.503,-6.67,9.833,0.7153,527.1,80.8,1.0,0,7,0,0,0,20,0,Carbonic anhydrase 2
+6D1M,FQY,P00918,2018,1.21,Ki,BindingDB,17,318.3,True,ZN,-11.188,-6.84,4.348,0.6981,550.4,77.1,0.955,0,6,0,0,0,26,0,Carbonic anhydrase 2
+6GOT,F6W,P00918,2018,1.56,Kd,BindingDB,19,293.4,True,ZN,-10.371,-7.19,3.181,0.6889,558.0,74.1,0.91,0,6,0,0,0,28,0,Carbonic anhydrase 2
+6RFH,4SO,P00918,2019,0.97,Ki,BindingDB,13,201.2,True,ZN,-9.381,-5.8,3.581,0.6761,445.2,85.8,1.0,0,7,0,0,0,13,0,Carbonic anhydrase 2
+4Q8Y,HQT,P00918,2014,1.45,Ki,BindingDB,12,177.2,True,ZN,-3.599,-7.44,-3.841,0.7496,449.9,90.7,1.0,0,7,0,1,0,21,0,Carbonic anhydrase 2
+6C7Q,EO1,O60885,2018,1.51,Ki,BindingDB,34,453.5,False,,-12.49,-6.88,5.61,0.5958,746.3,64.8,0.766,0,2,0,0,0,39,0,Bromodomain-containing protein 4
+6Q3Z,HG8,O60885,2018,2.0,Kd,BindingDB,38,534.7,False,,-10.036,-7.23,2.806,0.5428,831.7,56.6,0.641,0,2,0,0,0,36,0,Bromodomain-containing protein 4
+4NUE,NUE,O60885,2013,1.3,Ki,BindingDB,28,397.5,False,,-9.306,-6.39,2.916,0.5445,686.7,61.3,0.713,0,1,0,1,0,32,0,Bromodomain-containing protein 4
+6FSY,E5Q,O60885,2018,1.34,Kd,BindingDB,22,296.3,False,,-9.014,-6.74,2.274,0.6896,652.4,76.6,0.948,0,2,0,0,0,37,0,Bromodomain-containing protein 4
+7AXR,S7T,O60885,2020,1.5,Kd,BindingDB,26,357.4,False,,-6.739,-6.44,0.299,0.5591,645.8,62.8,0.735,0,4,0,1,0,19,0,Bromodomain-containing protein 4
+8FGG,XVU,P29475,2022,1.86,Ki,BindingDB,23,319.4,False,,-10.534,-4.9,5.634,0.5028,670.9,70.9,0.86,0,3,0,0,0,12,0,"Nitric oxide synthase, brain"
+6NGD,KMS,P29475,2018,1.8,Ki,BindingDB,25,351.4,False,,-10.01,-5.24,4.77,0.5139,681.4,66.5,0.793,0,3,0,0,0,15,0,"Nitric oxide synthase, brain"
+6NG4,KMA,P29475,2018,1.78,Ki,BindingDB,24,327.4,False,,-9.778,-5.41,4.368,0.5467,669.4,67.8,0.813,0,3,0,0,0,18,0,"Nitric oxide synthase, brain"
+6NGB,KMJ,P29475,2018,1.9,Ki,BindingDB,24,333.4,False,,-9.282,-6.08,3.202,0.5997,674.5,69.5,0.838,0,4,0,0,0,19,0,"Nitric oxide synthase, brain"
+8FGI,V80,P29475,2022,2.15,Ki,BindingDB,23,320.4,False,,-7.389,-4.89,2.499,0.5058,617.2,71.5,0.869,0,3,0,0,0,18,0,"Nitric oxide synthase, brain"
+6NGZ,KPJ,P29476,2018,2.0,Ki,BindingDB,26,359.5,False,,-10.616,-6.31,4.306,0.5664,649.0,64.3,0.759,0,3,0,0,0,31,0,"Nitric oxide synthase, brain"
+6NGM,KMD,P29476,2018,1.69,Ki,BindingDB,25,341.5,False,,-10.143,-5.73,4.413,0.5108,639.6,60.8,0.705,0,3,0,0,0,21,0,"Nitric oxide synthase, brain"
+6NGV,KMM,P29476,2018,1.83,Ki,BindingDB,25,351.4,False,,-9.935,-6.15,3.785,0.5748,668.3,66.2,0.787,0,3,0,0,0,28,0,"Nitric oxide synthase, brain"
+6NGQ,KLA,P29476,2018,1.95,Ki,BindingDB,25,345.4,False,,-9.602,-5.5,4.102,0.5139,641.9,62.4,0.729,0,3,0,0,0,19,0,"Nitric oxide synthase, brain"
+8FGB,V80,P29476,2022,1.91,Ki,BindingDB,23,320.4,False,,-7.229,-5.25,1.979,0.4769,584.0,61.9,0.721,0,3,0,0,0,22,0,"Nitric oxide synthase, brain"
+7QC5,AQI,P02766,2021,1.2,Kd,BindingDB,21,293.2,False,,-11.197,-6.32,4.877,0.6995,697.7,96.2,1.0,0,3,0,0,0,28,0,Transthyretin
+8II1,PJO,P02766,2023,1.91,Kd,BindingDB,22,518.1,False,,-9.205,-1.88,7.325,0.1199,475.1,50.8,0.551,0,0,0,0,0,11,0,Transthyretin
+5U4E,XLB,P02766,2016,1.45,Kd,BindingDB,21,302.5,False,,-8.659,-7.91,0.749,0.771,718.6,85.4,1.0,0,5,0,0,2,21,0,Transthyretin
+8W42,STL,P02766,2023,1.45,Kd,BindingDB,17,228.2,False,,-7.966,-6.07,1.896,0.6883,662.2,92.6,1.0,0,2,0,0,1,24,0,Transthyretin
+8W46,3RL,P02766,2023,1.35,Kd,BindingDB,19,256.3,False,,-7.443,-6.09,1.353,0.689,705.3,91.9,1.0,0,2,0,0,0,32,0,Transthyretin
+6PJL,OQA,P12497,2019,1.99,Ki,BindingDB,44,611.7,False,,-14.376,-11.33,3.046,0.9247,1259.4,91.7,1.0,0,13,0,0,0,47,0,Protease NL4-3
+6PJC,OR1,P12497,2019,1.97,Ki,BindingDB,44,602.7,False,,-13.862,-10.79,3.072,0.9008,1265.7,90.2,1.0,0,8,0,0,0,54,0,Protease NL4-3
+6OY2,NJJ,P12497,2019,1.99,Ki,BindingDB,43,620.8,False,,-13.322,-11.23,2.092,0.9204,1199.7,91.8,1.0,0,11,0,0,0,54,0,Protease NL4-3
+6OY0,NJ7,P12497,2019,2.0,Ki,BindingDB,42,606.7,False,,-12.684,-10.69,1.994,0.8961,1171.8,91.4,1.0,0,10,0,0,0,46,0,Protease NL4-3
+4NX4,JPR,P12497,2013,1.5,Kd,BindingDB,25,381.9,False,,-4.225,-7.87,-3.645,0.706,756.7,72.5,0.885,0,6,0,0,0,30,0,Gag-Pol polyprotein
+6QLP,J3Q,P17931,2019,1.08,Kd,BindingDB,32,467.5,False,,-7.984,-6.51,1.474,0.4791,584.4,53.0,0.584,0,6,0,0,1,11,0,Galectin-3
+8PFF,YJF,P17931,2023,1.08,Kd,BindingDB,36,549.6,False,,-7.001,-8.14,-1.139,0.4735,538.7,43.6,0.44,0,11,0,0,1,8,0,Galectin-3
+6QLR,J4N,P17931,2019,0.97,Kd,BindingDB,31,449.5,False,,-6.581,-6.45,0.131,0.4815,574.9,53.5,0.593,0,6,0,0,1,11,0,Galectin-3
+6QLQ,J4E,P17931,2019,1.08,Kd,BindingDB,30,431.5,False,,-6.151,-6.64,-0.489,0.4874,574.8,53.3,0.589,0,6,0,0,1,13,0,Galectin-3
+3T1L,MQT,P17931,2011,1.6,Kd,BindingDB,25,354.4,False,,-4.527,-6.07,-1.543,0.3958,440.5,45.4,0.468,0,7,0,0,1,7,0,Galectin-3
+7TSH,KKU,P29474,2022,2.15,Ki,BindingDB,13,179.3,False,,-7.958,-3.84,4.118,0.3282,424.7,64.1,0.756,0,3,0,0,0,13,0,"Nitric oxide synthase, endothelial"
+7TSN,K7U,P29474,2022,2.08,Ki,BindingDB,17,237.2,False,,-7.216,-4.39,2.826,0.4037,480.5,66.1,0.787,0,3,0,0,0,15,0,"Nitric oxide synthase, endothelial"
+7UAO,M5L,P29474,2022,1.9,Ki,BindingDB,19,269.3,False,,-6.452,-5.04,1.412,0.4989,569.3,67.9,0.815,0,3,0,0,0,18,0,"Nitric oxide synthase, endothelial"
+7TSM,K90,P29474,2022,1.85,Ki,BindingDB,18,244.3,False,,-5.946,-4.33,1.616,0.385,521.4,64.5,0.761,0,3,0,0,0,13,0,"Nitric oxide synthase, endothelial"
+8FGR,XVZ,P29474,2022,1.98,Ki,BindingDB,21,291.3,False,,-5.611,-4.73,0.881,0.4314,585.6,64.3,0.758,0,3,0,0,0,15,0,"Nitric oxide synthase, endothelial"
+8CCD,UCO,Q13451,2023,2.1,Ki,BindingDB,54,782.3,False,,-11.457,-9.33,2.127,0.6888,1066.2,62.7,0.734,0,4,1,0,0,44,0,Peptidyl-prolyl cis-trans isomerase FKBP5
+5DIU,5BG,Q13451,2015,1.3,Ki,BindingDB,54,746.9,False,,-10.05,-9.64,0.41,0.7231,1111.6,65.2,0.772,0,4,0,0,1,46,0,Peptidyl-prolyl cis-trans isomerase FKBP5
+7B9Z,T58,Q13451,2020,1.44,Kd,BindingDB,53,727.9,False,,-9.504,-8.72,0.784,0.693,1048.3,66.5,0.792,0,3,0,0,0,46,0,Peptidyl-prolyl cis-trans isomerase FKBP5
+8CCF,UC0,Q13451,2023,2.0,Ki,BindingDB,45,656.2,False,,-9.075,-9.58,-0.505,0.6874,988.7,61.3,0.712,0,5,2,0,0,42,0,Peptidyl-prolyl cis-trans isomerase FKBP5
+4DRK,I63,Q13451,2012,1.5,Ki,BindingDB,42,583.7,False,,-7.597,-8.79,-1.193,0.6416,860.3,60.0,0.693,0,5,0,0,0,44,0,Peptidyl-prolyl cis-trans isomerase FKBP5
+5LPD,71U,P09945,2016,1.5,Ki,BindingDB,29,421.0,False,,-13.854,-8.87,4.984,0.8142,850.0,87.6,1.0,1,5,1,0,0,35,0,Hirudin variant-2
+3T5F,M34,P09945,2011,1.45,Ki,BindingDB,36,535.1,False,,-13.079,-8.45,4.629,0.7661,904.8,76.6,0.947,0,6,1,0,0,27,0,Hirudin variant-2
+3U98,BJA,P09945,2011,1.45,Ki,BindingDB,39,556.7,False,,-11.711,-10.3,1.411,0.8358,978.8,75.0,0.922,3,8,0,0,0,29,0,Hirudin variant-2
+6HSX,GOZ,P09945,2018,1.56,Kd,BindingDB,28,382.5,False,,-9.927,-8.44,1.487,0.7948,798.1,86.7,1.0,0,7,0,0,0,29,0,Hirudin variant-2
+6TDT,LXW,P09945,2019,1.53,Ki,BindingDB,32,428.5,False,,-7.742,-7.91,-0.168,0.769,858.1,79.8,0.996,0,4,0,0,0,32,0,Hirudin variant-2
+6X4N,UOD,P62937,2020,1.51,Kd,BindingDB,40,549.7,False,,-11.457,-7.38,4.077,0.5535,724.7,57.1,0.648,0,5,0,0,1,22,0,Peptidyl-prolyl cis-trans isomerase A
+6X4P,UOG,P62937,2020,1.5,Kd,BindingDB,40,549.7,False,,-10.976,-7.86,3.116,0.5658,721.3,56.0,0.631,0,6,0,0,1,23,0,Peptidyl-prolyl cis-trans isomerase A
+5T9Z,78R,P62937,2016,1.4,Kd,BindingDB,46,634.8,False,,-10.264,-7.91,2.354,0.5701,771.9,56.3,0.635,0,5,0,0,1,26,0,Peptidyl-prolyl cis-trans isomerase A
+6GJI,F1E,P62937,2018,1.6,Kd,BindingDB,25,346.4,False,,-5.279,-4.75,0.529,0.4185,593.4,62.2,0.726,0,4,0,0,0,10,0,Peptidyl-prolyl cis-trans isomerase A
+6GJM,L36,P62937,2018,1.35,Kd,BindingDB,21,293.4,False,,-4.877,-5.74,-0.863,0.5839,583.0,69.4,0.837,0,5,0,0,0,16,0,Peptidyl-prolyl cis-trans isomerase A
+6E22,HLS,P61964,2018,1.6,Kd,BindingDB,28,386.4,False,,-12.116,-9.54,2.576,0.7976,748.7,74.5,0.915,0,5,0,3,0,37,0,WD repeat-containing protein 5
+6UOZ,QF1,P61964,2019,1.53,Kd,BindingDB,27,498.8,False,,-9.55,-7.8,1.75,0.7312,784.7,75.9,0.937,0,3,1,0,1,30,0,WD repeat domain 5
+6UIF,Q8P,P61964,2019,1.6,Kd,BindingDB,27,477.8,False,,-9.235,-7.15,2.085,0.6802,745.1,73.3,0.897,0,3,1,0,0,29,0,WD repeat domain 5
+6UIK,Q8M,P61964,2019,1.6,Kd,BindingDB,23,420.7,False,,-8.728,-8.04,0.688,0.777,715.2,80.8,1.0,0,4,1,0,1,31,0,WD repeat domanin 5
+6U6W,Q0Y,P61964,2019,1.2,Kd,BindingDB,21,392.7,False,,-7.267,-6.1,1.167,0.6745,606.0,78.2,0.972,0,3,1,0,0,24,0,WD repeat-containing protein 5
+5FG5,5XF,P55201,2015,1.5,Kd,BindingDB,28,380.4,False,,-10.759,-6.2,4.559,0.5925,686.0,68.0,0.816,0,1,0,1,0,28,0,Peregrin
+5MWH,UWX,P55201,2017,1.65,Kd,BindingDB,34,486.6,False,,-7.717,-7.28,0.437,0.5982,756.7,62.9,0.737,0,3,0,1,0,33,0,Peregrin
+5O5A,9LN,P55201,2017,1.6,Kd,BindingDB,30,403.4,False,,-6.507,-7.09,-0.583,0.6049,720.8,64.7,0.765,0,3,0,1,0,26,0,Peregrin
+5ETB,5RO,P55201,2015,1.33,Kd,BindingDB,13,173.2,False,,-6.19,-5.03,1.16,0.5886,462.7,79.7,0.996,0,1,0,1,0,28,0,Peregrin
+5EWH,5SG,P55201,2015,1.63,Kd,BindingDB,11,145.2,False,,-5.143,-4.16,0.983,0.4677,419.2,83.9,1.0,0,1,0,1,0,21,0,Peregrin
+6OQC,N0S,Q07820,2019,1.8,Ki,BindingDB,40,585.2,False,,-14.185,-8.53,5.655,0.7844,966.6,78.3,0.974,0,2,0,0,0,51,0,Induced myeloid leukemia cell differentiation protein M
+6UD2,Q4D,Q07820,2019,1.7,Ki,BindingDB,56,820.4,False,,-13.935,-9.3,4.635,0.7417,1111.8,69.2,0.833,0,2,0,0,1,48,0,Induced myeloid leukemia cell differentiation protein M
+6OQD,N0M,Q07820,2019,1.48,Ki,BindingDB,40,587.2,False,,-13.337,-8.19,5.147,0.7786,1011.0,79.4,0.991,0,1,0,0,0,47,0,Induced myeloid leukemia cell differentiation protein M
+6UDU,Q4Y,Q07820,2019,1.75,Ki,BindingDB,38,539.1,False,,-12.697,-9.24,3.457,0.8306,944.5,82.4,1.0,2,2,0,0,0,48,0,Induced myeloid leukemia cell differentiation protein M
+6U67,Q01,Q07820,2019,1.84,Ki,BindingDB,41,596.8,False,,-8.216,-7.99,0.226,0.5965,841.9,58.9,0.676,2,1,0,0,0,39,0,Induced myeloid leukemia cell differentiation protein M
+5O1I,9GH,P04637,2017,1.4,Kd,BindingDB,24,457.3,False,,-7.364,-6.87,0.494,0.7178,738.1,79.2,0.988,0,2,1,0,0,32,0,Cellular tumor antigen p53
+5O1H,9GN,P04637,2017,1.32,Kd,BindingDB,20,403.2,False,,-6.622,-6.05,0.572,0.6871,689.2,85.3,1.0,0,1,1,0,0,30,0,Cellular tumor antigen p53
+5AOJ,Y0V,P04637,2015,1.47,Kd,BindingDB,17,455.0,False,,-6.382,-4.99,1.392,0.5856,617.9,84.0,1.0,0,1,1,0,0,24,0,CELLULAR TUMOR ANTIGEN P53
+5O1E,9GT,P04637,2017,1.3,Kd,BindingDB,20,385.2,False,,-6.114,-6.07,0.044,0.6881,680.9,86.4,1.0,0,1,1,0,0,32,0,Cellular tumor antigen p53
+7V18,OTX,P03951,2022,1.73,Ki,BindingDB,39,580.3,False,,-13.328,-7.96,5.368,0.7618,920.9,78.6,0.979,0,8,1,0,0,9,0,Coagulation factor XIa light chain
+7V17,OTL,P03951,2022,1.52,Ki,BindingDB,36,505.9,False,,-12.821,-8.05,4.771,0.7773,949.0,81.4,1.0,0,8,1,0,0,7,0,Coagulation factor XIa light chain
+7V10,OQI,P03951,2022,1.8,Ki,BindingDB,41,575.0,False,,-12.08,-9.1,2.98,0.8032,970.7,77.5,0.961,0,10,1,0,0,13,0,Coagulation factor XIa light chain
+7V11,OQO,P03951,2022,1.47,Ki,BindingDB,38,532.0,False,,-11.76,-8.17,3.59,0.7828,958.6,80.6,1.0,0,8,1,0,0,8,0,Coagulation factor XIa light chain
+7V0Z,OQ6,P03951,2022,1.8,Ki,BindingDB,40,557.0,False,,-11.061,-8.73,2.331,0.7898,982.2,77.9,0.967,0,9,1,0,0,11,0,Coagulation factor XIa light chain
+7ZZE,OVL,Q8Y8D7,2022,1.78,Ki,BindingDB,51,708.7,False,,-9.211,-11.92,-2.709,0.9515,1135.0,81.4,1.0,0,16,0,2,1,35,0,NAD kinase 1
+8A9V,LAW,Q8Y8D7,2022,1.98,Ki,BindingDB,47,676.7,False,,-7.175,-11.27,-4.095,0.9219,1061.1,82.1,1.0,0,12,0,2,1,33,0,NAD kinase 1
+7ZZA,KH9,Q8Y8D7,2022,2.05,Ki,BindingDB,52,726.7,False,,-6.543,-11.22,-4.677,0.8838,1050.9,75.7,0.934,0,13,0,2,0,32,0,NAD kinase 1
+7ZZD,KIC,Q8Y8D7,2022,1.79,Ki,BindingDB,50,697.7,False,,-6.441,-11.42,-4.979,0.9078,1074.5,77.5,0.962,0,15,0,2,0,28,0,NAD kinase 1
+7ZZ7,KGI,Q8Y8D7,2022,2.0,Ki,BindingDB,49,683.6,False,,-5.434,-11.0,-5.566,0.8507,1011.9,73.0,0.892,0,13,0,2,0,26,0,NAD kinase 1
+3PE1,3NG,P68400,2010,1.6,Kd,BindingDB,25,349.8,False,,-12.852,-9.46,3.392,0.8408,754.7,85.2,1.0,2,3,0,2,0,40,0,Casein kinase II subunit alpha
+6HOP,FER,P68400,2018,1.55,Ki,BindingDB,14,194.2,False,,-8.714,-7.2,1.514,0.739,519.8,89.9,1.0,2,3,0,0,0,31,0,Casein kinase II subunit alpha
+6HNW,CUE,P68400,2018,2.0,Ki,BindingDB,20,268.2,False,,-6.978,-7.68,-0.702,0.7607,600.3,85.8,1.0,0,3,0,1,0,39,0,Casein kinase II subunit alpha
+8AEC,LW3,P68400,2022,1.09,Kd,BindingDB,14,270.5,False,,-6.55,-5.88,0.67,0.6798,555.7,97.0,1.0,0,2,1,0,0,31,0,Casein kinase II subunit alpha
+5CSH,54E,P68400,2015,1.59,Kd,BindingDB,15,217.7,False,,-4.875,-6.61,-1.735,0.7125,561.0,98.6,1.0,0,2,0,0,0,45,0,Casein kinase II subunit alpha
+5W0E,9U4,Q92793,2017,1.41,Kd,BindingDB,38,525.6,False,,-12.255,-8.12,4.135,0.6657,868.7,66.5,0.792,0,2,0,0,0,48,0,CREB-binding protein
+7WX2,7OW,Q92793,2022,1.24,Kd,BindingDB,31,435.4,False,,-10.389,-6.41,3.979,0.564,712.9,63.5,0.747,0,1,0,0,0,37,0,CREB-binding protein
+6YIM,OS8,Q92793,2020,1.23,Kd,BindingDB,31,422.5,False,,-8.616,-8.22,0.396,0.6937,756.3,69.2,0.834,0,4,0,0,1,39,0,CREBBP
+5EP7,5QR,Q92793,2015,1.2,Kd,BindingDB,20,272.3,False,,-7.364,-4.47,2.894,0.4185,554.1,66.8,0.797,0,1,0,0,0,26,0,CREB-binding protein
+5MPZ,4I8,Q92793,2016,1.4,Kd,BindingDB,14,193.2,False,,-5.553,-4.42,1.133,0.4816,442.0,76.8,0.951,0,2,0,0,0,26,0,CREB-binding protein
+7S9H,7PP,P07900,2021,1.45,Ki,BindingDB,29,413.9,False,,-13.232,-7.79,5.442,0.7577,842.2,79.1,0.986,0,1,1,1,0,37,0,Heat shock protein HSP 90-alpha
+5OCI,9R8,P07900,2017,1.62,Kd,BindingDB,34,456.5,False,,-10.976,-8.79,2.186,0.8105,910.7,83.9,1.0,0,5,0,0,0,39,0,Heat shock protein HSP 90-alpha
+6LSZ,TUH,P07900,2020,1.99,Kd,BindingDB,27,364.4,False,,-10.395,-8.32,2.075,0.7895,809.3,88.8,1.0,0,6,0,0,1,25,0,Heat shock protein HSP 90-alpha
+7LSZ,ONG,P07900,2021,1.7,Kd,BindingDB,29,405.5,False,,-8.573,-8.28,0.293,0.7874,824.7,84.2,1.0,0,3,0,1,0,38,0,Heat shock protein HSP 90-alpha
+3B27,B2T,P07900,2011,1.5,Kd,BindingDB,16,252.7,False,,-7.041,-6.2,0.841,0.6942,555.8,85.1,1.0,0,3,0,1,0,23,0,Heat shock protein HSP 90-alpha
+8BPW,2V9,O60674,2022,1.8,Kd,BindingDB,33,439.5,False,,-11.503,-8.41,3.093,0.7935,856.1,87.3,1.0,0,5,0,0,0,36,0,Tyrosine-protein kinase JAK2
+8BM2,QQC,O60674,2022,1.5,Kd,BindingDB,33,469.9,False,,-10.858,-8.92,1.938,0.8164,892.7,82.8,1.0,0,4,2,1,0,31,0,Tyrosine-protein kinase JAK2
+6OBL,M4P,O60674,2019,2.06,Kd,BindingDB,29,393.4,False,,-8.447,-9.62,-1.173,0.8213,807.4,76.8,0.951,0,8,0,1,1,32,0,Tyrosine-protein kinase JAK2
+6XJK,V4D,O60674,2020,2.02,Kd,BindingDB,28,397.4,False,,-6.503,-7.97,-1.467,0.6904,714.9,70.2,0.849,0,5,0,1,1,24,0,Tyrosine-protein kinase JAK2
+5UT6,8MY,O60674,2017,1.65,Kd,BindingDB,23,307.3,False,,-5.787,-7.49,-1.703,0.7032,629.1,74.2,0.911,0,6,0,0,0,27,0,Tyrosine-protein kinase JAK2
+6D55,FWA,P01112,2018,1.68,Kd,BindingDB,34,483.0,False,,-10.036,-9.1,0.936,0.7696,901.2,73.5,0.9,3,0,1,1,1,33,0,GTPase HRas
+6D5G,FVD,P01112,2018,1.92,Kd,BindingDB,32,454.0,False,,-9.007,-8.58,0.427,0.7847,851.4,78.1,0.97,3,0,0,1,1,31,0,GTPase HRas
+6V9J,QTM,P01112,2019,1.76,Kd,BindingDB,22,344.8,False,,-7.293,-8.52,-1.227,0.7983,728.7,88.4,1.0,0,5,0,1,1,31,0,GTPase HRas
+6V9F,QTS,P01112,2019,1.85,Kd,BindingDB,18,257.7,False,,-4.715,-5.14,-0.425,0.6075,620.8,87.9,1.0,0,0,0,1,0,27,0,GTPase HRas
+6V94,QTV,P01112,2019,1.8,Kd,BindingDB,17,235.2,False,,-3.985,-5.73,-1.745,0.6729,584.8,89.6,1.0,0,2,0,1,0,28,0,GTPase HRas
+6H36,FKE,P43166,2018,1.85,Ki,BindingDB,24,344.4,True,ZN,-12.751,-7.73,5.021,0.6886,631.3,71.2,0.865,0,7,0,1,0,26,0,Carbonic anhydrase 7
+7P1A,4IQ,P43166,2021,1.58,Ki,BindingDB,28,423.6,True,ZN,-11.735,-7.79,3.945,0.681,693.8,70.0,0.846,0,7,0,0,0,28,0,Carbonic anhydrase 7
+7NC4,U7Z,P43166,2021,1.6,Ki,BindingDB,27,407.9,True,ZN,-11.647,-7.41,4.237,0.6175,616.2,64.5,0.762,0,7,0,0,0,25,0,Carbonic anhydrase 7
+6ZR9,QOZ,P43166,2020,2.05,Ki,BindingDB,33,464.6,True,ZN,-10.983,-7.86,3.123,0.6006,707.4,60.1,0.694,0,8,0,0,0,21,0,Carbonic anhydrase 7
+8Q3U,J8I,P43166,2023,1.1,Ki,BindingDB,29,415.5,True,ZN,-10.172,-6.87,3.302,0.5149,589.6,55.3,0.619,0,6,0,0,0,24,0,Carbonic anhydrase 7
+7OKD,VGW,P41182,2021,1.94,Kd,BindingDB,35,486.0,False,,-9.046,-8.07,0.976,0.7463,904.9,76.2,0.942,0,6,0,2,0,10,0,B-cell lymphoma 6 protein
+5N21,8HN,P41182,2017,1.58,Kd,BindingDB,32,431.4,False,,-8.129,-5.16,2.969,0.2807,449.6,38.6,0.364,0,5,0,1,0,7,0,B-cell lymphoma 6 protein
+7RUW,7RR,P41182,2021,1.3,Kd,BindingDB,22,318.7,False,,-6.793,-6.15,0.643,0.592,550.6,68.2,0.818,0,5,1,1,0,9,0,B-cell lymphoma 6 protein
+6C3L,EGP,P41182,2018,1.46,Kd,BindingDB,41,573.8,False,,-6.003,-4.96,1.043,0.2508,582.2,37.1,0.34,2,1,0,1,0,6,0,B-cell lymphoma 6 protein
+5X4M,7ZF,P41182,2017,1.65,Kd,BindingDB,14,187.2,False,,-3.985,0.06,4.045,0.0143,184.0,31.9,0.261,0,1,0,0,0,1,0,B-cell lymphoma 6 protein
+4WR7,3TV,P00915,2014,1.5,Kd,BindingDB,18,303.3,True,ZN,-14.299,-7.09,7.209,0.7342,577.2,85.4,1.0,0,7,0,1,0,15,0,Carbonic anhydrase 1
+6EVR,BZW,P00915,2017,1.5,Ki,BindingDB,28,401.5,True,ZN,-10.99,-8.64,2.35,0.766,752.3,75.5,0.931,0,8,0,0,0,33,0,Carbonic anhydrase 1
+6EX1,N19,P00915,2017,1.6,Ki,BindingDB,25,359.4,True,ZN,-9.972,-7.25,2.722,0.7202,652.1,77.5,0.962,0,7,0,1,0,18,0,Carbonic anhydrase 1
+5E2M,V14,P00915,2015,1.41,Kd,BindingDB,28,444.5,True,ZN,-8.388,-7.65,0.738,0.754,736.1,79.4,0.991,0,7,0,1,0,20,0,Carbonic anhydrase 1
+2NN1,M28,P00915,2006,1.65,Ki,BindingDB,15,229.3,True,ZN,-7.059,-5.26,1.799,0.6125,486.1,78.4,0.975,0,4,0,1,0,14,0,Carbonic anhydrase 1
+6RQ8,KEH,P9WPP7,2019,1.41,Kd,BindingDB,25,452.2,False,,-8.94,-5.41,3.53,0.6139,681.1,75.9,0.937,0,2,0,1,0,17,0,Mycocyclosin synthase
+6RQB,Q47,P9WPP7,2019,1.46,Kd,BindingDB,25,405.2,False,,-8.646,-5.99,2.656,0.6584,692.9,76.9,0.953,0,3,0,1,0,17,0,Mycocyclosin synthase
+6RQD,KEW,P9WPP7,2019,1.5,Kd,BindingDB,25,360.8,False,,-7.945,-5.86,2.085,0.6553,669.6,77.2,0.958,0,3,0,1,0,16,0,Mycocyclosin synthase
+6RQ6,R2H,P9WPP7,2019,1.42,Kd,BindingDB,25,344.3,False,,-6.675,-5.17,1.505,0.5877,652.3,77.0,0.954,0,2,0,1,0,15,0,Mycocyclosin synthase
+6RQ1,KE5,P9WPP7,2019,1.49,Kd,BindingDB,25,340.4,False,,-6.003,-5.13,0.873,0.5492,618.1,72.9,0.891,0,2,0,1,0,17,0,Mycocyclosin synthase
+8DI4,S9I,Q9Y233,2022,2.02,Ki,BindingDB,27,382.5,False,,-14.376,-8.11,6.266,0.7801,896.6,82.1,1.0,0,2,0,1,0,37,0,"cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodieste"
+5C28,4XV,Q9Y233,2015,1.56,Ki,BindingDB,12,183.6,False,,-7.718,-5.4,2.318,0.6465,481.8,88.9,1.0,0,1,1,1,0,26,0,"cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodieste"
+4LLJ,1XN,Q9Y233,2013,1.56,Ki,BindingDB,11,147.2,False,,-4.666,-3.68,0.986,0.405,427.6,85.5,1.0,0,1,0,1,0,15,0,"cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodieste"
+4LM2,8ZE,Q9Y233,2013,1.55,Ki,BindingDB,12,166.2,False,,-4.129,-5.83,-1.701,0.6775,456.6,88.7,1.0,0,3,0,1,0,27,0,"cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodieste"
+4LM3,9ZE,Q9Y233,2013,1.49,Ki,BindingDB,13,178.2,False,,-3.985,-5.43,-1.445,0.6522,495.0,89.6,1.0,0,2,0,1,0,25,0,"cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodieste"
+6PLF,ONV,O43175,2019,1.7,Ki,BindingDB,33,473.9,False,,-9.099,-7.42,1.679,0.6674,904.5,70.3,0.852,1,2,0,0,1,24,0,D-3-phosphoglycerate dehydrogenase
+5OFW,9TW,O43175,2017,1.5,Kd,BindingDB,11,173.6,False,,-3.833,-3.9,-0.067,0.4336,404.5,82.8,1.0,0,1,2,0,0,15,0,D-3-phosphoglycerate dehydrogenase
+5NZP,9EW,O43175,2017,1.3,Kd,BindingDB,10,135.1,False,,-2.984,-2.45,0.534,0.2709,376.6,88.7,1.0,0,0,0,0,0,19,0,D-3-phosphoglycerate dehydrogenase
+5NZQ,5AO,O43175,2017,1.5,Kd,BindingDB,12,160.2,False,,-2.771,-3.32,-0.549,0.3591,446.7,85.6,1.0,0,0,0,0,0,24,0,D-3-phosphoglycerate dehydrogenase
+5OFV,9TZ,O43175,2017,1.5,Kd,BindingDB,11,154.1,False,,-2.158,-2.42,-0.262,0.2675,410.0,85.5,1.0,0,0,0,0,0,16,0,D-3-phosphoglycerate dehydrogenase
+9FB2,A1IBO,P04062,2024,1.14,Kd,BindingDB,25,366.4,False,,-9.96,-7.14,2.82,0.6553,615.9,70.4,0.853,0,4,0,1,0,28,0,Lysosomal acid glucosylceramidase
+9FAZ,A1IBP,P04062,2024,1.63,Kd,BindingDB,22,326.4,False,,-8.899,-5.15,3.749,0.5181,526.0,68.5,0.823,0,4,0,0,0,16,0,Lysosomal acid glucosylceramidase
+9FAY,A1IBR,P04062,2024,1.4,Kd,BindingDB,22,326.4,False,,-8.879,-4.91,3.969,0.4185,517.8,59.7,0.688,0,5,0,0,0,8,0,Lysosomal acid glucosylceramidase
+9FAL,A1IBQ,P04062,2024,1.39,Kd,BindingDB,21,312.3,False,,-8.185,-4.33,3.855,0.3609,506.8,60.9,0.707,0,4,0,0,0,8,0,Lysosomal acid glucosylceramidase
+9FA3,A1IBC,P04062,2024,1.36,Kd,BindingDB,14,211.3,False,,-4.621,-4.67,-0.049,0.5393,482.9,83.0,1.0,0,3,0,0,0,21,0,Lysosomal acid glucosylceramidase
+6I18,H0N,Q16658,2018,1.49,Kd,BindingDB,34,497.4,False,,-9.786,-7.51,2.276,0.7303,909.1,77.3,0.958,0,1,0,1,0,38,0,Fascin
+6I14,GZN,Q16658,2018,1.73,Kd,BindingDB,29,427.3,False,,-7.945,-7.25,0.695,0.7273,831.2,78.3,0.974,0,1,0,0,1,35,0,Fascin
+6I12,H08,Q16658,2018,1.65,Kd,BindingDB,28,392.8,False,,-7.597,-7.17,0.427,0.709,791.8,76.6,0.948,0,1,0,1,1,30,0,Fascin
+6I13,H0Q,Q16658,2018,1.79,Kd,BindingDB,28,392.8,False,,-6.984,-7.83,-0.846,0.7337,770.9,76.0,0.938,0,1,0,1,1,35,0,Fascin
+6I0Z,GZQ,Q16658,2018,1.77,Kd,BindingDB,13,218.1,False,,-5.506,-5.97,-0.464,0.6838,521.5,99.0,1.0,0,1,0,1,0,38,0,Fascin
+7Z6Z,KS8,P12821,2022,1.75,Ki,BindingDB,30,435.5,True,ZN,-12.038,-8.88,3.158,0.8145,896.6,80.7,1.0,2,6,0,1,0,18,0,"Angiotensin-converting enzyme, soluble form"
+9SS7,A1JPY,P12821,2025,1.95,Ki,BindingDB,20,313.4,False,,-11.811,-9.07,2.741,0.8229,593.1,84.2,1.0,1,9,0,1,0,25,0,"Angiotensin-converting enzyme, soluble form"
+6F9T,D0Z,P12821,2017,1.6,Ki,BindingDB,40,584.7,True,ZN,-9.972,-10.91,-0.938,0.8101,951.2,68.7,0.825,3,9,0,1,1,31,0,Angiotensin-converting enzyme
+7Q25,8J9,P12821,2021,1.6,Ki,BindingDB,33,456.5,True,ZN,-9.807,-10.27,-0.463,0.8525,849.4,77.1,0.955,2,11,0,0,0,28,0,Angiotensin-converting enzyme
+7Q29,8JV,P12821,2021,1.6,Ki,BindingDB,31,424.5,True,ZN,-8.066,-10.63,-2.564,0.8762,834.7,78.0,0.969,3,11,0,0,0,28,0,Angiotensin-converting enzyme
+8SKP,WAF,C7C422,2023,1.3,Ki,BindingDB,11,171.2,True,ZN,-8.699,-7.19,1.509,0.7386,426.1,92.7,1.0,2,6,0,1,0,13,0,Metallo-beta-lactamase type 2
+6ZYQ,QST,C7C422,2020,1.7,Ki,BindingDB,17,279.4,True,ZN,-8.488,-3.0,5.488,0.3085,565.0,77.5,0.961,0,2,0,0,0,7,0,Metallo-beta-lactamase type 2
+5ZJ2,MCO,C7C422,2018,1.1,Ki,BindingDB,14,217.3,True,ZN,-6.961,-4.05,2.911,0.4533,517.6,84.3,1.0,0,2,0,0,0,17,0,Metallo-beta-lactamase type 2
+6D1G,YKG,C7C422,2018,1.15,Ki,BindingDB,18,333.1,True,ZN,-5.812,-6.33,-0.518,0.6487,538.5,74.0,0.907,0,6,0,0,0,19,0,Metallo-beta-lactamase type 2
+6D1D,GTV,C7C422,2018,1.4,Ki,BindingDB,18,268.2,True,ZN,-5.457,-5.55,-0.093,0.539,465.1,65.2,0.772,0,7,0,0,0,9,0,Metallo-beta-lactamase type 2
+4GR0,R4B,P39900,2012,1.5,Ki,BindingDB,44,701.9,True,ZN,-13.032,-9.96,3.072,0.819,1215.8,74.8,0.919,0,8,0,1,0,29,0,Macrophage metalloelastase
+3F17,HS4,P39900,2008,1.1,Ki,BindingDB,21,306.3,True,ZN,-11.868,-7.85,4.018,0.7682,628.8,86.5,1.0,0,8,0,1,0,17,0,Macrophage metalloelastase
+5LAB,NGH,P39900,2016,1.34,Ki,BindingDB,21,316.4,True,ZN,-11.414,-7.2,4.214,0.7063,616.4,76.2,0.941,0,7,0,1,0,16,0,Macrophage metalloelastase
+4GR8,R4C,P39900,2012,1.3,Ki,BindingDB,37,591.4,True,ZN,-10.674,-8.79,1.884,0.7212,965.6,69.4,0.837,0,7,0,1,0,21,0,Macrophage metalloelastase
+4GR3,R45,P39900,2012,1.49,Ki,BindingDB,45,707.5,True,ZN,-10.636,-9.09,1.546,0.6792,1047.5,62.9,0.736,0,8,0,1,0,19,0,Macrophage metalloelastase
+8GD2,Z5H,P09455,2023,1.13,Ki,BindingDB,26,367.5,False,,-7.024,-7.52,-0.496,0.7535,903.4,97.2,1.0,0,0,0,0,0,52,0,Retinol-binding protein 1
+8GEY,ZE2,P09455,2023,1.3,Ki,BindingDB,24,355.4,False,,-7.024,-6.16,0.864,0.6923,823.8,97.5,1.0,0,1,0,0,0,33,0,Retinol-binding protein 1
+8GEU,ZCF,P09455,2023,1.47,Ki,BindingDB,27,365.5,False,,-7.024,-7.95,-0.926,0.7726,929.9,97.3,1.0,0,1,0,0,1,48,0,Retinol-binding protein 1
+8GEM,ZDF,P09455,2023,1.55,Ki,BindingDB,28,379.5,False,,-7.024,-8.73,-1.706,0.808,961.6,97.3,1.0,0,0,0,1,1,55,0,Retinol-binding protein 1
+8GEV,ZDK,P09455,2023,1.85,Ki,BindingDB,28,377.5,False,,-7.024,-8.59,-1.566,0.8016,926.4,97.6,1.0,0,1,0,0,0,63,0,Retinol-binding protein 1
+6R71,JTW,O43570,2019,2.0,Kd,BindingDB,26,418.9,True,ZN,-12.396,-8.45,3.946,0.795,772.4,84.8,1.0,0,9,0,0,0,22,0,Carbonic anhydrase 12
+5MSA,3TV,O43570,2017,1.2,Kd,BindingDB,18,303.3,True,ZN,-10.534,-6.29,4.244,0.698,564.8,84.7,1.0,0,6,0,0,0,16,0,Carbonic anhydrase 12
+5MSB,V13,O43570,2017,1.3,Kd,BindingDB,20,337.3,True,ZN,-9.338,-6.17,3.168,0.6889,562.2,79.6,0.993,0,6,0,0,0,15,0,Carbonic anhydrase 12
+4WW8,VD9,O43570,2014,1.42,Kd,BindingDB,14,231.3,True,ZN,-8.728,-6.37,2.358,0.7016,506.8,85.9,1.0,0,7,0,0,0,16,0,Carbonic anhydrase 12
+5O6X,9MK,Q9BPX1,2017,1.35,Ki,BindingDB,21,281.3,False,,-11.217,-8.11,3.107,0.78,668.4,88.5,1.0,0,5,0,2,0,26,0,17-beta-hydroxysteroid dehydrogenase 14
+5O7C,9N2,Q9BPX1,2017,1.6,Ki,BindingDB,22,292.3,False,,-10.976,-6.46,4.516,0.7056,674.4,86.0,1.0,0,2,0,1,0,28,0,17-beta-hydroxysteroid dehydrogenase 14
+5O6Z,9ME,Q9BPX1,2017,1.57,Ki,BindingDB,20,267.3,False,,-10.806,-6.03,4.776,0.6864,601.5,87.5,1.0,0,2,0,1,0,26,0,17-beta-hydroxysteroid dehydrogenase 14
+5O43,9JQ,Q9BPX1,2017,1.5,Ki,BindingDB,24,328.3,False,,-10.064,-7.64,2.424,0.7588,675.0,83.6,1.0,0,4,0,2,0,24,0,17-beta-hydroxysteroid dehydrogenase 14
+5O6O,9MB,Q9BPX1,2017,1.45,Ki,BindingDB,23,315.3,False,,-9.872,-7.28,2.592,0.7425,658.1,85.1,1.0,0,5,0,1,0,22,0,17-beta-hydroxysteroid dehydrogenase 14
+7MS7,ZQ1,P45974,2021,1.45,Kd,BindingDB,29,437.9,False,,-7.264,-7.05,0.214,0.5326,603.6,56.4,0.637,0,4,0,1,0,25,0,Ubiquitin carboxyl-terminal hydrolase 5
+7MS6,ZPV,P45974,2021,1.55,Kd,BindingDB,29,420.5,False,,-6.884,-7.22,-0.336,0.5801,611.1,61.1,0.71,0,3,0,1,0,33,0,Ubiquitin carboxyl-terminal hydrolase 5
+7MS5,ZOG,P45974,2021,1.98,Kd,BindingDB,30,437.5,False,,-6.713,-6.78,-0.067,0.5232,620.6,56.7,0.642,0,3,0,1,0,26,0,Ubiquitin carboxyl-terminal hydrolase 5
+6DXH,HH4,P45974,2018,2.0,Kd,BindingDB,17,234.3,False,,-5.143,-5.3,-0.157,0.5034,428.5,64.4,0.76,0,3,0,1,0,20,0,Ubiquitin carboxyl-terminal hydrolase 5
+6NFT,KKG,P45974,2018,1.65,Kd,BindingDB,15,204.2,False,,-4.99,-5.46,-0.47,0.6482,437.3,79.1,0.986,0,3,0,1,0,22,0,Ubiquitin carboxyl-terminal hydrolase 5
+6S7H,KYW,P21589,2019,1.85,Ki,BindingDB,36,563.8,True,ZN,-12.85,-11.71,1.14,0.9421,1003.3,81.4,1.0,4,15,0,2,0,12,0,5'-nucleotidase
+7QGA,BOI,P21589,2021,1.5,Ki,BindingDB,35,555.8,False,,-12.513,-9.78,2.733,0.6251,716.9,52.8,0.582,4,7,0,2,0,12,0,5'-nucleotidase
+7QGL,BW0,P21589,2021,1.5,Ki,BindingDB,38,579.4,False,,-12.376,-10.15,2.226,0.6451,772.8,53.2,0.588,4,8,0,2,0,12,0,5'-nucleotidase
+6S7F,KYK,P21589,2019,2.05,Ki,BindingDB,34,515.4,True,ZN,-11.811,-11.68,0.131,0.9405,970.2,84.0,1.0,4,15,0,2,0,12,0,5'-nucleotidase
+6TWA,O02,P21589,2020,2.0,Ki,BindingDB,29,455.3,True,ZN,-10.636,-11.62,-0.984,0.9379,876.1,86.9,1.0,4,15,0,2,0,14,0,5'-nucleotidase
+7N66,0EW,P56817,2021,2.1,Ki,BindingDB,36,530.5,False,,-13.203,-9.82,3.383,0.8571,935.4,81.8,1.0,4,7,0,0,0,23,0,Beta-secretase 1
+7F1D,0QQ,P56817,2021,2.05,Ki,BindingDB,30,434.5,False,,-12.41,-10.14,2.27,0.8711,829.8,83.4,1.0,4,8,0,0,0,29,0,Beta-secretase 1
+5HU1,66F,P56817,2016,1.5,Ki,BindingDB,28,409.4,False,,-11.868,-9.28,2.588,0.8326,797.1,87.8,1.0,4,5,0,0,0,27,0,Beta-secretase 1
+3L5E,BDW,P56817,2009,1.53,Ki,BindingDB,39,535.8,False,,-10.325,-8.4,1.925,0.7795,1012.0,78.4,0.975,0,6,0,0,0,27,0,Beta-secretase 1
+4R91,3KT,P56817,2014,1.58,Ki,BindingDB,29,402.6,False,,-8.686,-8.1,0.586,0.7796,886.5,81.3,1.0,0,5,0,0,0,35,0,Beta-secretase 1
+4B33,1NP,O74036,2012,1.5,Kd,BindingDB,11,144.2,False,,-4.593,-4.15,0.443,0.4669,356.5,81.5,1.0,0,2,0,0,0,26,0,DNA REPAIR AND RECOMBINATION PROTEIN RADA
+4B32,03V,O74036,2012,1.5,Kd,BindingDB,11,144.2,False,,-4.553,-2.98,1.573,0.2986,331.6,75.9,0.937,0,0,0,0,0,26,0,DNA REPAIR AND RECOMBINATION PROTEIN RADA
+4B2L,TR7,O74036,2012,1.5,Kd,BindingDB,16,218.3,False,,-4.426,-3.82,0.606,0.3748,409.5,72.1,0.878,0,1,0,0,0,24,0,DNA REPAIR AND RECOMBINATION PROTEIN RADA
+4B34,ABV,O74036,2012,1.55,Kd,BindingDB,10,150.2,False,,-4.279,-5.23,-0.951,0.621,350.9,88.5,1.0,0,4,0,0,0,25,0,DNA REPAIR AND RECOMBINATION PROTEIN RADA
+4B3D,5MI,O74036,2012,1.59,Kd,BindingDB,10,131.2,False,,-3.653,-2.98,0.673,0.2952,329.9,75.1,0.924,0,1,0,0,0,21,0,DNA REPAIR AND RECOMBINATION PROTEIN RADA
+7WDJ,EIC,P05413,2021,0.9,Ki,BindingDB,20,280.4,False,,-6.864,-7.59,-0.726,0.7567,797.7,95.1,1.0,2,1,0,0,0,37,0,"Fatty acid-binding protein, heart"
+6SY3,LXW,P00760,2019,0.95,Kd,BindingDB,32,428.5,False,,-8.35,-5.48,2.87,0.4504,572.9,55.2,0.619,0,6,0,0,0,8,0,Cationic Trypsin
+6TD0,4D6,Q9F663,2019,0.99,Ki,BindingDB,20,297.1,False,,-9.893,-6.53,3.363,0.699,568.9,78.8,0.982,3,8,0,0,0,7,0,Carbapenem-hydrolyzing beta-lactamase KPC
+4X6H,I37,P43235,2014,1.0,Ki,BindingDB,23,318.3,False,,-10.447,-4.18,6.267,0.4423,514.3,75.8,0.935,0,2,0,1,0,15,0,Cathepsin K
+2PZN,393,P15121,2007,1.0,Kd,BindingDB,25,364.7,False,,-10.715,-9.63,1.085,0.8483,756.2,89.1,1.0,0,5,1,2,0,42,0,Aldose reductase
+6HMB,3NG,P19784,2018,1.04,Ki,BindingDB,25,349.8,False,,-13.175,-9.57,3.605,0.8458,743.6,86.7,1.0,2,3,1,1,0,43,0,Casein kinase II subunit alpha'
+5ETP,5RZ,P26281,2015,1.05,Kd,BindingDB,22,380.2,False,,-8.397,-9.67,-1.273,0.8502,636.6,81.7,1.0,0,8,0,3,1,24,0,2-amino-4-hydroxy-6-hydroxymethyldihydropteridine pyrop
+5ETO,5RY,P26281,2015,1.07,Kd,BindingDB,22,316.3,False,,-7.597,-8.91,-1.313,0.8162,616.7,81.6,1.0,0,6,0,3,1,23,0,2-amino-4-hydroxy-6-hydroxymethyldihydropteridine pyrop
+3M0I,ZST,P15121,2010,1.07,Ki,BindingDB,29,419.4,False,,-10.534,-9.87,0.664,0.8593,808.7,89.7,1.0,0,5,0,2,0,52,0,Aldose Reductase
+7BHR,TQE,P31153,2021,1.08,Kd,BindingDB,13,184.2,False,,-4.914,-6.08,-1.166,0.6884,534.4,96.6,1.0,0,2,0,2,0,21,0,S-adenosylmethionine synthase isoform type-2
+4M5I,YH6,P26281,2013,1.08,Kd,BindingDB,22,315.4,False,,-7.059,-9.36,-2.301,0.836,622.1,82.5,1.0,0,7,0,3,1,24,0,2-amino-4-hydroxy-6-hydroxymethyldihydropteridine pyrop
+4M5L,YH4,P26281,2013,1.09,Kd,BindingDB,22,315.4,False,,-6.444,-9.15,-2.706,0.8269,646.4,82.2,1.0,0,8,0,3,0,22,0,2-amino-4-hydroxy-6-hydroxymethyldihydropteridine pyrop
+1PWL,BFI,P15121,2003,1.1,Kd,BindingDB,28,449.2,False,,-11.268,-9.74,1.528,0.8531,774.4,89.1,1.0,0,5,1,2,0,43,0,aldose reductase
+1KT6,RTL,P18902,2002,1.1,Ki,BindingDB,21,286.5,False,,-11.024,-7.59,3.434,0.7566,864.3,99.4,1.0,0,1,0,0,0,51,0,plasma retinol-binding protein
+4MRH,2CQ,P15379,2013,1.12,Kd,BindingDB,10,156.6,False,,-2.843,-3.93,-1.087,0.4368,372.3,80.9,1.0,0,4,0,0,0,11,0,CD44 antigen
+6T5W,J5K,P00760,2019,1.13,Kd,BindingDB,27,367.4,False,,-10.05,-6.97,3.08,0.5886,585.2,63.4,0.745,0,9,0,0,0,9,0,Cationic Trypsin
+6Y4I,0PK,P43133,2020,1.16,Ki,BindingDB,36,519.5,True,ZN,-13.871,-11.36,2.511,0.8865,980.4,75.3,0.928,1,13,0,3,0,30,0,Thermolysin
+5ANV,RGJ,P36639,2015,1.16,Kd,BindingDB,27,389.8,False,,-12.689,-9.63,3.059,0.8482,796.2,94.6,1.0,0,6,0,2,0,40,0,"7,8-DIHYDRO-8-OXOGUANINE TRIPHOSPHATASE"
+4UDW,N6L,P00734,2014,1.16,Kd,BindingDB,28,420.3,False,,-8.995,-8.12,0.875,0.7805,828.2,85.1,1.0,0,4,1,0,0,34,0,THROMBIN LIGHT CHAIN
+2HDS,4MB,P00811,2006,1.16,Ki,BindingDB,14,215.2,False,,-2.728,-4.81,-2.082,0.5119,450.4,73.7,0.903,3,0,0,1,0,9,0,Beta-lactamase
+7Q5V,OGA,Q9GZT9,2021,1.17,Kd,BindingDB,10,147.1,True,MN,-7.525,-6.28,1.245,0.6976,407.8,97.2,1.0,3,4,0,0,0,16,0,Egl nine homolog 1
+4EZ8,NOH,P07607,2012,1.17,Kd,BindingDB,21,323.2,False,,-8.185,-10.7,-2.515,0.8966,646.8,91.2,1.0,8,11,0,0,0,4,1,Thymidylate synthase
+5AF9,SJR,P00734,2015,1.18,Kd,BindingDB,17,228.2,False,,-3.821,-4.4,-0.579,0.4978,506.2,79.6,0.994,0,5,0,0,0,4,0,THROMBIN LIGHT CHAIN
+6T0P,M6Q,P00760,2019,1.19,Kd,BindingDB,27,367.4,False,,-10.123,-6.28,3.843,0.5688,561.7,64.8,0.766,0,8,0,0,0,7,0,Cationic Trypsin
+6GLH,BU8,P36639,2018,1.2,Kd,BindingDB,10,134.1,False,,-8.03,-6.92,1.11,0.7265,342.6,92.5,1.0,0,6,0,2,0,20,0,"7,8-dihydro-8-oxoguanine triphosphatase"
+3WZP,ZOF,P22629,2014,1.2,Kd,BindingDB,24,356.5,False,,-9.294,-9.23,0.064,0.8303,769.8,83.1,1.0,0,7,0,1,0,40,0,Streptavidin
+5I9Y,1N1,P29317,2016,1.23,Kd,BindingDB,33,488.0,False,,-11.62,-9.5,2.12,0.8079,886.0,75.9,0.937,0,5,3,0,1,37,0,Ephrin type-A receptor 2
+7OFD,VBW,Q9Z2X8,2021,1.25,Ki,BindingDB,13,177.2,False,,-3.636,-3.55,0.086,0.2818,314.9,61.5,0.715,0,1,0,1,0,18,0,Kelch-like ECH-associated protein 1
+4UA4,3C7,Q9K2N0,2014,1.25,Ki,BindingDB,13,237.4,False,,-7.267,-4.53,2.737,0.519,538.6,91.6,1.0,0,2,0,0,1,15,0,Beta-lactamase class B VIM-2
+3MOE,SPV,P07379,2010,1.25,Ki,BindingDB,10,168.1,True,MN,-6.046,-6.59,-0.544,0.7116,370.9,94.0,1.0,3,7,0,0,0,5,0,"Phosphoenolpyruvate carboxykinase, cytosolic [GTP]"
+1ZUA,TOL,O60218,2005,1.25,Ki,BindingDB,24,357.3,False,,-9.96,-8.46,1.5,0.7958,725.9,88.9,1.0,0,4,0,0,0,45,0,Aldo-keto reductase family 1 member B10
+5U69,LQD,O75530,2016,1.28,Kd,BindingDB,27,363.5,False,,-8.077,-7.58,0.497,0.7563,744.6,80.5,1.0,0,0,0,2,3,24,0,Polycomb protein EED
+3T42,3T4,P15121,2011,1.28,Ki,BindingDB,27,389.7,False,,-9.51,-9.95,-0.44,0.8628,777.7,89.8,1.0,0,6,1,2,0,44,0,Aldose reductase
+9BKN,A1AQK,Q02127,2024,1.3,Kd,BindingDB,32,436.5,False,,-11.811,-9.15,2.661,0.8265,1000.6,96.3,1.0,0,2,0,0,0,63,0,"Dihydroorotate dehydrogenase (quinone), mitochondrial"
+6V1J,RM9,Q9F663,2019,1.3,Ki,BindingDB,16,222.0,False,,-11.898,-7.01,4.888,0.7306,456.6,86.1,1.0,3,9,0,1,0,6,0,Carbapenem-hydrolyzing beta-lactamase KPC
+6EM2,M77,P25321,2017,1.3,Ki,BindingDB,20,291.4,False,,-8.276,-6.44,1.836,0.7046,600.7,87.3,1.0,1,1,0,0,0,35,0,cAMP-dependent protein kinase catalytic subunit alpha
+1TBF,VIA,O76074,2004,1.3,Ki,BindingDB,33,474.6,False,,-11.898,-8.06,3.838,0.7449,917.7,76.1,0.941,0,2,0,1,0,35,0,"cGMP-specific 3',5'-cyclic phosphodiesterase"
+1FCY,564,P13631,2000,1.3,Kd,BindingDB,29,386.5,False,,-12.17,-9.92,2.25,0.8614,902.1,99.4,1.0,1,2,0,1,0,64,0,RETINOIC ACID RECEPTOR GAMMA-1
+7D5B,66F,Q9Y5Z0,2020,1.31,Ki,BindingDB,28,409.4,False,,-10.858,-8.39,2.468,0.7924,721.1,81.9,1.0,4,3,0,0,0,28,0,Beta-secretase 2
+7Z78,IF8,P51531,2022,1.32,Kd,BindingDB,30,465.4,False,,-10.01,-7.53,2.48,0.6464,662.2,67.3,0.804,0,2,2,0,0,42,0,Probable global transcription activator SNF2L2
+5EEI,SHH,A7YT55,2015,1.32,Ki,BindingDB,19,264.3,True,ZN,-12.581,-8.67,3.911,0.7433,543.5,72.7,0.888,0,10,0,0,0,27,0,Hdac6 protein
+5U8F,82G,O75530,2016,1.34,Ki,BindingDB,28,377.5,False,,-10.914,-7.1,3.814,0.7118,712.6,77.3,0.958,0,0,0,1,3,23,0,Polycomb protein EED
+6RCJ,K0H,Q8N8S7,2019,1.35,Kd,BindingDB,49,694.2,False,,-8.633,-7.42,1.213,0.5065,818.6,51.3,0.559,0,4,0,0,1,22,0,Protein enabled homolog
+4ZZ1,3YF,P22102,2015,1.35,Ki,BindingDB,31,447.5,False,,-10.759,-10.37,0.389,0.8815,876.1,80.3,1.0,4,9,0,0,0,25,0,Trifunctional purine biosynthetic protein adenosine-3
+4G95,OAG,P00374,2012,1.35,Ki,BindingDB,22,335.2,False,,-10.395,-8.21,2.185,0.7844,693.1,85.7,1.0,0,6,0,1,0,27,0,Dihydrofolate reductase
+6YOJ,P4N,Q05397,2020,1.36,Ki,BindingDB,34,491.5,False,,-12.222,-8.08,4.142,0.7784,905.7,85.3,1.0,0,5,0,0,0,29,0,Focal adhesion kinase 1
+7AKI,RJQ,Q8N8S7,2020,1.36,Kd,BindingDB,48,677.2,False,,-7.033,-7.45,-0.417,0.4927,754.0,49.6,0.532,0,4,0,0,1,25,0,Protein enabled homolog
+6FUH,E88,P00746,2018,1.37,Kd,BindingDB,27,365.4,False,,-5.143,-7.89,-2.747,0.7699,747.6,80.7,1.0,2,7,0,0,1,3,0,Complement factor D
+6KXI,NO9,E5KIY2,2019,1.38,Ki,BindingDB,14,219.2,True,ZN,-6.832,-8.53,-1.698,0.7988,463.0,90.2,1.0,2,10,0,1,0,10,0,Beta-lactamase
+6FUI,E7W,P00746,2018,1.38,Kd,BindingDB,29,391.5,False,,-6.079,-8.34,-2.261,0.7903,790.8,81.9,1.0,2,8,0,0,1,2,0,Complement factor D
+5LVN,ADN,O15530,2016,1.38,Kd,BindingDB,19,267.2,False,,-6.411,-5.58,0.831,0.666,602.5,86.1,1.0,0,4,0,0,0,19,0,3-phosphoinositide-dependent protein kinase 1
+4D9W,X32,P00800,2012,1.38,Ki,BindingDB,35,505.5,True,ZN,-9.915,-9.99,-0.075,0.7765,880.5,69.6,0.84,1,11,0,0,0,25,0,Thermolysin
+1FCZ,156,P13631,2000,1.38,Kd,BindingDB,27,362.5,False,,-12.058,-9.56,2.498,0.8452,907.8,100.0,1.0,1,2,0,0,0,62,0,RETINOIC ACID RECEPTOR GAMMA-1
+7LPK,Y9P,Q12830,2021,1.39,Kd,BindingDB,15,228.7,False,,-7.124,-5.14,1.984,0.6078,556.5,86.9,1.0,0,2,0,1,0,18,0,Nucleosome-remodeling factor subunit BPTF
+6Y7W,OFW,P47811,2020,1.39,Kd,BindingDB,38,545.7,False,,-5.782,-6.25,-0.468,0.5603,779.1,63.9,0.753,0,3,0,0,0,27,0,Mitogen-activated protein kinase 14
+7ZTZ,DHT,P10275,2022,1.4,Ki,BindingDB,21,290.4,False,,-12.778,-7.61,5.168,0.7574,635.1,100.0,1.0,0,4,0,0,0,47,0,Androgen receptor
+6LJW,EHO,P15090,2019,1.4,Ki,BindingDB,16,213.2,False,,-5.86,-5.59,0.27,0.6666,507.7,85.3,1.0,0,2,0,0,0,36,0,"Fatty acid-binding protein, adipocyte"
+5VSC,9HJ,Q96KQ7,2017,1.4,Kd,BindingDB,27,373.5,False,,-8.584,-7.72,0.864,0.7622,833.5,82.8,1.0,0,5,0,0,1,21,0,Histone-lysine N-methyltransferase EHMT2
+4XX9,RF4,O15530,2015,1.4,Kd,BindingDB,25,356.4,False,,-6.953,-7.92,-0.967,0.7552,700.5,78.1,0.971,3,1,0,1,1,26,0,3-phosphoinositide-dependent protein kinase 1
+4YW9,1WD,P07379,2015,1.4,Ki,BindingDB,10,155.2,True,MN,-5.567,-8.09,-2.523,0.7792,383.7,95.6,1.0,3,7,0,0,2,9,0,"Phosphoenolpyruvate carboxykinase, cytosolic [GTP]"
+5E0F,5J7,P04746,2015,1.4,Ki,BindingDB,56,788.7,False,,-9.591,-10.21,-0.619,0.7582,948.6,66.2,0.788,0,10,0,1,0,33,0,Pancreatic alpha-amylase
+4Q8T,2YV,P28720,2014,1.4,Ki,BindingDB,24,320.3,False,,-10.914,-8.6,2.314,0.8003,656.1,79.8,0.997,0,9,0,1,0,19,0,Queuine tRNA-ribosyltransferase
+4QOG,ML1,P16083,2014,1.4,Ki,BindingDB,17,232.3,False,,-10.093,-5.37,4.723,0.6073,525.4,75.7,0.934,0,0,0,2,0,26,0,Ribosyldihydronicotinamide dehydrogenase [quinone]
+3ZCL,5TF,P08581,2012,1.4,Ki,BindingDB,24,321.4,False,,-10.914,-8.24,2.674,0.7856,714.3,92.4,1.0,0,3,0,1,0,43,0,HEPATOCYTE GROWTH FACTOR RECEPTOR
+3PB7,PBD,Q9NXS2,2010,1.4,Ki,BindingDB,22,320.4,True,ZN,-8.574,-8.14,0.434,0.667,582.2,66.5,0.792,0,7,0,1,0,26,0,Glutaminyl-peptide cyclotransferase-like protein
+1T7R,DHT,O97775,2004,1.4,Ki,BindingDB,21,290.4,False,,-12.778,-7.51,5.268,0.7531,666.0,100.0,1.0,0,4,0,0,0,43,0,FxxLF motif peptide
+7OCB,V88,Q9Y657,2021,1.42,Kd,BindingDB,41,561.8,False,,-10.566,-9.38,1.186,0.5592,687.5,47.2,0.495,1,4,0,2,2,28,0,Spindlin-1
+6TYM,08A,Q14145,2019,1.42,Kd,BindingDB,36,482.6,False,,-10.715,-9.79,0.925,0.8214,825.8,76.0,0.938,2,5,0,2,0,34,0,Kelch-like ECH-associated protein 1
+5G1A,7H1,Q70I53,2016,1.42,Kd,BindingDB,31,480.2,True,ZN,-8.551,-8.04,0.511,0.7557,683.1,77.5,0.962,0,9,0,0,0,21,0,HISTONE DEACETYLASE-LIKE AMIDOHYDROLASE
+4WT2,3UD,Q00987,2014,1.42,Kd,BindingDB,50,747.7,False,,-13.083,-10.08,3.003,0.8183,1191.1,74.0,0.908,1,2,1,1,1,44,0,E3 ubiquitin-protein ligase Mdm2
+3DX3,YTB,Q24451,2008,1.42,Ki,BindingDB,10,149.1,True,ZN,-8.899,-8.83,0.069,0.8125,342.5,93.7,1.0,3,12,0,0,0,9,0,Alpha-mannosidase 2
+6F5Q,CTK,Q6B0I6,2017,1.43,Kd,BindingDB,17,259.3,True,NI,-6.071,-7.51,-1.439,0.7529,604.7,90.1,1.0,1,6,0,1,0,17,0,Lysine-specific demethylase 4D
+5I9X,DB8,P29317,2016,1.43,Kd,BindingDB,36,530.4,False,,-10.414,-7.16,3.254,0.6657,906.0,71.5,0.87,0,2,0,0,0,33,0,Ephrin type-A receptor 2
+5LCP,M77,P61925,2016,1.43,Ki,BindingDB,20,291.4,False,,-8.276,-8.22,0.056,0.7849,641.0,92.5,1.0,2,3,0,0,0,39,0,cAMP-dependent protein kinase inhibitor alpha
+4FH2,0RN,P0AD64,2012,1.44,Ki,BindingDB,15,233.2,False,,-7.945,-6.31,1.635,0.6682,425.9,76.4,0.944,2,7,0,0,0,5,0,Beta-lactamase SHV-1
+3IOF,IFS,P26918,2009,1.44,Ki,BindingDB,18,288.3,True,ZN,-7.775,-4.67,3.105,0.5394,619.1,86.8,1.0,0,2,0,0,0,18,0,Beta-lactamase
+7QHG,T3B,P53671,2021,1.45,Kd,BindingDB,42,605.7,False,,-9.054,-10.91,-1.856,0.9058,1323.9,94.7,1.0,0,6,0,0,1,61,0,LIM domain kinase 2
+7ER8,SAS,P30043,2021,1.45,Kd,BindingDB,28,398.4,False,,-8.674,-7.76,0.914,0.7229,740.3,75.1,0.925,0,3,0,1,1,28,0,Flavin reductase (NADPH)
+6ZYO,QST,Q9K2N0,2020,1.45,Ki,BindingDB,17,279.4,True,ZN,-7.805,-6.7,1.105,0.7167,651.6,90.0,1.0,2,3,0,0,0,18,0,Beta-lactamase VIM-2
+6BH2,90V,P29375,2017,1.45,Kd,BindingDB,21,290.4,True,MN,-7.667,-7.95,-0.283,0.7726,718.3,90.4,1.0,0,6,0,0,0,30,0,"Lysine-specific demethylase 5A,  linked KDM5A JMJ domai"
+5IVY,6EO,P29375,2016,1.45,Kd,BindingDB,20,290.7,True,MN,-8.738,-8.77,-0.032,0.8097,654.7,85.4,1.0,2,4,0,2,1,21,0,Lysine-specific demethylase 5A
+5U8A,82D,O75530,2016,1.45,Ki,BindingDB,27,430.4,False,,-10.185,-7.39,2.795,0.7356,714.9,78.6,0.979,0,0,0,2,3,23,0,Polycomb protein EED
+4ZZ2,3YG,P22102,2015,1.45,Ki,BindingDB,31,447.5,False,,-10.97,-10.29,0.68,0.8621,849.5,78.1,0.971,4,9,0,0,0,24,0,Trifunctional purine biosynthetic protein adenosine-3
+4OG4,2VK,O00255,2014,1.45,Kd,BindingDB,31,418.6,False,,-8.215,-7.79,0.425,0.6927,798.7,71.4,0.867,0,1,0,1,1,34,0,Menin

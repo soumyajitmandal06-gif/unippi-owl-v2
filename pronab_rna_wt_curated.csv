@@ -1,0 +1,306 @@
+pdb_id,na_type,pdb_cell_raw,n_assays,dG_exp_kcal,dG_exp_iqr,temp_K,pH,stoichiometry,method,year,protein_name,na_name
+1A4T,RNA,1a4t,2,-9.9,0.0,298.0,8.3,-,PACE,1997,Probable regulatory protein N,P22boxBL
+1A9N,RNA,1a9n,1,-10.37,0.0,298.0,7.4,-,Gel shift,1998,U2 small nuclear ribonucleoprotein B\\,U2 snRNA hairpin IV
+1ASY,RNA,1asy,1,-9.98,0.0,290.0,5.5,-,Filter binding,1999,"Aspartate--tRNA ligase, cytoplasmic","T-RNA (75-MER),tRNA Asp"
+1AUD,RNA,1aud,1,-12.48,0.0,298.0,7.4,-,Gel shift,2002,U1 small nuclear ribonucleoprotein A,UTR RNA
+1C9S,RNA,1c9s,4,-12.91,0.49,328.0,8.0,-,Filter binding,2001,Transcription attenuation protein MtrB,RNA
+1CVJ,RNA,1cvj,4,-11.215,0.428,273.0,8.0,-,Gel shift,2004,Polyadenylate-binding protein 1,A25
+1DE8,RNA,1de8,32,-6.03,1.408,310.0,7.6,-,Gel shift,2004,DNA-,(pA)11.d(pT)11
+1DFU,RNA,1dfu,1,-13.44,0.0,298.0,7.5,-,Surface plasmon resonance (SPR),2014,50S ribosomal protein L25,5S RRNA
+1EXD,RNA,1exd,1,-10.92,0.0,293.0,5.8,-,Gel shift,2000,Glutamine--tRNA ligase,tRNA - Gln
+1F6U,RNA,1f6u,1,-9.65,0.0,303.0,6.5,-,Isothermal Titration Calorimetry (ITC),2000,Gag-Pol polyprotein,SL2
+1FEU,RNA,1feu,1,-9.99,0.0,310.0,7.5,-,Filter binding,2005,50S ribosomal protein L25,5 S rRNA
+1GTF,RNA,1gtf,1,-12.57,0.0,298.0,7.2,-,Filter binding,2004,Transcription attenuation protein MtrB,ssRNA
+1HQ1,RNA,1hq1,1,-14.29,0.0,298.0,7.5,-,Filter binding,2001,Signal recognition particle protein,LM 10
+1JBR,RNA,1jbr,1,-11.68,0.0,310.0,7.5,-,rapid stopped flow quench,2011,Ribonuclease mitogillin,SRL(sarcin/ricin loop)
+1K1G,RNA,1k1g,1,-8.18,0.0,298.0,7.2,-,Gel shift,1998,Splicing factor 1,pre-mRNA
+1K8W,RNA,1k8w,1,-8.73,0.0,310.0,7.5,-,Fluorescence titrations,2014,tRNA pseudouridine synthase B,5'-R(*GP*GP*CP*AP*AP*CP*GP*GP*UP*(FHU)P*CP*GP*AP*UP*CP*CP*CP
+1KNZ,RNA,1knz,1,-9.61,0.0,298.0,7.4,-,Filter binding,2002,Non-structural protein 3,Rotaviruses mRNA 3' end
+1KQ2,RNA,1kq2,1,-9.89,0.0,298.0,7.0,-,Fluorescence polarization,2002,RNA-binding protein Hfq,RNA-U
+1L1C,RNA,1l1c,1,-7.33,0.0,298.0,8.0,-,Surface plasmon resonance (SPR),1999,Transcription antiterminator LicT,SacB-RAT
+1M8W,RNA,1m8w,1,-8.59,0.0,298.0,7.4,-,Gel shift,2002,Pumilio homolog 1,NRE- containing RNA
+1M8X,RNA,1m8x,1,-8.59,0.0,298.0,7.4,-,Gel shift,2002,Pumilio homolog 1,NRE- containing RNA
+1M8Y,RNA,1m8y,1,-9.27,0.0,298.0,7.4,-,Gel shift,2002,Pumilio homolog 1,NRE- containing RNA
+1N32,RNA,1n32,1,-5.5,0.0,323.0,7.5,-,Filter binding,2002,30S ribosomal protein S14 type Z,ASL-Leu 2
+1N33,RNA,1n33,1,-6.01,0.0,323.0,7.5,-,Filter binding,2002,30S ribosomal protein S14 type Z,ASL-Ser
+1N34,RNA,1n34,1,-5.41,0.0,323.0,7.5,-,Filter binding,2002,30S ribosomal protein S14 type Z,ASL-Leu 2
+1N36,RNA,1n36,1,-5.65,0.0,323.0,7.5,-,Filter binding,2002,30S ribosomal protein S14 type Z,ASL-Ser
+1N77,RNA,1n77,1,-8.93,0.0,277.0,7.2,-,Filter binding,1979,Glutamate--tRNA ligase,tRNA-Glu
+1NYB,RNA,1nyb,1,-9.66,0.0,298.0,7.2,-,polyacrylamide coelectrophoresis,2003,Probable regulatory protein N,phi21boxBL
+1QFQ,RNA,1qfq,8,-10.16,1.538,298.0,8.3,-,PACE,1997,Antitermination protein N,lambdaboxBR
+1RKJ,RNA,1rkj,1,-8.12,0.0,298.0,8.0,-,Surface plasmon resonance (SPR),2004,Nucleolin,b2NRE
+1RPU,RNA,1rpu,1,-13.32,0.0,298.0,7.0,-,Gel shift,2003,RNA silencing suppressor p19,21-mer dsRNA
+1S03,RNA,1s03,1,-9.73,0.0,313.0,7.6,-,Filter binding,2004,30S ribosomal protein S8,Escherichia coli spc operon mRNA 1a
+1SI3,RNA,1si3,1,-11.81,0.0,298.0,7.4,-,Surface plasmon resonance (SPR),2004,Protein argonaute-1,3' - biotinylated 11-mer
+1T0K,RNA,1t0k,1,-10.26,0.0,298.0,8.0,-,Filter binding,2009,60S ribosomal protein L30,L30e RNA binding element
+1TTT,RNA,1ttt,1,-10.0,0.0,277.0,7.0,-,RNase protection assay,2007,Elongation factor Tu,Phe-tRNA Phe
+1U0B,RNA,1u0b,1,-8.96,0.0,298.0,7.5,-,Fluorescence titrations,2004,Cysteine--tRNA ligase,TRNA-cys
+1U63,RNA,1u63,1,-12.66,0.0,298.0,7.6,-,Filter binding,2005,50S ribosomal protein L1,MjaLmRNA -49
+1U6P,RNA,1u6p,1,-9.88,0.0,303.0,7.0,-,Isothermal Titration Calorimetry (ITC),2004,Gag polyprotein,rUAUCUG
+1UTD,RNA,1utd,1,-12.97,0.0,298.0,7.2,-,Filter binding,2004,Transcription attenuation protein MtrB,ssRNA
+1W2B,RNA,1w2b,1,-7.94,0.0,293.0,7.5,-,Ultracentrifugation,2002,Trigger factor,Ribosome
+1WWD,RNA,1wwd,1,-9.15,0.0,303.0,7.0,-,Isothermal Titration Calorimetry (ITC),2005,Gag polyprotein,MLV encapsidation signal RNA
+1WWE,RNA,1wwe,1,-9.39,0.0,303.0,7.0,-,Isothermal Titration Calorimetry (ITC),2005,Gag polyprotein,MLV encapsidation signal RNA
+1WWF,RNA,1wwf,1,-9.74,0.0,303.0,7.0,-,Isothermal Titration Calorimetry (ITC),2005,Gag polyprotein,MLV encapsidation signal RNA
+1WWG,RNA,1wwg,3,-10.05,0.275,303.0,7.0,-,Isothermal Titration Calorimetry (ITC),2005,Gag polyprotein,MLV encapsidation signal RNA
+1Y69,RNA,1y69,1,-8.57,0.0,298.0,7.4,-,Surface plasmon resonance (SPR),2003,Ribosome-recycling factor,50 S
+1YTU,RNA,1ytu,2,-9.16,0.0,298.0,7.5,-,Filter binding,,Piwi protein AF_1318,21 mer siRNA
+1YVP,RNA,1yvp,1,-10.5,0.0,277.0,7.5,-,Gel shift,2005,60 kDa SS-A/Ro ribonucleoprotein,Y3 RNA
+1ZDI,RNA,1zdi,1,-10.8,0.0,277.0,7.5,-,Filter binding,2006,Capsid protein,19 nucleotide RNA
+1ZH5,RNA,1zh5,1,-11.12,0.0,298.0,8.0,-,Gel shift,2006,Lupus La protein,9 nt RNA
+1ZHO,RNA,1zho,1,-10.26,0.0,288.0,7.6,-,Surface plasmon resonance (SPR),2006,50S ribosomal protein L1,mRNA
+1ZZI,RNA,1zzi,1,-7.89,0.0,300.0,6.5,-,NMR Titration,2005,Heterogeneous nuclear ribonucleoprotein K,SDICE
+2ANN,RNA,2ann,1,-8.49,0.0,298.0,7.0,-,Isothermal Titration Calorimetry (ITC),2011,RNA-binding protein Nova-1,25-nt RNA hairpin(KH1/2)
+2AZ0,RNA,2az0,1,-12.07,0.0,298.0,7.5,0.97,Gel shift,2005,Protein B2,19 bp RNA
+2B63,RNA,2b63,1,-10.37,0.0,303.0,7.4,-,Filter binding,2006,DNA-directed RNA polymerase II subunit RPB1,FC RNA
+2B6G,RNA,2b6g,1,-10.6,0.0,295.0,7.0,-,Fluorescence polarization,2003,RNA-binding protein VTS1,SRE
+2C4R,RNA,2c4r,1,-9.5,0.0,310.0,8.3,-,Gel shift,2005,Ribonuclease E,SSRNA MOLECULE
+2E9T,RNA,2e9t,2,-7.2,1.02,310.0,7.5,-,rapid chemical quench,2015,Genome polyprotein,RNA
+2ERR,RNA,2err,1,-12.22,0.0,298.0,7.4,1,Surface plasmon resonance (SPR),2006,RNA binding protein fox-1 homolog 1,RNA
+2F8K,RNA,2f8k,1,-10.3,0.0,298.0,7.0,-,Fluorescence polarization,2006,RNA-binding protein VTS1,SRE pentaloop
+2G4B,RNA,2g4b,1,-7.83,0.0,298.0,6.8,-,Surface plasmon resonance (SPR),2006,Splicing factor U2AF 65 kDa subunit,rU20
+2GJE,RNA,2gje,1,-11.19,0.0,300.0,7.5,-,Fluorescence polarization,2006,GBP21,Stem/loop II of gND7-506
+2HGH,RNA,2hgh,4,-9.84,2.492,296.0,6.75,-,Gel shift,2006,Transcription factor IIIA,RNA
+2I91,RNA,2i91,2,-8.935,0.705,277.0,7.5,-,Gel shift,2005,60 kDa SS-A/Ro ribonucleoprotein,Pre-5S RNA
+2IHX,RNA,2ihx,1,-12.09,0.0,303.0,7.0,-,Isothermal Titration Calorimetry (ITC),2005,"Capsid protein p27, alternate cleaved 1",u- Psi
+2IX1,RNA,2ix1,1,-10.38,0.0,277.0,8.0,-,Surface plasmon resonance (SPR),2008,Exoribonuclease 2,25-nt RNA
+2JPP,RNA,2jpp,1,-9.64,0.0,298.0,8.0,-,Isothermal Titration Calorimetry (ITC),2007,Translational regulator CsrA1,20-nucleotide hcnA sequence
+2KFY,RNA,2kfy,1,-8.84,0.0,303.0,7.0,-,Isothermal Titration Calorimetry (ITC),2010,Heterogeneous nuclear ribonucleoprotein F,RNA:AGGGAU
+2KG0,RNA,2kg0,1,-7.4,0.0,303.0,7.0,-,Isothermal Titration Calorimetry (ITC),2010,Heterogeneous nuclear ribonucleoprotein F,RNA:AGGGAU
+2KG1,RNA,2kg1,1,-7.45,0.0,303.0,7.0,-,Isothermal Titration Calorimetry (ITC),2010,Heterogeneous nuclear ribonucleoprotein F,RNA
+2KH9,RNA,2kh9,1,-5.52,0.0,298.0,8.0,-,NMR chemical shift,2010,U4/U6 snRNA-associated-splicing factor PRP24,ssRNA
+2KX5,RNA,2kx5,1,-11.41,0.0,277.0,7.2,-,Gel shift,2011,K P-Z-41,TAR RNA
+2KXN,RNA,2kxn,1,-8.17,0.0,316.0,5.5,-,Isothermal Titration Calorimetry (ITC),2011,Transformer-2 protein homolog beta,RNA
+2L2K,RNA,2l2k,1,-8.33,0.0,283.0,7.0,-,fluorescence,2010,Double-stranded RNA-specific editase 1,GluR-2 LSL Rna
+2L3C,RNA,2l3c,1,-8.39,0.0,283.0,7.0,-,fluorescence,2010,Double-stranded RNA-specific editase 1,GluR-2 USL Rna
+2L41,RNA,2l41,1,-4.25,0.0,298.0,7.5,-,Fluorescence anisotropy,2011,Nuclear polyadenylated RNA-binding protein 3,RNA
+2LA5,RNA,2la5,1,-11.48,0.0,298.0,7.7,-,Filter binding,2011,Synaptic functional regulator FMR1,35 mer ScI
+2LBS,RNA,2lbs,1,-6.09,0.0,298.0,6.5,-,NMR chemical shift,2011,Ribonuclease 3,AAGU RNA
+2LEB,RNA,2leb,1,-9.32,0.0,310.0,5.5,-,Isothermal Titration Calorimetry (ITC),2012,Serine/arginine-rich splicing factor 2,RNA
+2LEC,RNA,2lec,1,-9.44,0.0,310.0,5.5,-,Isothermal Titration Calorimetry (ITC),2012,Serine/arginine-rich splicing factor 2,RNA
+2LI8,RNA,2li8,1,-12.42,0.0,277.0,7.2,-,chemiluminescence,2011,Protein lin-28 homolog A,Pre-let-7
+2M8D,RNA,2m8d,1,-8.73,0.0,313.0,5.5,-,Isothermal Titration Calorimetry (ITC),2013,Serine/arginine-rich splicing factor 1,RNA
+2MB0,RNA,2mb0,1,-6.8,0.0,313.0,5.5,1,Isothermal Titration Calorimetry (ITC),2014,"RNA-binding motif protein, X chromosome",AUCAAA
+2MFC,RNA,2mfc,1,-11.89,0.0,298.0,8.0,-,Isothermal Titration Calorimetry (ITC),2014,Translational regulator CsrA1,SL1
+2MFE,RNA,2mfe,1,-9.18,0.0,298.0,8.0,0.97,Isothermal Titration Calorimetry (ITC),2014,Translational regulator CsrA1,SL2
+2MFF,RNA,2mff,1,-7.94,0.0,298.0,8.0,1.8,Isothermal Titration Calorimetry (ITC),2014,Translational regulator CsrA1,SL3
+2MFG,RNA,2mfg,1,-7.55,0.0,298.0,8.0,1.57,Isothermal Titration Calorimetry (ITC),2014,Translational regulator CsrA1,SL4
+2MFH,RNA,2mfh,1,-7.44,0.0,298.0,8.0,1.65,Isothermal Titration Calorimetry (ITC),2014,Translational regulator CsrA1,9 nts - GGA (39-41)
+2MJH,RNA,2mjh,1,-9.67,0.0,293.0,6.5,-,Isothermal Titration Calorimetry (ITC),2014,Female germline-specific tumor suppressor gld-1,RNA
+2MKI,RNA,2mki,1,-7.91,0.0,298.0,8.0,-,NMR chemical shift,2014,Cytoplasmic polyadenylation element-binding protein 4,CUUUA
+2MKK,RNA,2mkk,1,-6.55,0.0,298.0,8.0,-,NMR chemical shift,2014,Cytoplasmic polyadenylation element-binding protein 1,UUUUA
+2MKN,RNA,2mkn,1,-6.95,0.0,298.0,7.4,-,NMR,2014,Zinc finger protein 346,VAImin RNA
+2MQV,RNA,2mqv,3,-8.91,1.13,303.0,7.0,-,Isothermal Titration Calorimetry (ITC),2014,Gag-Pol polyprotein,U 5 PBS
+2MS1,RNA,2ms1,5,-8.94,2.02,303.0,7.0,-,Isothermal Titration Calorimetry (ITC),2014,Gag-Pol polyprotein,NC-tRNA Pro
+2MXY,RNA,2mxy,1,-7.9,0.0,303.0,6.5,0.8,Isothermal Titration Calorimetry (ITC),2014,Heterogeneous nuclear ribonucleoproteins C1/C2,AUUUUUC
+2MZ1,RNA,2mz1,1,-6.87,0.0,303.0,6.5,0.9,Isothermal Titration Calorimetry (ITC),2014,Heterogeneous nuclear ribonucleoproteins C1/C2,UUUUC
+2N82,RNA,2n82,1,-10.28,0.0,293.0,6.5,0.8,Isothermal Titration Calorimetry (ITC),2016,RNA binding protein fox-1 homolog 1,Pre-miR-20 b
+2PJP,RNA,2pjp,1,-12.98,0.0,298.0,6.0,-,Gel shift,2007,Selenocysteine-specific elongation factor,RNA
+2R8S,RNA,2r8s,1,-9.94,0.0,298.0,7.2,-,Filter binding,2008,Fab 2,Del C209 P4-P6
+2RQC,RNA,2rqc,1,-7.8,0.0,298.0,7.0,-,Isothermal Titration Calorimetry (ITC),2009,CUGBP Elav-like family member 1,5'-(UG)3-3'
+2RRA,RNA,2rra,1,-7.94,0.0,298.0,7.0,-,Isothermal Titration Calorimetry (ITC),2011,Transformer-2 protein homolog beta,RNA
+2RU3,RNA,2ru3,1,-8.52,0.0,298.0,7.0,-,Isothermal Titration Calorimetry (ITC),2014,RRM domain-containing protein,RNA -12
+2VPL,RNA,2vpl,1,-10.01,0.0,298.0,7.5,-,Surface plasmon resonance (SPR),2008,50S ribosomal protein L1,RNA
+2X1A,RNA,2x1a,7,-6.4,0.835,298.0,8.0,-,Isothermal Titration Calorimetry (ITC),2010,mRNA 3\-end-processing protein RNA15,UGUUGU
+2XB2,RNA,2xb2,2,-8.765,2.125,295.0,7.5,-,Fluorescence anisotropy,2010,Regulator of nonsense transcripts 3B,RNA
+2XC7,RNA,2xc7,1,-7.04,0.0,297.0,6.5,-,Isothermal Titration Calorimetry (ITC),2010,Phosphorylated adapter RNA export protein,ssRNA
+2XFM,RNA,2xfm,1,-8.24,0.0,298.0,7.5,-,Surface plasmon resonance (SPR),2011,Piwi-like protein 1,10 nt overhang 2' O-methyl
+2XGJ,RNA,2xgj,2,-7.555,0.145,303.0,6.5,-,Fluorescence anisotropy,2014,ATP-dependent RNA helicase DOB1,poly(A) substrate
+2XNR,RNA,2xnr,1,-5.4,0.0,298.0,7.3,-,Fluorescence anisotropy,2011,Nuclear polyadenylated RNA-binding protein 3,FAM-wtsnR47
+2XS2,RNA,2xs2,3,-9.81,1.17,298.0,7.5,-,Fluorescence polarization,2011,Deleted in azoospermia-like,8-nt RNA
+2XZL,RNA,2xzl,1,-8.98,0.0,293.0,7.5,-,Fluorescence anisotropy,2011,ATP-dependent helicase NAM7,fluorescein (6-FAM)-labeled U15
+2Y8W,RNA,2y8w,1,-11.59,0.0,295.0,7.5,-,Gel shift,2011,CRISPR-associated endoribonuclease Cse3,20 nt RNA
+2YH1,RNA,2yh1,1,-7.94,0.0,295.0,6.5,-,Isothermal Titration Calorimetry (ITC),2011,Splicing factor U2AF 65 kDa subunit,RNA
+2ZI0,RNA,2zi0,1,-9.72,0.0,298.0,7.4,-,Isothermal Titration Calorimetry (ITC),2008,Suppressor of silencing 2b,21-NT SiRNA
+2ZKO,RNA,2zko,1,-8.05,0.0,298.0,7.4,-,Isothermal Titration Calorimetry (ITC),2009,Non-structural protein 1,21-NT SiRNA DUPLEX
+2ZZN,RNA,2zzn,1,-9.24,0.0,328.0,7.2,-,single-turnover assay,2010,tRNA,tRNACys
+3ADB,RNA,3adb,1,-10.1,0.0,298.0,7.5,-,Gel shift,2010,L-seryl-tRNA,tRNA-sec
+3AEV,RNA,3aev,1,-12.28,0.0,298.0,8.5,-,Surface plasmon resonance (SPR),2010,Uncharacterized protein,rRNA fragment
+3AM1,RNA,3am1,1,-9.39,0.0,277.0,7.5,-,Filter binding,2011,L-seryl-tRNA,tRNASec
+3BSB,RNA,3bsb,1,-10.22,0.0,293.0,6.0,-,Fluorescence anisotropy,2008,Pumilio homolog 1,CyCB-reverse
+3BSX,RNA,3bsx,1,-11.47,0.0,293.0,6.0,-,Fluorescence anisotropy,2008,Pumilio homolog 1,Puf5 RNA
+3BX2,RNA,3bx2,2,-10.08,0.11,277.0,7.4,-,Gel shift,2009,Pumilio homology domain family member 4,6 U site A
+3BX3,RNA,3bx3,1,-9.51,0.0,277.0,7.4,-,Gel shift,2008,Pumilio homology domain family member 4,cox-17
+3D2S,RNA,3d2s,1,-9.19,0.0,293.0,7.2,-,Fluorescence,2008,Muscleblind-like protein 1,S 5
+3DD2,RNA,3dd2,2,-12.31,0.28,297.0,7.5,-,Filter binding,2001,Prothrombin,Toggle-25t RNA aptamer
+3EQT,RNA,3eqt,1,-9.52,0.0,298.0,7.5,-,Fluorescence anisotropy,2009,Probable ATP-dependent RNA helicase DHX58,8bpdsRNA
+3GIB,RNA,3gib,2,-10.665,1.285,295.0,7.25,-,Fluorescence polarization,2009,RNA-binding protein Hfq,oligos
+3GLF,RNA,3glf,1,-6.47,0.0,298.0,7.5,-,Fluorescence anisotropy,2009,DNA polymerase III subunit tau,DNA
+3GLI,RNA,3gli,1,-8.75,0.0,298.0,7.5,-,Fluorescence anisotropy,2009,DNA polymerase III subunit tau,DNA
+3GPQ,RNA,3gpq,1,-6.33,0.0,298.0,7.0,-,Isothermal Titration Calorimetry (ITC),2017,Polyprotein P1234,ADP-ribose
+3HJW,RNA,3hjw,1,-10.04,0.0,298.0,8.0,-,Fluoresence,2009,Probable tRNA pseudouridine synthase B,amPf9s
+3I5X,RNA,3i5x,12,-10.705,2.713,303.0,7.5,-,Filter binding,2009,"ATP-dependent RNA helicase MSS116, mitochondrial",Nc mt LSU
+3K49,RNA,3k49,1,-12.05,0.0,277.0,7.4,-,Gel shift,2009,mRNA-binding protein PUF3,Cox17 RNA 3' UTR recognition sequence site B
+3K4E,RNA,3k4e,2,-10.8,0.0,277.0,7.4,-,Gel shift,2009,mRNA-binding protein PUF3,Cox17 RNA 3' UTR recognition sequence site A
+3K5Q,RNA,3k5q,1,-9.3,0.0,277.0,7.4,-,Gel shift,2009,Fem-3 mRNA-binding factor 2,FBE
+3K5Y,RNA,3k5y,4,-11.62,0.55,298.0,7.4,-,Gel shift,2012,Fem-3 mRNA-binding factor 2,28-mer RNA
+3K5Z,RNA,3k5z,1,-9.38,0.0,277.0,7.4,-,Gel shift,2009,Fem-3 mRNA-binding factor 2,gld-1 FBEa G4A
+3K61,RNA,3k61,1,-8.89,0.0,277.0,7.4,-,Gel shift,2009,Fem-3 mRNA-binding factor 2,fog-1 FBEa
+3K62,RNA,3k62,1,-8.74,0.0,277.0,7.4,-,Gel shift,2009,Fem-3 mRNA-binding factor 2,gld-1 FBEb
+3K64,RNA,3k64,1,-9.22,0.0,277.0,7.4,-,Gel shift,2009,Fem-3 mRNA-binding factor 2,fem-3 PME
+3L25,RNA,3l25,2,-8.175,0.415,304.0,7.1,-,Isothermal Titration Calorimetry (ITC),2010,Polymerase cofactor VP35,RNA
+3LRN,RNA,3lrn,1,-12.95,0.0,298.0,7.4,-,Surface plasmon resonance (SPR),2010,Antiviral innate immune response receptor RIG-I,14-bp 5'ppp dsRNA
+3MDG,RNA,3mdg,1,-7.85,0.0,277.0,8.0,-,Gel shift,2010,Cleavage and polyadenylation specificity factor subunit 5,RNA UUGUAU
+3MOJ,RNA,3moj,1,-13.01,0.0,277.0,7.5,-,Gel shift,2010,ATP-dependent RNA helicase DbpA,RNA
+3NCU,RNA,3ncu,1,-10.27,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2010,Antiviral innate immune response receptor RIG-I,5' ppp dsRNA
+3NMR,RNA,3nmr,6,-7.485,0.567,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2010,CUGBP Elav-like family member 1,10-nt RNA sequences?GUUGUUUUGUUU
+3NNH,RNA,3nnh,1,-6.19,0.0,298.0,7.0,-,Isothermal Titration Calorimetry (ITC),2010,CUGBP Elav-like family member 1,5-nt RNA sequences?GUUGUUUUGUUU
+3O3I,RNA,3o3i,1,-6.52,0.0,298.0,8.0,-,Isothermal Titration Calorimetry (ITC),2011,Piwi-like protein 1,14-MER 2'OH
+3O6E,RNA,3o6e,1,-7.07,0.0,298.0,8.0,-,Isothermal Titration Calorimetry (ITC),2011,Piwi-like protein 1,14-MER 2'OCH3
+3O7V,RNA,3o7v,1,-7.77,0.0,298.0,8.0,-,Isothermal Titration Calorimetry (ITC),2011,Piwi-like protein 1,14-MER 2'OCH3
+3Q0L,RNA,3q0l,1,-12.33,0.0,298.0,7.4,-,Gel shift,2011,Pumilio homolog 1,p38aNREa
+3Q0M,RNA,3q0m,1,-12.55,0.0,298.0,7.4,-,Gel shift,2011,Pumilio homolog 1,p38aNREb
+3Q0N,RNA,3q0n,1,-10.53,0.0,298.0,7.4,-,Gel shift,2011,Pumilio homolog 1,erk2
+3Q0P,RNA,3q0p,1,-12.81,0.0,298.0,7.4,-,Gel shift,2011,Pumilio homolog 1,hbNRE1
+3Q0Q,RNA,3q0q,1,-13.32,0.0,298.0,7.4,-,Gel shift,2011,Pumilio homolog 2,p38aNREa
+3Q0R,RNA,3q0r,1,-13.77,0.0,298.0,7.4,-,Gel shift,2011,Pumilio homolog 2,p38aNREb
+3Q0S,RNA,3q0s,1,-10.85,0.0,298.0,7.4,-,Gel shift,2011,Pumilio homolog 2,erk2
+3QG9,RNA,3qg9,1,-10.56,0.0,298.0,7.4,-,Gel shift,2011,Fem-3 mRNA-binding factor 2,Position +7 of gld-1 RNA
+3QSU,RNA,3qsu,1,-10.41,0.0,295.0,8.0,-,Fluorescence polarization,2012,RNA-binding protein Hfq,(AA)3A=(A7)
+3R2C,RNA,3r2c,1,-10.11,0.0,308.0,6.5,1,Isothermal Titration Calorimetry (ITC),2011,Transcription antitermination protein NusB,BoxA
+3R9W,RNA,3r9w,1,-10.77,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2011,GTPase Era,RNA 301
+3RER,RNA,3rer,1,-10.5,0.0,295.0,8.0,-,Fluorescence polarization,2011,RNA-binding protein Hfq,ssRNA
+3RW6,RNA,3rw6,2,-5.79,0.27,295.5,7.75,-,Filter binding,2011,Nuclear RNA export factor 1,hCTE RNA
+3SIU,RNA,3siu,1,-6.46,0.0,277.0,8.0,-,Gel shift,2011,NHP2-like protein 1,U4 atac
+3SN2,RNA,3sn2,1,-14.42,0.0,293.0,7.5,-,Filter binding,2013,Cytoplasmic aconitate hydratase,transferrin receptor iron regulatory element B RNA(ferritin 
+3U4M,RNA,3u4m,1,-15.91,0.0,298.0,7.2,-,Surface plasmon resonance (SPR),2012,50S ribosomal protein L1,"Tth rRNA,80 nt"
+3UZS,RNA,3uzs,4,-10.325,1.025,277.0,7.0,-,FLOW- CYTOMTRY,2012,Beta-adrenergic receptor kinase 1,C13.28
+3UZT,RNA,3uzt,1,-9.45,0.0,277.0,7.0,-,FLOW- CYTOMTRY,2012,Beta-adrenergic receptor kinase 1,C13.28
+3V11,RNA,3v11,1,-13.34,0.0,324.0,8.0,-,protection assay,2012,Translation initiation factor 2 subunit beta,Methionylated initiator tRNA
+3V71,RNA,3v71,1,-11.09,0.0,298.0,7.4,-,Gel shift,2012,Pumilio domain-containing protein 7,RNA
+3V74,RNA,3v74,1,-11.62,0.0,298.0,7.4,-,Gel shift,2012,Fem-3 mRNA-binding factor 2,RNA
+3VYX,RNA,3vyx,1,-6.64,0.0,298.0,7.2,-,Isothermal Titration Calorimetry (ITC),2013,ATP-dependent RNA helicase A,siRNA duplex (a self-complimentary 21 bp RNA
+3VYY,RNA,3vyy,3,-7.3,1.19,298.0,7.2,-,Isothermal Titration Calorimetry (ITC),2013,ATP-dependent RNA helicase A,siRNA duplex (a self-complimentary 21 bp RNA
+3WBM,RNA,3wbm,5,-9.81,0.29,295.0,6.9,-,Gel shift,2014,DNA/RNA-binding protein Alba 1,Partial B2 RNA
+3ZLA,RNA,3zla,1,-9.82,0.0,298.0,7.5,-,Fluorescence polarization,2013,Nucleoprotein,48mer
+4ALP,RNA,4alp,2,-7.8,0.47,288.0,8.0,-,Isothermal Titration Calorimetry (ITC),2012,Uncharacterized protein,rU7
+4B8T,RNA,4b8t,1,-9.0,0.0,298.0,7.4,-,Bio-layer interferometry,2012,Far upstream element-binding protein 2,let-7 GC
+4BS2,RNA,4bs2,1,-10.32,0.0,298.0,6.8,-,Isothermal Titration Calorimetry (ITC),2013,TAR DNA-binding protein 43,RNA
+4BW0,RNA,4bw0,1,-13.94,0.0,277.0,8.5,-,Fluorescence Resonance Energy Transfer (FRET),2008,50S ribosomal protein L7Ae,Kt-7 RNA
+4C7O,RNA,4c7o,1,-8.35,0.0,298.0,7.5,-,SEC,2013,Signal recognition particle protein,SRP RNA
+4C8Z,RNA,4c8z,1,-14.89,0.0,324.0,7.5,-,Gel shift,2014,CRISPR_Cas6 domain-containing protein,R1 Repeat RNA
+4C9D,RNA,4c9d,1,-12.47,0.0,324.0,7.5,-,Gel shift,2014,CRISPR_Cas6 domain-containing protein,R3 Repeat RNA
+4CIO,RNA,4cio,1,-9.76,0.0,298.0,6.5,-,Isothermal Titration Calorimetry (ITC),2014,RRM domain-containing protein,RNA
+4CSF,RNA,4csf,1,-8.47,0.0,281.0,7.5,-,Isothermal Titration Calorimetry (ITC),2014,Nucleoprotein,RNA
+4ED5,RNA,4ed5,2,-8.1,0.98,293.0,8.0,-,Fluorescence anisotropy,2013,ELAV-like protein 1,11-Base AU rich
+4ERD,RNA,4erd,4,-9.745,0.785,298.0,7.4,-,Isothermal Titration Calorimetry (ITC),2012,La-related protein 7 homolog,TER stem IV S4
+4G0A,RNA,4g0a,1,-10.18,0.0,293.0,7.4,-,Surface plasmon resonance (SPR),2012,Non-structural protein 2,RNA
+4GHA,RNA,4gha,1,-8.59,0.0,298.0,8.0,-,Isothermal Titration Calorimetry (ITC),2012,Polymerase cofactor VP35,12 bp dsRNA
+4GHL,RNA,4ghl,1,-7.35,0.0,310.0,7.0,-,Isothermal Titration Calorimetry (ITC),2012,Polymerase cofactor VP35,18 bp blunt- end dsRNA
+4HT8,RNA,4ht8,1,-9.38,0.0,295.0,8.0,-,Fluorescence polarization,2013,RNA-binding protein Hfq,A7
+4HT9,RNA,4ht9,1,-8.65,0.0,295.0,8.0,-,Fluorescence polarization,2013,RNA-binding protein Hfq,AU6A
+4I67,RNA,4i67,2,-6.855,0.095,298.0,7.5,-,fluorescence,2013,Heat resistant RNA dependent ATPase,4 MER
+4J1G,RNA,4j1g,1,-9.09,0.0,293.0,7.5,-,Isothermal Titration Calorimetry (ITC),2013,Nucleoprotein,ssRNA
+4JVH,RNA,4jvh,4,-7.855,0.982,293.0,7.5,-,Isothermal Titration Calorimetry (ITC),2013,Protein quaking,11-merRNA
+4JXX,RNA,4jxx,1,-9.14,0.0,310.0,7.5,-,Rapid chemical quench,2013,Glutamine--tRNA ligase,tRNA - Gln (CUG anticodon)
+4JXZ,RNA,4jxz,1,-8.14,0.0,310.0,7.5,-,Rapid chemical quench,2013,Glutamine--tRNA ligase,tRNA - Gln (UUG anticodon)
+4JYZ,RNA,4jyz,1,-8.98,0.0,310.0,7.5,-,Rapid chemical quench,2013,Glutamine--tRNA ligase,tRNA(cmnm5s2U34b)
+4KJI,RNA,4kji,1,-8.94,0.0,298.0,7.0,-,Isothermal Titration Calorimetry (ITC),2013,Uncharacterized protein,RsmZ hairpin 2
+4LG2,RNA,4lg2,1,-9.54,0.0,298.0,8.0,1.2,Isothermal Titration Calorimetry (ITC),2013,Polymerase cofactor VP35,12 bp
+4LJ0,RNA,4lj0,1,-8.59,0.0,298.0,8.5,-,Isothermal Titration Calorimetry (ITC),2014,Uncharacterized protein,poly A RNA
+4M59,RNA,4m59,1,-8.86,0.0,277.0,8.0,-,Ultracentrifugation,2013,"Pentatricopeptide repeat-containing protein 10, chloroplasti",PSAJ
+4MDX,RNA,4mdx,1,-9.81,0.0,298.0,7.2,-,Isothermal Titration Calorimetry (ITC),2013,Endoribonuclease EndoA,9-mer RNA
+4NGB,RNA,4ngb,1,-10.53,0.0,298.0,7.2,-,Surface plasmon resonance (SPR),2014,Endoribonuclease Dicer,SiRNA
+4NHA,RNA,4NHA,1,-10.667,0.0,298.0,7.2,-,Surface plasmon resonance (SPR),2014,Endoribonuclease Dicer,SiRNA
+4NKT,RNA,4nkt,1,-7.56,0.0,277.0,7.5,-,Gel shift,2014,Terminal uridylyltransferase cid1,RNA
+4NKU,RNA,4nku,1,-5.92,0.0,277.0,7.5,-,Gel shift,2014,Terminal uridylyltransferase cid1,RNA
+4NL3,RNA,4nl3,2,-9.09,1.71,295.0,8.0,-,Fluorescence polarization,2014,RNA-binding protein Hfq,U6
+4O26,RNA,4o26,1,-8.2,0.0,293.0,7.5,-,Isothermal Titration Calorimetry (ITC),2014,Telomerase reverse transcriptase,CR4/5
+4OOG,RNA,4oog,1,-8.09,0.0,303.0,7.5,-,Surface plasmon resonance (SPR),2014,Ribonuclease 3,Long G2
+4PDB,RNA,4pdb,1,-8.82,0.0,277.0,7.6,-,Fluorescence anisotropy,2014,30S ribosomal protein S8,RNA aptamer
+4PMW,RNA,4pmw,6,-15.195,0.312,303.0,7.5,-,Filter binding,2014,DIS3-like exonuclease 2,Pre-let7-U15
+4QI2,RNA,4qi2,1,-9.44,0.0,298.0,7.4,-,Gel shift,2014,Roquin-1,tnf-CDE
+4QQB,RNA,4qqb,1,-12.14,0.0,298.0,6.0,-,Isothermal Titration Calorimetry (ITC),2014,Protein sex-lethal,18 mer
+4QVC,RNA,4qvc,2,-11.565,1.125,296.5,7.5,-,Fluorescence polarization,2015,RNA-binding protein Hfq,Small RNA OxyS(Aus)
+4QVD,RNA,4qvd,2,-10.11,2.16,296.5,7.5,-,Fluorescence polarization,2015,RNA-binding protein Hfq,Small RNA OxyS(Ads)
+4R3I,RNA,4r3i,2,-7.77,0.0,298.0,7.35,-,Isothermal Titration Calorimetry (ITC),2015,YTH domain-containing protein 1,ssRNA
+4R8I,RNA,4r8i,2,-12.579,0.021,310.0,7.4,-,Surface plasmon resonance (SPR),2015,C-C motif chemokine 2,dsRNA
+4RCJ,RNA,4rcj,6,-7.265,1.83,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2015,YTH domain-containing family protein 1,ssRNA
+4RCM,RNA,4rcm,1,-6.35,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2015,Methylated RNA-binding protein 1,ssRNA
+4TUX,RNA,4tux,1,-10.41,0.0,310.0,7.5,-,Gel shift,2014,Histone RNA hairpin-binding protein,histone mRNA
+4U8T,RNA,4u8t,1,-9.13,0.0,298.0,6.3,0.84,Isothermal Titration Calorimetry (ITC),2014,ZYRO0G01672p,7 mer RNA
+4V4F,RNA,4v4f,1,-12.33,0.0,298.0,7.2,-,Filter binding,2004,Transcription attenuation protein MtrB,ssRNA
+4V4H,RNA,4V4H,3,-8.4,0.8,273.0,7.8,-,Filter binding,2000,Ribosomal protein S7,16S rRNA
+4YVI,RNA,4yvi,1,-8.67,0.0,298.0,8.0,-,Fluorescence,2016,tRNA,trna
+4Z31,RNA,4z31,1,-8.79,0.0,298.0,8.0,1.18,Isothermal Titration Calorimetry (ITC),2015,Roquin-2,ler3 RNA
+4Z4H,RNA,4z4h,1,-12.44,0.0,298.0,8.0,-,Filter binding,2015,Protein argonaute-2,t1 nucleotide
+4Z7K,RNA,4z7k,1,-12.98,0.0,298.0,7.5,-,Filter binding,2016,Uncharacterized protein,d31mer
+4Z7L,RNA,4z7l,1,-10.75,0.0,298.0,7.5,-,Filter binding,2016,Uncharacterized protein,14mer
+5AWH,RNA,5awh,1,-12.33,0.0,298.0,7.5,-,Fluorescence polarization,2016,Piwi domain-containing protein,5'P-RNA (5'U-RNA)
+5DET,RNA,5det,1,-8.24,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2016,RNA-binding protein with multiple splicing,ETF1 RNA
+5DNO,RNA,5dno,25,-7.38,1.0,298.0,6.8,-,Isothermal Titration Calorimetry (ITC),2016,RNA binding exosome specificity factor Mmi1,RNA
+5DO4,RNA,5do4,1,-16.28,0.0,303.0,7.4,-,Bio-layer interferometry,2016,Prothrombin,AF113-18
+5DV7,RNA,5dv7,1,-7.66,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2016,Interleukin enhancer-binding factor 3,18 mer
+5E08,RNA,5e08,1,-10.91,0.0,298.0,7.4,-,Filter binding,2016,Fab,R-10
+5E3H,RNA,5e3h,2,-12.48,2.11,298.0,7.45,-,Fluorescence anisotropy,2011,Antiviral innate immune response receptor RIG-I,5'ppp 14-bp-dsRNA-F
+5EEU,RNA,5eeu,1,-13.2,0.0,298.0,7.2,-,Filter binding,2004,Transcription attenuation protein MtrB,ssRNA
+5EIM,RNA,5eim,4,-7.27,0.727,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2017,RNA binding exosome specificity factor Mmi1,RNA
+5EN1,RNA,5en1,2,-10.525,1.585,298.0,8.0,-,Isothermal Titration Calorimetry (ITC),2018,Heterogeneous nuclear ribonucleoproteins A2/B1,10mer-m6A
+5F5H,RNA,5f5h,1,-9.18,0.0,283.0,7.4,-,Surface plasmon resonance (SPR),2016,Roquin-1,Ox40 CDE-like SL
+5F98,RNA,5f98,1,-12.44,0.0,310.0,3.4,-,Phosphor Imaging,2016,Antiviral innate immune response receptor RIG-I,Cap-0 HP RNA
+5F9F,RNA,5f9f,1,-10.52,0.0,310.0,3.4,-,Phosphor Imaging,2016,Antiviral innate immune response receptor RIG-I,5?OH HP RNA
+5F9H,RNA,5f9h,1,-12.4,0.0,310.0,3.4,-,Phosphor Imaging,2016,Antiviral innate immune response receptor RIG-I,5?ppp HP RNA
+5GXH,RNA,5gxh,1,-7.66,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2016,Gem-associated protein 5,RNA
+5GXI,RNA,5gxi,1,-7.8,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2016,Gem-associated protein 5,RNA
+5H1K,RNA,5h1k,2,-8.505,0.525,298.0,7.5,-,Fluorescence polarization,2016,Gem-associated protein 5,13-mer RNA
+5H1L,RNA,5h1l,1,-8.18,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2016,Gem-associated protein 5,RNA
+5HO4,RNA,5ho4,2,-9.05,0.41,298.0,8.0,-,Isothermal Titration Calorimetry (ITC),2018,Heterogeneous nuclear ribonucleoproteins A2/B1,10mer
+5HSW,RNA,5hsw,1,-5.88,0.0,298.0,8.5,-,Fluorescence anisotropy,2017,Shutoff alkaline exonuclease,K12-31
+5ID6,RNA,5id6,1,-11.61,0.0,297.0,7.5,-,microscale thermophoresis (MST),2016,Cpf1,crRNA
+5IP2,RNA,5ip2,2,-9.27,0.0,298.0,8.4,-,Filter binding,2015,Nucleoprotein,11-nt RNA
+5JB2,RNA,5jb2,1,-12.27,0.0,298.0,7.5,-,Fluorescence polarization,2016,RNA helicase,12 dsRNA_OH
+5JBJ,RNA,5jbj,9,-9.58,2.36,298.0,7.5,-,Fluorescence polarization,2016,RNA helicase,5’overhang_OH
+5KI6,RNA,5ki6,1,-13.36,0.0,298.0,8.0,-,Bio-layer interferometry,2016,Protein argonaute-2,2-8 RNA
+5KL1,RNA,5kl1,1,-10.22,0.0,277.0,7.6,-,Gel shift,2016,Protein nanos,RNA
+5KL8,RNA,5kl8,1,-10.04,0.0,277.0,7.6,-,Gel shift,2016,Protein nanos,RNA
+5KLA,RNA,5kla,1,-9.61,0.0,277.0,7.6,-,Gel shift,2016,Maternal protein pumilio,RNA
+5M0J,RNA,5m0j,1,-9.34,0.0,310.0,7.2,-,Gel shift,2017,SWI5-dependent HO expression protein 2,ASH1E3-RNA[28-nt]
+5M3H,RNA,5m3h,1,-8.19,0.0,296.0,7.5,-,Fluorescence anisotropy,2017,Polymerase acidic protein,vRNA promoter
+5M3J,RNA,5m3j,1,-7.5,0.0,296.0,7.5,-,Fluorescence anisotropy,2017,DNA-directed RNA polymerase II subunit RPB1,vRNA promoter
+5M8I,RNA,5m8i,1,-5.74,0.0,298.0,5.8,-,NMR Titration,2017,CUGBP Elav-like family member 2,RNA
+5MPG,RNA,5mpg,1,-9.06,0.0,303.0,6.5,0.93,Isothermal Titration Calorimetry (ITC),2017,Heterogeneous nuclear ribonucleoprotein A1,RNA
+5MPL,RNA,5mpl,1,-8.69,0.0,303.0,6.5,1.04,Isothermal Titration Calorimetry (ITC),2017,Heterogeneous nuclear ribonucleoprotein A1,RNA
+5SZE,RNA,5sze,1,-10.46,0.0,298.0,8.0,-,Fluorescence polarization,2017,RNA-binding protein Hfq,FAM-U6
+5TEF,RNA,5tef,1,-7.36,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2016,Gem-associated protein 5,RNA
+5THA,RNA,5tha,1,-5.25,0.0,298.0,7.5,-,Isothermal Titration Calorimetry (ITC),2016,Gem-associated protein 5,RNA
+5U9B,RNA,5u9b,1,-9.48,0.0,301.0,7.2,-,Bio-layer interferometry,2017,Muscleblind-like protein 1,DNA
+5UDZ,RNA,5udz,8,-9.805,1.242,310.0,7.0,-,Gel shift,2017,Protein lin-28 homolog A,let-7
+5W1H,RNA,5w1h,1,-12.78,0.0,310.0,6.8,-,Filter binding,2017,LbaCas13a,Mature-crRNA
+5WLH,RNA,5wlh,1,-12.66,0.0,310.0,6.8,-,Filter binding,2017,LbaCas13a H328A,Pre-crRNA
+5WWW,RNA,5www,2,-6.315,0.295,293.0,7.5,-,Isothermal Titration Calorimetry (ITC),2017,RNA-binding E3 ubiquitin-protein ligase MEX3C,MRE10b
+5WWX,RNA,5wwx,2,-7.56,1.52,293.0,7.5,-,Isothermal Titration Calorimetry (ITC),2017,RNA-binding E3 ubiquitin-protein ligase MEX3C,MRE10
+5WZG,RNA,5wzg,1,-10.05,0.0,293.0,7.5,-,Isothermal Titration Calorimetry (ITC),2017,Pumilio homolog 23,RNA
+5WZH,RNA,5wzh,1,-10.29,0.0,293.0,7.5,-,Isothermal Titration Calorimetry (ITC),2017,Pumilio homolog 23,RNA
+5WZK,RNA,5wzk,1,-9.11,0.0,293.0,7.5,-,Isothermal Titration Calorimetry (ITC),2017,Pumilio homolog 23,RNA
+5X6B,RNA,5x6b,1,-8.8,0.0,298.0,8.0,-,Isothermal Titration Calorimetry (ITC),2017,Uncharacterized protein MJ1481,tRNA
+5Y58,RNA,5y58,1,-9.42,0.0,289.0,8.0,-,Isothermal Titration Calorimetry (ITC),2018,ATP-dependent DNA helicase II subunit 1,TLC1KBS
+5YKI,RNA,5yki,1,-10.67,0.0,298.0,7.5,-,Fluorescence polarization,2018,Pumilio homolog 1,RNA-16nt
+5YTV,RNA,5ytv,2,-8.04,0.0,298.0,8.0,-,Fluorescence polarization,2019,Y-box-binding protein 1,ssRNA
+5Z9X,RNA,5z9x,1,-4.95,0.0,277.0,8.0,-,Gel shift,2018,Small RNA degrading nuclease 1,miR173
+5ZTM,RNA,5ztm,3,-8.1,1.1,293.0,8.0,-,Fluorescence polarization,2019,Dosage compensation regulator,first stem-loop of roX2–R2H1
+6B3K,RNA,6b3k,1,-9.37,0.0,296.0,7.5,-,Filter binding,2018,BL3–6,BLP
+6C6K,RNA,6c6k,1,-8.56,0.0,277.0,7.5,-,Filter binding,2018,Interferon-induced protein with tetratricopeptide repeats 1,cap 0 RNA
+6CMN,RNA,6cmn,1,-11.53,0.0,293.0,7.5,0.99,Isothermal Titration Calorimetry (ITC),2018,U1 small nuclear ribonucleoprotein A,TAR RNA 27-mer
+6CYT,RNA,6cyt,1,-11.45,0.0,303.0,7.3,-,Fluorescence polarization,2018,Cyclin-T1,TAR loop
+6D12,RNA,6d12,1,-9.3,0.0,295.0,7.0,-,Isothermal Titration Calorimetry (ITC),2018,La-related protein 7,LSK SL4
+6DB9,RNA,6db9,1,-8.25,0.0,293.0,7.4,-,Fluorescence,2018,Fab Bl3-6,DIR2s apt
+6DCB,RNA,6dcb,1,-9.54,0.0,298.0,7.5,0.9,Isothermal Titration Calorimetry (ITC),2019,7SK snRNA methylphosphate capping enzyme,SL1p
+6DCC,RNA,6dcc,1,-10.17,0.0,298.0,7.5,0.9,Isothermal Titration Calorimetry (ITC),2019,7SK snRNA methylphosphate capping enzyme,meSL1p
+6DCL,RNA,6dcl,1,-10.65,0.0,298.0,6.5,1.01,Isothermal Titration Calorimetry (ITC),2018,Heterogeneous nuclear ribonucleoprotein A1,12-mer
+6F4H,RNA,6f4h,1,-10.08,0.0,295.0,7.5,0.894,Isothermal Titration Calorimetry (ITC),2018,U1 small nuclear ribonucleoprotein A,dU1 SLII
+6FPQ,RNA,6fpq,1,-6.93,0.0,298.0,6.8,-,Isothermal Titration Calorimetry (ITC),2016,RNA binding exosome specificity factor Mmi1,RNA
+6FQ3,RNA,6fq3,1,-8.02,0.0,298.0,8.0,-,Fluorescence polarization,2018,E3 ubiquitin-protein ligase TRIM71,L1 RNA
+6FQR,RNA,6fqr,1,-6.07,0.0,298.0,8.0,0.96,Isothermal Titration Calorimetry (ITC),2018,Insulin-like growth factor 2 mRNA-binding protein 3,RNA
+6GX6,RNA,6gx6,1,-7.26,0.0,298.0,8.0,0.97,Isothermal Titration Calorimetry (ITC),2018,Insulin-like growth factor 2 mRNA-binding protein 3,RNA
+6HTU,RNA,6htu,2,-10.695,0.015,303.0,7.0,8,Fluorescence,2018,Double-stranded RNA-binding protein Staufen homolog 1,ARF1SBS
+6KWR,RNA,6kwr,1,-9.2,0.0,298.0,7.5,-,Fluorescence polarization,2020,Genome polyprotein Cleaved into: P3; Protein 3AB; P2; P1; Ca,T31/P8F RNA
+6LAS,RNA,6las,1,-8.69,0.0,293.0,7.0,-,Isothermal Titration Calorimetry (ITC),2019,U1 small nuclear ribonucleoprotein A,SAM-VI
+6LAU,RNA,6lau,1,-6.65,0.0,293.0,7.0,-,Isothermal Titration Calorimetry (ITC),2019,U1 small nuclear ribonucleoprotein A,SAM-VI
+6LAZ,RNA,6laz,1,-7.18,0.0,293.0,7.0,-,Isothermal Titration Calorimetry (ITC),2019,U1 small nuclear ribonucleoprotein A,SAM-VI
+6MCE,RNA,6mce,1,-10.43,0.0,298.0,5.2,0.92,Isothermal Titration Calorimetry (ITC),2018,Protein Tat,TAR
+6MCF,RNA,6mcf,1,-10.22,0.0,298.0,5.2,0.87,Isothermal Titration Calorimetry (ITC),2018,Protein Tat,7SK-SL1apical
+6NY5,RNA,6ny5,2,-9.395,0.145,277.0,7.4,-,Gel shift,2019,Pumilio domain-containing protein C56F2.08c,RNA
+6O16,RNA,6o16,6,-10.195,1.432,299.0,7.5,-,Fluorescence polarization,2019,DEAH,U10 RNA
+6SDW,RNA,6sdw,1,-10.92,0.0,308.0,6.5,-,Fluorescence anisotropy,2020,Double-stranded RNA-binding protein Staufen homolog 1,sARF1 SBS
+6SDY,RNA,6sdy,1,-10.92,0.0,308.0,6.5,-,Fluorescence anisotropy,2020,Double-stranded RNA-binding protein Staufen homolog 1,sARF1 SBS
+6SO9,RNA,6so9,1,-7.15,0.0,298.0,6.5,-,Isothermal Titration Calorimetry (ITC),2020,RNA-binding protein 20,RNA

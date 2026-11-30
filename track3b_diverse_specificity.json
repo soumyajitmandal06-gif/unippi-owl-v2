@@ -1,0 +1,126 @@
+[
+  {
+    "pdb_id": "7QC5",
+    "comp_id": "AQI",
+    "uniprot": "P02766",
+    "n_prot_ch": 4,
+    "protein_desc": "Transthyretin",
+    "target_lig_glues": 0,
+    "all_glues": 0,
+    "glue_pairs": []
+  },
+  {
+    "pdb_id": "6PJL",
+    "comp_id": "OQA",
+    "uniprot": "P12497",
+    "n_prot_ch": 2,
+    "protein_desc": "Protease NL4-3",
+    "target_lig_glues": 1,
+    "all_glues": 1,
+    "glue_pairs": [
+      "B+A-A_OQA101(UIS=0.92)"
+    ]
+  },
+  {
+    "pdb_id": "5LPD",
+    "comp_id": "71U",
+    "uniprot": "P09945",
+    "n_prot_ch": 3,
+    "protein_desc": "Hirudin variant-2",
+    "target_lig_glues": 0,
+    "all_glues": 1,
+    "glue_pairs": [
+      "H+I-I_TYS526(UIS=0.69)"
+    ]
+  },
+  {
+    "pdb_id": "6UOZ",
+    "comp_id": "QF1",
+    "uniprot": "P61964",
+    "n_prot_ch": 2,
+    "protein_desc": "WD repeat domain 5",
+    "target_lig_glues": 0,
+    "all_glues": 0,
+    "glue_pairs": []
+  },
+  {
+    "pdb_id": "7ZZE",
+    "comp_id": "OVL",
+    "uniprot": "Q8Y8D7",
+    "n_prot_ch": 4,
+    "protein_desc": "NAD kinase 1",
+    "target_lig_glues": 0,
+    "all_glues": 0,
+    "glue_pairs": []
+  },
+  {
+    "pdb_id": "6D55",
+    "comp_id": "FWA",
+    "uniprot": "P01112",
+    "n_prot_ch": 3,
+    "protein_desc": "GTPase HRas",
+    "target_lig_glues": 0,
+    "all_glues": 0,
+    "glue_pairs": []
+  },
+  {
+    "pdb_id": "7OKD",
+    "comp_id": "VGW",
+    "uniprot": "P41182",
+    "n_prot_ch": 2,
+    "protein_desc": "B-cell lymphoma 6 protein",
+    "target_lig_glues": 0,
+    "all_glues": 0,
+    "glue_pairs": []
+  },
+  {
+    "pdb_id": "6PLF",
+    "comp_id": "ONV",
+    "uniprot": "O43175",
+    "n_prot_ch": 2,
+    "protein_desc": "D-3-phosphoglycerate dehydrogenase",
+    "target_lig_glues": 0,
+    "all_glues": 0,
+    "glue_pairs": []
+  },
+  {
+    "pdb_id": "6R71",
+    "comp_id": "JTW",
+    "uniprot": "O43570",
+    "n_prot_ch": 2,
+    "protein_desc": "Carbonic anhydrase 12",
+    "target_lig_glues": 0,
+    "all_glues": 0,
+    "glue_pairs": []
+  },
+  {
+    "pdb_id": "5O6X",
+    "comp_id": "9MK",
+    "uniprot": "Q9BPX1",
+    "n_prot_ch": 4,
+    "protein_desc": "17-beta-hydroxysteroid dehydrogenase 14",
+    "target_lig_glues": 0,
+    "all_glues": 0,
+    "glue_pairs": []
+  },
+  {
+    "pdb_id": "6S7H",
+    "comp_id": "KYW",
+    "uniprot": "P21589",
+    "n_prot_ch": 2,
+    "protein_desc": "5'-nucleotidase",
+    "target_lig_glues": 0,
+    "all_glues": 0,
+    "glue_pairs": []
+  },
+  {
+    "pdb_id": "7BHR",
+    "comp_id": "TQE",
+    "uniprot": "P31153",
+    "n_prot_ch": 2,
+    "protein_desc": "S-adenosylmethionine synthase isoform type",
+    "target_lig_glues": 0,
+    "all_glues": 0,
+    "glue_pairs": []
+  }
+]

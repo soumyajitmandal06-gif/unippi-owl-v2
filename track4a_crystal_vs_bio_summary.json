@@ -1,0 +1,172 @@
+{
+  "git_sha": "c226772",
+  "n_bio_dimers": 89,
+  "n_crystal_monomers": 93,
+  "n_total": 182,
+  "auroc_uis": 0.9304,
+  "auroc_uis_ci95": [
+    0.8898,
+    0.9644
+  ],
+  "auroc_old_sigma_cf": 0.9294,
+  "auroc_bsa": 0.9304,
+  "auroc_bsa_ci95": [
+    0.8903,
+    0.9644
+  ],
+  "operating_curve": {
+    "0.50": {
+      "frozen_sens": 0.9663,
+      "frozen_spec": 0.5269,
+      "frozen_bal_acc": 0.7466,
+      "old5_sens": 0.9438,
+      "old5_spec": 0.6774,
+      "old5_bal_acc": 0.8106
+    },
+    "0.55": {
+      "frozen_sens": 0.9551,
+      "frozen_spec": 0.6129,
+      "frozen_bal_acc": 0.784,
+      "old5_sens": 0.9213,
+      "old5_spec": 0.7419,
+      "old5_bal_acc": 0.8316
+    },
+    "0.60": {
+      "frozen_sens": 0.9438,
+      "frozen_spec": 0.6774,
+      "frozen_bal_acc": 0.8106,
+      "old5_sens": 0.8989,
+      "old5_spec": 0.8387,
+      "old5_bal_acc": 0.8688
+    },
+    "0.65": {
+      "frozen_sens": 0.9213,
+      "frozen_spec": 0.7742,
+      "frozen_bal_acc": 0.8478,
+      "old5_sens": 0.8764,
+      "old5_spec": 0.871,
+      "old5_bal_acc": 0.8737
+    },
+    "0.70": {
+      "frozen_sens": 0.8876,
+      "frozen_spec": 0.8495,
+      "frozen_bal_acc": 0.8686,
+      "old5_sens": 0.7978,
+      "old5_spec": 0.8925,
+      "old5_bal_acc": 0.8451
+    },
+    "0.75": {
+      "frozen_sens": 0.8315,
+      "frozen_spec": 0.871,
+      "frozen_bal_acc": 0.8512,
+      "old5_sens": 0.6966,
+      "old5_spec": 0.957,
+      "old5_bal_acc": 0.8268
+    },
+    "0.80": {
+      "frozen_sens": 0.7303,
+      "frozen_spec": 0.957,
+      "frozen_bal_acc": 0.8437,
+      "old5_sens": 0.5393,
+      "old5_spec": 0.9785,
+      "old5_bal_acc": 0.7589
+    }
+  },
+  "hard_crystal_stratification": {
+    "bsa_ge_400": {
+      "n": 87,
+      "spec_050": 0.4943,
+      "spec_070": 0.8391
+    },
+    "bsa_ge_600": {
+      "n": 78,
+      "spec_050": 0.4359,
+      "spec_070": 0.8205
+    },
+    "bsa_ge_800": {
+      "n": 64,
+      "spec_050": 0.3281,
+      "spec_070": 0.7812
+    }
+  },
+  "paired_auroc_comparisons": {
+    "UniPPI_UIS_frozen": {
+      "auroc": 0.9304,
+      "ci95": [
+        0.8896,
+        0.9636
+      ],
+      "delta_uis_minus_base": 0.0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "p_two": 1.0
+    },
+    "UniPPI_UIS_old5_cf": {
+      "auroc": 0.9294,
+      "ci95": [
+        0.888,
+        0.9627
+      ],
+      "delta_uis_minus_base": 0.001,
+      "delta_ci95": [
+        -0.0009,
+        0.0039
+      ],
+      "p_two": 0.349
+    },
+    "UniPPI_neg_dG_uni": {
+      "auroc": 0.924,
+      "ci95": [
+        0.8814,
+        0.9577
+      ],
+      "delta_uis_minus_base": 0.0064,
+      "delta_ci95": [
+        -0.0011,
+        0.0156
+      ],
+      "p_two": 0.102
+    },
+    "Baseline_BSA_A2": {
+      "auroc": 0.9304,
+      "ci95": [
+        0.8901,
+        0.9635
+      ],
+      "delta_uis_minus_base": 0.0,
+      "delta_ci95": [
+        -0.0155,
+        0.0159
+      ],
+      "p_two": 0.975
+    },
+    "Baseline_pDockQ_coord": {
+      "auroc": 0.9249,
+      "ci95": [
+        0.883,
+        0.9593
+      ],
+      "delta_uis_minus_base": 0.0055,
+      "delta_ci95": [
+        -0.0076,
+        0.0211
+      ],
+      "p_two": 0.445
+    },
+    "Baseline_n_cb8_contacts": {
+      "auroc": 0.9287,
+      "ci95": [
+        0.8881,
+        0.9619
+      ],
+      "delta_uis_minus_base": 0.0017,
+      "delta_ci95": [
+        -0.0131,
+        0.018
+      ],
+      "p_two": 0.812
+    }
+  }
+}

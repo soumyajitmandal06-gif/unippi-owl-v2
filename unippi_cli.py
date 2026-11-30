@@ -2047,7 +2047,7 @@ def analyze_interface_pair(
     _p_apr = (sum(len(r.atoms) for r in _p_res_all) / len(_p_res_all)) if _p_res_all else 9.0
     _n_apr = (sum(len(r.atoms) for r in _n_res_all) / len(_n_res_all)) if _n_res_all else 20.0
     _inc_warn = ""
-    if (_p_res_all and _p_apr < 5.0) or (_n_res_all and _n_apr < 14.0):
+    if (_p_res_all and _p_apr < 5.0) or (len(_n_res_all) >= 3 and _n_apr < 14.0):
         _w_parts = ([f"prot={_p_apr:.1f} at/res"] if _p_res_all else []) + ([f"nuc={_n_apr:.1f} at/res"] if _n_res_all else [])
         _inc_warn = f"BACKBONE_ONLY_TRACE ({', '.join(_w_parts)})"
         import sys as _sys_w
