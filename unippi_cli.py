@@ -43,7 +43,7 @@ STANDARD_AA = {
 MODIFIED_AA_MAP = {
     "SEP": "SER", "TPO": "THR", "PTR": "TYR", "MSE": "MET",
     "CSO": "CYS", "HIP": "HIS", "HID": "HIS", "HIE": "HIS",
-    "MLY": "LYS", "M3L": "LYS", "ALY": "LYS", "HYP": "PRO"
+    "MLY": "LYS", "M3L": "LYS", "ALY": "LYS", "HYP": "PRO", "TYS": "TYR", "CSD": "CYS", "CME": "CYS", "OCS": "CYS", "CAS": "CYS", "CSS": "CYS", "SEC": "CYS", "KCX": "LYS", "LLP": "LYS", "PYL": "LYS", "PCA": "GLU", "CGU": "GLU", "FME": "MET", "M3R": "ARG", "SNN": "ASN"
 }
 
 NUCLEOTIDES = {
