@@ -17,7 +17,7 @@ import argparse
 from dataclasses import dataclass, field
 from typing import List, Dict, Tuple, Optional, Set
 
-MODEL_VERSION = "UniPPI-v1.0"
+MODEL_VERSION = "UniPPI-v2.2"
 
 UIS_DECISION_THRESHOLD = 0.5000
 
@@ -43,7 +43,7 @@ STANDARD_AA = {
 MODIFIED_AA_MAP = {
     "SEP": "SER", "TPO": "THR", "PTR": "TYR", "MSE": "MET",
     "CSO": "CYS", "HIP": "HIS", "HID": "HIS", "HIE": "HIS",
-    "MLY": "LYS", "M3L": "LYS", "ALY": "LYS", "HYP": "PRO", "TYS": "TYR", "CSD": "CYS", "CME": "CYS", "OCS": "CYS", "CAS": "CYS", "CSS": "CYS", "SEC": "CYS", "KCX": "LYS", "LLP": "LYS", "PYL": "LYS", "PCA": "GLU", "CGU": "GLU", "FME": "MET", "M3R": "ARG", "SNN": "ASN"
+    "MLY": "LYS", "M3L": "LYS", "ALY": "LYS", "HYP": "PRO"
 }
 
 NUCLEOTIDES = {
@@ -933,26 +933,18 @@ def detect_pair_modality(ca_id: str, cb_id: str, res_a: List[Residue], res_b: Li
     all_t = types_a | types_b
     if "NUCLEIC" in all_t:
         nuc_res = [r for r in (res_a + res_b) if r.entity_type == "NUCLEIC"]
-        dna_names = {"DA", "DC", "DG", "DT", "T", "THY", "DI", "5CM", "BRU"}
-        has_rna = any(
+        is_rna = any(
             r.canonical_name in ("U", "URA") or any(a.name == "O2'" for a in r.atoms)
             for r in nuc_res
         )
-        has_dna = any(
-            (r.res_name in dna_names or r.canonical_name in dna_names)
-            and not any(a.name == "O2'" for a in r.atoms)
-            for r in nuc_res
-        )
-        if not has_rna and not has_dna:
-            has_dna = True
-        nuc_tag = "RNA/DNA" if (has_rna and has_dna) else ("RNA" if has_rna else "DNA")
+        nuc_tag = "RNA" if is_rna else "DNA"
         if "PROTEIN" in all_t:
             return f"PROTEIN-{nuc_tag}"
         if "LIGAND" in all_t:
             return f"{nuc_tag}-LIGAND"
         if "ION" in all_t:
             return f"{nuc_tag}-METAL"
-        return "RNA-DNA" if (has_rna and has_dna) else f"{nuc_tag}-{nuc_tag}"
+        return f"{nuc_tag}-{nuc_tag}"
     if "LIGAND" in all_t:
         if "PROTEIN" in all_t:
             return "PROTEIN-LIGAND"
@@ -1160,152 +1152,6 @@ def classify_mechanistic_pattern(
         "Below-Threshold Decoy or Disordered Hallucination (No physical binding support)"
     )
 
-
-_METAL_IDEAL_D0 = {
-    "ZN": {"S": 2.32, "N": 2.05, "O": 2.02},
-    "FE": {"S": 2.30, "N": 2.04, "O": 2.02},
-    "CU": {"S": 2.28, "N": 2.02, "O": 2.00},
-    "CO": {"S": 2.28, "N": 2.05, "O": 2.04},
-    "NI": {"S": 2.26, "N": 2.04, "O": 2.04},
-    "MG": {"O": 2.08, "N": 2.18, "S": 2.55},
-    "MN": {"O": 2.18, "N": 2.24, "S": 2.55},
-    "CA": {"O": 2.38, "N": 2.48, "S": 2.80},
-}
-_PHOS_O_NAMES = {"OP1", "OP2", "O1P", "O2P", "O1A", "O2A", "O3A", "O1B", "O2B", "O3B", "O1G", "O2G", "O3G"}
-_CAT_METALS_LOCAL = {"MG", "ZN", "MN", "CA", "FE", "CU", "CO", "NI"}
-_NUC_BASE_HB_LOCAL = {"N1", "N2", "N3", "N4", "N6", "N7", "N9", "O2", "O4", "O6"}
-
-def _metal_hsab_weight(metal_el: str, donor_res, donor_atom, lig_anionic: set) -> float:
-    el = donor_atom.element
-    an = donor_atom.name
-    cn = donor_res.canonical_name
-    is_trans = metal_el in ("ZN", "FE", "CU", "CO", "NI")
-    if is_trans:
-        if cn == "CYS" and an == "SG":
-            return 1.20
-        if cn == "HIS" and an in ("ND1", "NE2"):
-            return 1.00
-        if (cn == "ASP" and an in ("OD1", "OD2")) or (cn == "GLU" and an in ("OE1", "OE2")):
-            return 0.85
-        if an in lig_anionic or an in _PHOS_O_NAMES:
-            return 0.85
-        if el == "S":
-            return 0.90
-        if el == "N":
-            return 0.75
-        return 0.65
-    if an in _PHOS_O_NAMES or an in lig_anionic:
-        return 1.20
-    if (cn == "ASP" and an in ("OD1", "OD2")) or (cn == "GLU" and an in ("OE1", "OE2")):
-        return 1.05
-    if el == "O":
-        return 0.80
-    if el == "N":
-        return 0.55
-    return 0.30
-
-def _compute_metal_coord_quality(residues_a, residues_b, pair_weight_fn) -> float:
-    """Continuous HSAB + bond-valence + tetrahedral/octahedral angular geometry score."""
-    total_eff = 0.0
-    for ion_list, partner_list in ((residues_a, residues_b), (residues_b, residues_a)):
-        ions = [r for r in ion_list if r.entity_type == "ION" and r.atoms]
-        if not ions:
-            continue
-        for ir in ions:
-            ia = ir.atoms[0]
-            m_el = ia.element
-            if m_el not in _CAT_METALS_LOCAL:
-                continue
-            d_cut = 2.65 if m_el in ("ZN", "FE", "CU", "CO", "NI") else 2.75
-            d0_map = _METAL_IDEAL_D0.get(m_el, {"O": 2.10, "N": 2.10, "S": 2.35})
-            bonds = []
-            for pr in partner_list:
-                if math.dist(ir.centroid, pr.centroid) > 16.0:
-                    continue
-                lig_ani = get_ligand_anionic_oxygens(pr) if pr.entity_type == "LIGAND" else set()
-                wij, _ = pair_weight_fn(ir, pr)
-                for pa in pr.atoms:
-                    if pa.element not in ("O", "N", "S"):
-                        continue
-                    d = math.dist((ia.x, ia.y, ia.z), (pa.x, pa.y, pa.z))
-                    if d <= d_cut:
-                        d0 = d0_map.get(pa.element, 2.10)
-                        w_hsab = _metal_hsab_weight(m_el, pr, pa, lig_ani)
-                        f_dist = math.exp(-max(0.0, abs(d - d0) - 0.04) / 0.60)
-                        bonds.append((wij * w_hsab * f_dist, (pa.x - ia.x, pa.y - ia.y, pa.z - ia.z)))
-            if not bonds:
-                continue
-            chem_sum = sum(b[0] for b in bonds)
-            f_ang = 1.0
-            n_b = len(bonds)
-            if n_b >= 2:
-                is_oct = (m_el in ("MG", "CA", "MN")) or (n_b >= 5)
-                devs = []
-                for i in range(n_b):
-                    v1 = bonds[i][1]
-                    l1 = math.hypot(*v1)
-                    if l1 < 1e-4:
-                        continue
-                    for j in range(i + 1, n_b):
-                        v2 = bonds[j][1]
-                        l2 = math.hypot(*v2)
-                        if l2 < 1e-4:
-                            continue
-                        cos_t = max(-1.0, min(1.0, (v1[0]*v2[0] + v1[1]*v2[1] + v1[2]*v2[2]) / (l1 * l2)))
-                        ang = math.degrees(math.acos(cos_t))
-                        dev = min(abs(ang - 90.0), abs(ang - 180.0)) if is_oct else abs(ang - 109.5)
-                        devs.append(dev)
-                if devs:
-                    mean_dev = sum(devs) / len(devs)
-                    f_ang = clamp(1.0 - 0.008 * max(0.0, mean_dev - 2.0), 0.72, 1.0)
-            total_eff += chem_sum * f_ang
-    return total_eff
-
-def _detect_nucleic_duplex_units(chains: Dict[str, List]) -> List[List[str]]:
-    """Clusters base-paired dsDNA/dsRNA strands (>=4 contacts <=4.5A and >=2 base H-bonds)."""
-    nuc_ids = [cid for cid, rlist in chains.items() if rlist and rlist[0].entity_type == "NUCLEIC"]
-    if len(nuc_ids) < 2:
-        return []
-    adj = {c: set() for c in nuc_ids}
-    for i in range(len(nuc_ids)):
-        for j in range(i + 1, len(nuc_ids)):
-            c1, c2 = nuc_ids[i], nuc_ids[j]
-            pair_hits, base_hb = 0, 0
-            for ra in chains[c1]:
-                for rb in chains[c2]:
-                    if math.dist(ra.centroid, rb.centroid) > 16.0:
-                        continue
-                    touched = False
-                    for aa in ra.atoms:
-                        for ab in rb.atoms:
-                            d = math.dist((aa.x, aa.y, aa.z), (ab.x, ab.y, ab.z))
-                            if d <= 4.5:
-                                touched = True
-                                if d <= 3.5 and aa.name in _NUC_BASE_HB_LOCAL and ab.name in _NUC_BASE_HB_LOCAL:
-                                    base_hb += 1
-                    if touched:
-                        pair_hits += 1
-            if pair_hits >= 4 and base_hb >= 2:
-                adj[c1].add(c2)
-                adj[c2].add(c1)
-    units, seen = [], set()
-    for cid in nuc_ids:
-        if cid in seen or not adj[cid]:
-            continue
-        comp, q = set([cid]), [cid]
-        seen.add(cid)
-        while q:
-            cur = q.pop()
-            for nb in sorted(adj[cur]):
-                if nb not in seen:
-                    seen.add(nb)
-                    comp.add(nb)
-                    q.append(nb)
-        if len(comp) >= 2:
-            units.append([c for c in nuc_ids if c in comp])
-    return units
-
-
 def analyze_interface_pair(
     chain_a_id: str,
     chain_b_id: str,
@@ -1352,14 +1198,14 @@ def analyze_interface_pair(
         b = 76.75 if (mode == "MODE_B_PRED_COORD" and res.entity_type in ("LIGAND", "ION") and res.mean_bfactor <= 0.01) else res.mean_bfactor
         if mode in ("MODE_A_PRED_FULL", "MODE_B_PRED_COORD"):
             return clamp(b, 0.0, 100.0)
-        b_ref = max(b_min_chain.get(res.chain_id, 10.0) + 20.0, 60.0)
-        return clamp(100.0 * math.exp(-max(0.0, b - b_ref) / 250.0), 70.0, 100.0)
+        b_ref = max(b_min_chain.get(res.chain_id, 10.0) + 20.0, 45.0)
+        return clamp(100.0 * math.exp(-max(0.0, b - b_ref) / 100.0), 15.0, 100.0)
 
     def residue_plateau_conf(res: Residue) -> float:
         if mode in ("MODE_A_PRED_FULL", "MODE_B_PRED_COORD"):
             return 0.85 if (mode == "MODE_B_PRED_COORD" and res.entity_type in ("LIGAND", "ION") and res.mean_bfactor <= 0.01) else clamp((res.mean_bfactor - 30.0) / 55.0, 0.02, 1.0)
         b_ref = max(b_min_chain.get(res.chain_id, 10.0) + 20.0, 45.0)
-        return 1.0
+        return clamp(math.exp(-max(0.0, res.mean_bfactor - b_ref) / 100.0), 0.15, 1.0)
 
     pae_mat = conf_data.get("res_pae_matrix", None)
 
@@ -1377,10 +1223,10 @@ def analyze_interface_pair(
 
     modality = detect_pair_modality(chain_a_id, chain_b_id, residues_a, residues_b)
     is_intra_domain = (modality == "INTRA-DOMAIN (MONOMER)")
-    is_nucleic_pair = modality in ("PROTEIN-RNA", "PROTEIN-DNA", "PROTEIN-RNA/DNA", "RNA-RNA", "DNA-DNA", "RNA-DNA")
+    is_nucleic_pair = modality in ("PROTEIN-RNA", "PROTEIN-DNA", "RNA-RNA", "DNA-DNA", "RNA-DNA")
     is_duplex_pair = modality in ("RNA-RNA", "DNA-DNA", "RNA-DNA")
-    is_ligand_pair = modality in ("PROTEIN-LIGAND", "RNA-LIGAND", "DNA-LIGAND", "RNA/DNA-LIGAND", "TERNARY-GLUE", "LIGAND-LIGAND")
-    is_metal_pair = modality in ("PROTEIN-METAL", "RNA-METAL", "DNA-METAL", "RNA/DNA-METAL", "LIGAND-METAL", "METAL-BRIDGE")
+    is_ligand_pair = modality in ("PROTEIN-LIGAND", "RNA-LIGAND", "DNA-LIGAND", "TERNARY-GLUE", "LIGAND-LIGAND")
+    is_metal_pair = modality in ("PROTEIN-METAL", "RNA-METAL", "DNA-METAL", "LIGAND-METAL", "METAL-BRIDGE")
     is_non_ppi = is_nucleic_pair or is_ligand_pair or is_metal_pair
 
     n_sb, n_hb, n_hp, n_pi, n_ss, n_cov, n_clash, n_cb8 = 0, 0, 0, 0, 0, 0, 0, 0
@@ -1657,8 +1503,6 @@ def analyze_interface_pair(
 
     intf_any_a = heavy55_intf_a | cb8_intf_a
     intf_any_b = heavy55_intf_b | cb8_intf_b
-    if not heavy55_intf_a and not heavy55_intf_b and not force_report_if_empty:
-        return None
     if len(intf_any_a) == 0 and len(intf_any_b) == 0:
         if not force_report_if_empty:
             return None
@@ -1791,7 +1635,7 @@ def analyze_interface_pair(
         + 0.19577 * prodigy_ic["POLAR_POLAR"]
         - 0.22671 * prodigy_ic["POLAR_APOLAR"]
         + 0.18681 * pct_nis_apolar
-        + 0.13810 * pct_nis_charged
+        + 0.38100 * pct_nis_charged
         - 15.9433
     )
 
@@ -1826,7 +1670,7 @@ def analyze_interface_pair(
             + 0.10 * w_hp
             + 0.0025 * w_bsa
         )
-        e_eff = 16.5 * math.tanh((0.72 * e_raw) / 16.5)
+        e_eff = 16.5 * math.tanh(e_raw / 16.5)
         dg_phys = dg_cratic - e_eff + 1.50 * w_clash
     elif is_ligand_pair:
         e_raw = (
@@ -1844,8 +1688,7 @@ def analyze_interface_pair(
         ion_res = [r for r in (residues_a + residues_b) if r.entity_type == "ION"]
         is_trans_met = any(r.canonical_name in ("ZN", "FE", "CU", "CO", "NI") for r in ion_res)
         k_coord = 2.60 if is_trans_met else 2.15
-        w_met_chem = _compute_metal_coord_quality(residues_a, residues_b, pair_weight)
-        eff_w_met = w_met_chem + (0.50 * min(w_metal_outer, 4.0) if (n_metal_coord > 0 or n_metal_outer >= 2) else 0.0)
+        eff_w_met = w_metal_coord + (0.50 * min(w_metal_outer, 4.0) if (n_metal_coord > 0 or n_metal_outer >= 2) else 0.0)
         if eff_w_met <= 0.0:
             dg_phys = dg_cratic + 1.50 * w_clash
         else:
@@ -2005,7 +1848,7 @@ def analyze_interface_pair(
     if iptm_val is None:
         iptm_val = pdockq_norm
 
-    sigma_aff = clamp((-dg_uni - 3.0) / 10.0, 0.0, 1.0)
+    sigma_aff = clamp((-dg_uni - 5.0) / 8.5, 0.0, 1.0)
     mode_b_factor = 0.85 if mode == "MODE_B_PRED_COORD" else 1.0
 
     pocket_quality = 0.0
@@ -2016,8 +1859,8 @@ def analyze_interface_pair(
         else:
             raw_uis = mode_b_factor * (0.55 * pocket_quality + 0.45 * sigma_aff)
     elif is_metal_pair:
-        _eff_q_met = eff_w_met
-        pocket_quality = mean_w_intf * clamp(_eff_q_met / (4.8 if is_trans_met else 3.6), 0.0, 1.0) if _eff_q_met > 0.0 else 0.0
+        _eff_q_met = w_metal_coord + (0.50 * min(w_metal_outer, 4.0) if (n_metal_coord > 0 or n_metal_outer >= 2) else 0.0)
+        pocket_quality = mean_w_intf * clamp(_eff_q_met / 3.0, 0.0, 1.0) if _eff_q_met > 0.0 else 0.0
         raw_uis = mode_b_factor * (0.55 * pocket_quality + 0.45 * sigma_aff)
     elif mode == "MODE_A_PRED_FULL":
         raw_uis = 0.25 * float(iptm_val) + 0.30 * lis_score + 0.25 * pdockq_norm + 0.20 * sigma_aff
@@ -2050,18 +1893,7 @@ def analyze_interface_pair(
         nums = [int(m.group(1)) for k in keys for m in [re.search(r"(\d+)$", k)] if m]
         return f"{min(nums)}-{max(nums)}" if nums else "None"
 
-    _p_res_all = [r for r in (list(residues_a) + list(residues_b)) if getattr(r, "entity_type", "") == "PROTEIN"]
-    _n_res_all = [r for r in (list(residues_a) + list(residues_b)) if getattr(r, "entity_type", "") == "NUCLEIC"]
-    _p_apr = (sum(len(r.atoms) for r in _p_res_all) / len(_p_res_all)) if _p_res_all else 9.0
-    _n_apr = (sum(len(r.atoms) for r in _n_res_all) / len(_n_res_all)) if _n_res_all else 20.0
-    _inc_warn = ""
-    if (_p_res_all and _p_apr < 5.0) or (len(_n_res_all) >= 3 and _n_apr < 14.0):
-        _w_parts = ([f"prot={_p_apr:.1f} at/res"] if _p_res_all else []) + ([f"nuc={_n_apr:.1f} at/res"] if _n_res_all else [])
-        _inc_warn = f"BACKBONE_ONLY_TRACE ({', '.join(_w_parts)})"
-        import sys as _sys_w
-        print(f"[WARN] {"complex"} ({f"{chain_a_id}-{chain_b_id}"}): {_inc_warn} — side-chain/base atoms missing; dG unreliable.", file=_sys_w.stderr)
     return {
-        "incomplete_atoms_warning": _inc_warn,
         "chain_pair": f"{chain_a_id}-{chain_b_id}",
         "modality": modality,
         "len_a": len(residues_a),
@@ -2362,8 +2194,7 @@ def process_structure_file(
     cutoff_a: float = 5.5,
     proline_penalty: float = 0.0,
     custom_mutations: Optional[List[str]] = None,
-    split_chain: Optional[str] = None,
-    partner_groups: Optional[str] = None
+    split_chain: Optional[str] = None
 ) -> List[Dict]:
     ext = os.path.splitext(filepath)[1].lower()
     if ext in (".cif", ".mmcif"):
@@ -2374,72 +2205,41 @@ def process_structure_file(
     if not atoms:
         return []
 
-    ordered_residues, chains = build_residues(atoms, auto_split_monomer=(not bool(split_chain)))
+    ordered_residues, chains = build_residues(atoms)
     if split_chain:
-        import sys as _sys_sc
         try:
-            if ":" not in split_chain:
-                print(f"[WARN] --split-chain '{split_chain}' invalid (expected e.g. A:1-236,237-406 or A:236); using unsplit chains.", file=_sys_sc.stderr)
-            else:
-                sc_cid, sc_spec = split_chain.split(":", 1)
-                sc_cid, sc_spec = sc_cid.strip(), sc_spec.strip()
-                if sc_cid not in chains:
-                    print(f"[WARN] --split-chain chain '{sc_cid}' not found (available: {list(chains.keys())}); using unsplit chains.", file=_sys_sc.stderr)
+            sc_cid, sc_spec = split_chain.split(":", 1)
+            sc_cid = sc_cid.strip()
+            if sc_cid in chains:
+                src_list = chains[sc_cid]
+                d1, d2 = [], []
+                if "," in sc_spec:
+                    p1, p2 = sc_spec.split(",", 1)
+                    lo1, hi1 = (int(x) for x in p1.split("-"))
+                    lo2, hi2 = (int(x) for x in p2.split("-"))
+                    for r in src_list:
+                        if lo1 <= r.res_seq <= hi1:
+                            d1.append(r)
+                        elif lo2 <= r.res_seq <= hi2:
+                            d2.append(r)
                 else:
-                    src_list = chains[sc_cid]
-                    d1, d2 = [], []
-                    valid_spec = True
-                    if "," in sc_spec:
-                        parts = [p.strip() for p in sc_spec.split(",")]
-                        if len(parts) != 2 or "-" not in parts[0] or "-" not in parts[1]:
-                            valid_spec = False
-                            print(f"[WARN] --split-chain '{split_chain}' malformed two-range syntax (expected A:lo1-hi1,lo2-hi2); using unsplit chains.", file=_sys_sc.stderr)
-                        else:
-                            m1 = re.fullmatch(r"(-?\d+)\s*-\s*(-?\d+)", parts[0])
-                            m2 = re.fullmatch(r"(-?\d+)\s*-\s*(-?\d+)", parts[1])
-                            if not m1 or not m2:
-                                valid_spec = False
-                                print(f"[WARN] --split-chain '{split_chain}' contains non-numeric residue bounds; using unsplit chains.", file=_sys_sc.stderr)
-                            else:
-                                lo1, hi1 = int(m1.group(1)), int(m1.group(2))
-                                lo2, hi2 = int(m2.group(1)), int(m2.group(2))
-                                if lo1 > hi1 or lo2 > hi2:
-                                    valid_spec = False
-                                    print(f"[WARN] --split-chain '{split_chain}' has reversed range (start > end); using unsplit chains.", file=_sys_sc.stderr)
-                                elif max(lo1, lo2) <= min(hi1, hi2):
-                                    valid_spec = False
-                                    print(f"[WARN] --split-chain '{split_chain}' has overlapping ranges ({lo1}-{hi1} vs {lo2}-{hi2}); using unsplit chains.", file=_sys_sc.stderr)
-                                else:
-                                    for r in src_list:
-                                        if lo1 <= r.res_seq <= hi1:
-                                            d1.append(r)
-                                        elif lo2 <= r.res_seq <= hi2:
-                                            d2.append(r)
-                    else:
-                        if not re.fullmatch(r"-?\d+", sc_spec):
-                            valid_spec = False
-                            print(f"[WARN] --split-chain '{split_chain}' invalid cut residue (expected integer or lo1-hi1,lo2-hi2); using unsplit chains.", file=_sys_sc.stderr)
-                        else:
-                            cut_res = int(sc_spec)
-                            for r in src_list:
-                                (d1 if r.res_seq <= cut_res else d2).append(r)
-                    if valid_spec:
-                        if d1 and d2:
-                            c1, c2 = f"{sc_cid}_D1", f"{sc_cid}_D2"
-                            for r in d1:
-                                _set_residue_chain(r, c1)
-                            for r in d2:
-                                _set_residue_chain(r, c2)
-                            del chains[sc_cid]
-                            chains[c1] = d1
-                            chains[c2] = d2
-                            kept_ids = {id(r) for cl in chains.values() for r in cl}
-                            ordered_residues = [r for r in ordered_residues if id(r) in kept_ids]
-                        else:
-                            r_lo, r_hi = src_list[0].res_seq, src_list[-1].res_seq
-                            print(f"[WARN] --split-chain '{split_chain}' produced an empty domain on chain {sc_cid} (residue span {r_lo}-{r_hi}); using unsplit chains.", file=_sys_sc.stderr)
+                    cut_res = int(sc_spec.strip())
+                    for r in src_list:
+                        (d1 if r.res_seq <= cut_res else d2).append(r)
+                if d1 and d2:
+                    c1, c2 = f"{sc_cid}_D1", f"{sc_cid}_D2"
+                    for r in d1:
+                        _set_residue_chain(r, c1)
+                    for r in d2:
+                        _set_residue_chain(r, c2)
+                    del chains[sc_cid]
+                    chains[c1] = d1
+                    chains[c2] = d2
+                    kept_ids = {id(r) for cl in chains.values() for r in cl}
+                    ordered_residues = [r for r in ordered_residues if id(r) in kept_ids]
         except Exception as _e:
-            print(f"[WARN] Could not parse --split-chain '{split_chain}': {_e}", file=_sys_sc.stderr)
+            print(f"[WARN] Could not parse --split-chain '{split_chain}': {_e}")
+
     if len(chains) < 2:
         return []
 
@@ -2464,46 +2264,9 @@ def process_structure_file(
     is_binary_complex = (len(chain_ids) == 2)
     results: List[Dict] = []
 
-    if partner_groups and ":" in partner_groups:
-        g1_raw, g2_raw = partner_groups.split(":", 1)
-        g1_ids = [c.strip() for c in g1_raw.split("+") if c.strip() and c.strip() in chains]
-        g2_ids = [c.strip() for c in g2_raw.split("+") if c.strip() and c.strip() in chains]
-        if g1_ids and g2_ids and not (set(g1_ids) & set(g2_ids)):
-            comp_id_1 = "+".join(g1_ids)
-            comp_id_2 = "+".join(g2_ids)
-            res_1 = [r for c in g1_ids for r in chains[c]]
-            res_2 = [r for c in g2_ids for r in chains[c]]
-            sasa_f1 = sasa_free_by_chain[g1_ids[0]] if len(g1_ids) == 1 else compute_residue_sasa(res_1)
-            sasa_f2 = sasa_free_by_chain[g2_ids[0]] if len(g2_ids) == 1 else compute_residue_sasa(res_2)
-            sasa_grp = compute_residue_sasa(res_1 + res_2)
-            grp_pair = analyze_interface_pair(
-                comp_id_1, comp_id_2, res_1, res_2, res_to_global_idx,
-                mode, conf_data, sasa_grp, sasa_f1, sasa_f2,
-                chain_remap=chain_remap,
-                temp_k=temp_k, lambda_pae=lambda_pae, ionic_mM=ionic_mM, ph_val=ph_val,
-                cutoff_a=cutoff_a, proline_penalty=proline_penalty,
-                force_report_if_empty=True,
-                custom_mutations=custom_mutations
-            )
-            if grp_pair:
-                grp_pair["complex_id"] = stem
-                grp_pair["source_file"] = os.path.basename(filepath)
-                results.append(grp_pair)
-            return results
-        else:
-            import sys as _sys_pg
-            print(f"[WARN] --partner-groups '{partner_groups}' did not match disjoint chains in {stem} (available: {chain_ids}); running standard pairs.", file=_sys_pg.stderr)
-
-    duplex_units = _detect_nucleic_duplex_units(chains) if len(chain_ids) >= 3 else []
-    duplex_member_set = {c for u in duplex_units for c in u}
-
     for i in range(len(chain_ids)):
         for j in range(i + 1, len(chain_ids)):
             ca, cb = chain_ids[i], chain_ids[j]
-            ta = chains[ca][0].entity_type if chains[ca] else ""
-            tb = chains[cb][0].entity_type if chains[cb] else ""
-            if (ca in duplex_member_set and tb in ("PROTEIN", "LIGAND")) or (cb in duplex_member_set and ta in ("PROTEIN", "LIGAND")):
-                continue
             if not is_binary_complex:
                 has_prox = any(
                     math.dist(ra.centroid, rb.centroid) <= 16.0
@@ -2529,35 +2292,6 @@ def process_structure_file(
                 res_pair["complex_id"] = stem
                 res_pair["source_file"] = os.path.basename(filepath)
                 results.append(res_pair)
-
-    if duplex_units:
-        for d_unit in duplex_units:
-            comp_id_d = "+".join(d_unit)
-            res_d = [r for c in d_unit for r in chains[c]]
-            sasa_d_free = compute_residue_sasa(res_d)
-            for pc in chain_ids:
-                if pc in d_unit or not chains[pc]:
-                    continue
-                if chains[pc][0].entity_type not in ("PROTEIN", "LIGAND"):
-                    continue
-                has_prox = any(math.dist(ra.centroid, rb.centroid) <= 16.0 for ra in chains[pc] for rb in res_d)
-                if not has_prox:
-                    continue
-                sasa_d_comp = compute_residue_sasa(chains[pc] + res_d)
-                d_pair = analyze_interface_pair(
-                    pc, comp_id_d, chains[pc], res_d, res_to_global_idx,
-                    mode, conf_data, sasa_d_comp,
-                    sasa_free_by_chain[pc], sasa_d_free,
-                    chain_remap=chain_remap,
-                    temp_k=temp_k, lambda_pae=lambda_pae, ionic_mM=ionic_mM, ph_val=ph_val,
-                    cutoff_a=cutoff_a, proline_penalty=proline_penalty,
-                    force_report_if_empty=False,
-                    custom_mutations=custom_mutations
-                )
-                if d_pair:
-                    d_pair["complex_id"] = stem
-                    d_pair["source_file"] = os.path.basename(filepath)
-                    results.append(d_pair)
 
     if len(chain_ids) >= 3:
         for lc in chain_ids:
@@ -2625,7 +2359,7 @@ def _welch_t_pval_py(a: List[float], b: List[float]) -> Optional[float]:
     v2 = sum((x - m2) ** 2 for x in b) / (n2 - 1)
     se2 = v1 / n1 + v2 / n2
     if se2 < 1e-12:
-        return 1.0 if abs(m1 - m2) < 1e-9 else min(1.0, 2.0 / math.comb(n1 + n2, n1))
+        return 1.0 if abs(m1 - m2) < 1e-9 else 1e-9
     t_val = (m2 - m1) / math.sqrt(se2)
     df = (se2 * se2) / (((v1 / n1) ** 2) / (n1 - 1) + ((v2 / n2) ** 2) / (n2 - 1))
     x = df / (df + t_val * t_val)
@@ -2665,7 +2399,7 @@ def _hedges_g_py(a: List[float], b: List[float]) -> Optional[float]:
     df = n1 + n2 - 2
     sp = math.sqrt(max(0.0, ((n1 - 1) * v1 + (n2 - 1) * v2) / df))
     if sp < 1e-12:
-        return 0.0 if abs(m2 - m1) < 1e-9 else None
+        return 0.0 if abs(m2 - m1) < 1e-9 else (math.inf if m2 > m1 else -math.inf)
     j_corr = 1.0 - (3.0 / (4.0 * df - 1.0))
     return j_corr * (m2 - m1) / sp
 
@@ -2694,7 +2428,7 @@ def run_cli_ensemble_diff(recs_a: List[Dict], recs_b: List[Dict], out_dir: str, 
     g_uis = _hedges_g_py(uis_a, uis_b)
     print(f"\n{'='*96}")
     print(f"[ENSEMBLE DIFF: Condition A (N={len(sub_a)}) vs Condition B (N={len(sub_b)})]")
-    _fmt_g = lambda g: "N/A" if g is None else (f"{g:+.2f}" if math.isfinite(g) else ("N/A (0 SD)" if g > 0 else "N/A (0 SD)"))
+    _fmt_g = lambda g: "N/A" if g is None else (f"{g:+.2f}" if math.isfinite(g) else ("+inf (0 SD)" if g > 0 else "-inf (0 SD)"))
     print(f"  dUIS = {duis:+.3f} | Hedges' g = {_fmt_g(g_uis)} | Welch p = {f'{p_uis:.4g}' if p_uis is not None else 'N/A'}")
     print(f"  ddG  = {ddg:+.2f} kcal/mol | Kd Fold-Change = {kd_fold:.2g}x | Hedges' g = {_fmt_g(g_dg)} | Welch p = {f'{p_dg:.4g}' if p_dg is not None else 'N/A'}")
     print("  [Statistical Note] Multi-seed ensembles are recommended for formal inferential p-values; single-seed diffusion samples measure sampling consistency.")
@@ -2786,16 +2520,15 @@ def main():
         description="UniPPI-OWL CLI v2.2: Universal Multi-Modal Structure-to-Affinity & Interface Auditing Engine"
     )
     parser.add_argument("-i", "--input", type=str, help="Input directory, .zip archive, or single .cif/.pdb file")
-    parser.add_argument("-o", "--output", "--out", type=str, default="./unippi_results", help="Output directory")
+    parser.add_argument("-o", "--output", type=str, default="./unippi_results", help="Output directory")
     parser.add_argument("--cutoff", type=float, default=5.5, help="Heavy-atom contact cutoff in A (default: 5.5 A)")
     parser.add_argument("--temp", type=float, default=298.15, help="Temperature in Kelvin (default: 298.15 K)")
     parser.add_argument("--lambda-pae", type=float, default=8.0, help="PAE exponential decay constant (default: 8.0 A)")
-    parser.add_argument("--ionic-strength", "--salt", type=float, default=150.0, help="Ionic strength in mM NaCl (default: 150.0 mM)")
+    parser.add_argument("--ionic-strength", type=float, default=150.0, help="Ionic strength in mM NaCl (default: 150.0 mM)")
     parser.add_argument("--ph", type=float, default=7.2, help="Solution pH (default: 7.2)")
     parser.add_argument("--proline-penalty", type=float, default=0.0, help="Optional kcal/mol penalty per strained helical Proline (default: 0.0, diagnostic warning only)")
     parser.add_argument("--mutate", type=str, default="", help="Comma-separated custom mutations (e.g. A:LEU5PRO,A:GLU1LYS)")
     parser.add_argument("--split-chain", type=str, default=None, help="Split one chain into 2 domains (e.g. A:1-236,237-406 or A:236)")
-    parser.add_argument("--partner-groups", "--group", type=str, default=None, help="Score custom multi-chain partner groups (e.g. H+L:A or A+B:C+D)")
     parser.add_argument("--diff-b", type=str, default=None, help="Second structure/.zip/folder (Condition B) for Welch t-test, Hedges' g & Contact Rewiring diff")
     parser.add_argument("--generate-demo", type=str, metavar="DEMO_DIR", help="Generate 6-complex benchmark demo suite")
     args = parser.parse_args()
@@ -2822,8 +2555,7 @@ def main():
                 temp_k=args.temp, lambda_pae=args.lambda_pae,
                 ionic_mM=args.ionic_strength, ph_val=args.ph,
                 cutoff_a=args.cutoff, proline_penalty=args.proline_penalty,
-                custom_mutations=custom_mut_list, split_chain=args.split_chain,
-                partner_groups=args.partner_groups
+                custom_mutations=custom_mut_list, split_chain=args.split_chain
             )
             all_records.extend(recs)
     finally:
@@ -2843,7 +2575,7 @@ def main():
         "disulfides", "steric_clashes", "helical_prolines", "proline_warning", "f_apolar",
         "elec_density_1000A2", "mean_w_intf", "lig_burial_pct", "pocket_quality",
         "rna_specificity_idx", "ternary_partners", "cooperativity_balance",
-        "top_hotspot", "top_hotspot_score", "incomplete_atoms_warning"
+        "top_hotspot", "top_hotspot_score"
     ]
     csv_path = os.path.join(args.output, "master_interaction_ranking.csv")
     with open(csv_path, "w", encoding="utf-8") as f:
