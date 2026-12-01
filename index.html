@@ -1160,6 +1160,75 @@
     </div><!-- /tabPanelAuditor -->
 
     <div id="tabPanelStudio" style="display:none; flex-direction:column; gap:20px;">
+      <section class="card" id="evidenceHubCard" style="border-top:3px solid var(--primary);">
+        <div class="card-head">
+          <div>
+            <div class="section-kicker">Live Public-API Evidence &amp; Structure Hub (Zero-GPU Client-Side Triage)</div>
+            <h2>Check Any Two Molecules (Proteins, Drugs / SMILES, or DNA / RNA)</h2>
+            <p style="color:var(--text-muted); font-size:13.5px;">
+              Enter any two molecule names, UniProt IDs, raw sequences, or SMILES. UniPPI-OWL queries <strong>6 CORS-verified public databases</strong> in parallel
+              (<strong>UniProt</strong>, <strong>RCSB PDB</strong>, <strong>STRING Physical</strong>, <strong>PubChem</strong>, <strong>ChEMBL</strong>, and <strong>AlphaFold DB</strong>)
+              to check for existing 3D co-structures (<strong>1-Click Audit in Tab 1</strong>), experimental binding / compartment evidence, and 3D monomer folding readiness —
+              <em>strictly orthogonal to Tab 1's frozen <code>UniPPI-v1.0</code> 3D atomic physics</em>.
+            </p>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px; align-items:center;">
+          <span style="font-size:11.5px; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Try Live Examples:</span>
+          <button class="btn btn-secondary btn-sm" type="button" onclick="evLoadPreset('cfl2_lyz')">Cofilin-2 + Lysozyme (Negative PPI)</button>
+          <button class="btn btn-secondary btn-sm" type="button" onclick="evLoadPreset('mdm2_p53')">MDM2 + p53 (Positive SLiM PPI)</button>
+          <button class="btn btn-secondary btn-sm" type="button" onclick="evLoadPreset('ca2_azm')">CA2 + Acetazolamide (Protein + Drug)</button>
+          <button class="btn btn-secondary btn-sm" type="button" onclick="evLoadPreset('azm_mzm')">Acetazolamide + Methazolamide (Drug + Drug)</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-bottom:12px;">
+          <div style="background:var(--bg-soft); border:1px solid var(--border); border-radius:8px; padding:11px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
+              <strong style="font-size:12.5px; color:var(--primary);">Molecule A</strong>
+              <select id="evMolAType" style="font-size:11.5px; padding:3px 7px; border:1px solid var(--border-strong); border-radius:5px; background:#fff;">
+                <option value="auto">Auto-detect</option>
+                <option value="protein">Protein (Name / UniProt / Seq)</option>
+                <option value="ligand">Small Molecule (Name / SMILES)</option>
+                <option value="nucleic">DNA / RNA Sequence</option>
+              </select>
+            </div>
+            <input type="text" id="evMolAInput" placeholder="e.g. Cofilin-2, Q9Y281, MDM2, CA2, or raw sequence..." style="width:100%; padding:8px 10px; border:1px solid var(--border-strong); border-radius:6px; font-size:13px; background:#fff;">
+          </div>
+
+          <div style="background:var(--bg-soft); border:1px solid var(--border); border-radius:8px; padding:11px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
+              <strong style="font-size:12.5px; color:var(--primary);">Molecule B</strong>
+              <select id="evMolBType" style="font-size:11.5px; padding:3px 7px; border:1px solid var(--border-strong); border-radius:5px; background:#fff;">
+                <option value="auto">Auto-detect</option>
+                <option value="protein">Protein (Name / UniProt / Seq)</option>
+                <option value="ligand">Small Molecule (Name / SMILES)</option>
+                <option value="nucleic">DNA / RNA Sequence</option>
+              </select>
+            </div>
+            <input type="text" id="evMolBInput" placeholder="e.g. Lysozyme, P61626, p53, Acetazolamide, SMILES..." style="width:100%; padding:8px 10px; border:1px solid var(--border-strong); border-radius:6px; font-size:13px; background:#fff;">
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px;">
+          <button id="btnRunEvidenceHub" class="btn btn-primary" type="button" onclick="runEvidenceHubLookup()">Check Interaction Evidence &amp; Structures</button>
+          <label style="font-size:12px; color:var(--text-muted); display:flex; align-items:center; gap:6px;">
+            Species (for protein names):
+            <select id="evSpeciesSelect" style="font-size:12px; padding:5px 8px; border:1px solid var(--border-strong); border-radius:5px; background:#fff;">
+              <option value="9606">Human (Homo sapiens, 9606)</option>
+              <option value="10090">Mouse (Mus musculus, 10090)</option>
+              <option value="83333">E. coli K-12 (83333)</option>
+              <option value="559292">Yeast (S. cerevisiae, 559292)</option>
+              <option value="all">Any Reviewed Organism</option>
+            </select>
+          </label>
+          <button id="btnEvSendToStudio" class="btn btn-secondary btn-sm" type="button" style="display:none;" onclick="evSendToStudioCoFold()">Send Resolved Pair &rarr; Co-Fold Studio Below</button>
+        </div>
+
+        <div id="evHubStatus" style="display:none; font-size:12.5px; font-weight:600; color:var(--primary); padding:8px 12px; background:var(--primary-soft); border-radius:6px; margin-bottom:12px;"></div>
+        <div id="evHubOutput" style="display:none; flex-direction:column; gap:12px;"></div>
+      </section>
+
       <section class="card">
         <div class="card-head">
           <div>
@@ -6367,6 +6436,640 @@
       renderExtraStudioComponents();
       updateParamSummaryLabel(false);
     });
+
+  
+    // =========================================================================
+    // LIVE MULTI-MODAL PUBLIC-API EVIDENCE & STRUCTURE HUB (v2.1-evidence-hub)
+    // Strictly orthogonal to frozen UniPPI-v1.0 3D atomic physics in Tab 1.
+    // =========================================================================
+    let EV_LAST_STATE = null;
+
+    function evEscapeHtml(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+    }
+
+    async function evFetchJson(url, opts = {}) {
+      const { postBody = null, timeoutMs = 16000, retries = 3, rawText = false } = opts;
+      let lastErr = "Network error";
+      for (let attempt = 0; attempt < retries; attempt++) {
+        const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+        try {
+          const fetchOpts = { method: postBody ? "POST" : "GET", headers: {} };
+          if (ctrl) fetchOpts.signal = ctrl.signal;
+          if (postBody) {
+            fetchOpts.headers["Content-Type"] = "application/json";
+            fetchOpts.body = JSON.stringify(postBody);
+          }
+          const resp = await fetch(url, fetchOpts);
+          if (timer) clearTimeout(timer);
+          if (resp.status === 204) return { ok: true, status: 204, data: null, err: "" };
+          if (resp.status === 404) return { ok: false, status: 404, data: null, err: "Not found" };
+          if ([429, 500, 502, 503, 504].includes(resp.status) && attempt < retries - 1) {
+            await new Promise(r => setTimeout(r, Math.min(8000, 1200 * (2 ** attempt))));
+            lastErr = `HTTP ${resp.status}`;
+            continue;
+          }
+          const txt = await resp.text();
+          if (!resp.ok) return { ok: false, status: resp.status, data: null, err: `HTTP ${resp.status}: ${txt.slice(0, 160)}` };
+          if (rawText) return { ok: true, status: resp.status, data: txt, err: "" };
+          return { ok: true, status: resp.status, data: txt.trim() ? JSON.parse(txt) : null, err: "" };
+        } catch (err) {
+          if (timer) clearTimeout(timer);
+          lastErr = (err && err.name === "AbortError") ? `Timeout (${Math.round(timeoutMs / 1000)}s)` : String(err && err.message || err);
+          if (attempt < retries - 1) {
+            await new Promise(r => setTimeout(r, Math.min(8000, 1200 * (2 ** attempt))));
+            continue;
+          }
+        }
+      }
+      return { ok: false, status: 0, data: null, err: lastErr };
+    }
+
+    function evClassifyInput(rawInput, explicitType = "auto") {
+      let s = String(rawInput || "").trim();
+      if (s.startsWith(">")) s = s.split(/\r?\n/).slice(1).join("").trim();
+      const compact = s.replace(/\s+/g, "");
+      const uniprotRe = /^(?:[OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})(?:-\d+)?$/i;
+      const isNucSeq = compact.length >= 8 && /^[ACGTU]+$/i.test(compact);
+      const isProtSeq = compact.length >= 25 && /^[ACDEFGHIKLMNPQRSTVWY]+$/i.test(compact) && !/\s/.test(s.replace(/\r?\n/g, ""));
+      const looksSmiles = !/\s/.test(s) && s.length >= 3 && (/[=#@\[\]()\\/]/.test(s) || /^[BCNOPSFIClBr0-9cnops()=\-#@+\[\]\\/]+$/.test(s) && /[0-9]/.test(s) && /[CcNnOoSs]/.test(s) && !/^[A-Za-z]+-\d+$/.test(s) && !uniprotRe.test(s));
+
+      if (explicitType === "nucleic") return { kind: "nucleic", clean: compact.toUpperCase(), raw: s };
+      if (explicitType === "ligand") return { kind: looksSmiles ? "ligand_smiles" : "ligand_name", clean: s, raw: s };
+      if (explicitType === "protein") {
+        if (uniprotRe.test(compact)) return { kind: "protein_acc", clean: compact.toUpperCase(), raw: s };
+        if (isProtSeq) return { kind: "protein_seq", clean: compact.toUpperCase(), raw: s };
+        return { kind: "protein_name", clean: s, raw: s };
+      }
+      if (uniprotRe.test(compact)) return { kind: "protein_acc", clean: compact.toUpperCase(), raw: s };
+      if (isNucSeq) return { kind: "nucleic", clean: compact.toUpperCase(), raw: s };
+      if (isProtSeq) return { kind: "protein_seq", clean: compact.toUpperCase(), raw: s };
+      if (looksSmiles) return { kind: "ligand_smiles", clean: s, raw: s };
+      return { kind: "ambiguous_name", clean: s, raw: s };
+    }
+
+    function evParseUniprotEntry(entry) {
+      if (!entry || !entry.primaryAccession) return null;
+      const locs = [];
+      for (const c of (entry.comments || [])) {
+        if (c.commentType === "SUBCELLULAR LOCATION") {
+          for (const sl of (c.subcellularLocations || [])) {
+            const v = sl && sl.location && sl.location.value;
+            if (v && !locs.includes(v)) locs.push(v);
+          }
+        }
+      }
+      const gene = (entry.genes && entry.genes[0] && entry.genes[0].geneName && entry.genes[0].geneName.value) || entry.primaryAccession;
+      const synGenes = [];
+      for (const g of (entry.genes || [])) {
+        if (g.geneName && g.geneName.value) synGenes.push(g.geneName.value.toLowerCase());
+        for (const syn of (g.synonyms || [])) if (syn.value) synGenes.push(syn.value.toLowerCase());
+      }
+      const fullName = (entry.proteinDescription && entry.proteinDescription.recommendedName && entry.proteinDescription.recommendedName.fullName && entry.proteinDescription.recommendedName.fullName.value) || gene;
+      const altNames = [];
+      for (const a of ((entry.proteinDescription && entry.proteinDescription.alternativeNames) || [])) {
+        if (a.fullName && a.fullName.value) altNames.push(a.fullName.value.toLowerCase());
+      }
+      const seq = (entry.sequence && entry.sequence.value) || "";
+      const taxonId = (entry.organism && entry.organism.taxonId) || 9606;
+      const organism = (entry.organism && entry.organism.scientificName) || "";
+      const kws = (entry.keywords || []).map(k => (k.name || "").toLowerCase());
+      const hasNucleicAnnotation = kws.some(k => k.includes("dna-binding") || k.includes("rna-binding") || k.includes("nucleic"));
+      return {
+        modality: "protein", acc: entry.primaryAccession, gene, synGenes, fullName, altNames,
+        organism, taxonId, seq, len: seq.length, locations: locs.slice(0, 6), hasNucleicAnnotation
+      };
+    }
+
+    async function evQueryUniprot(clean, kind, species) {
+      if (kind === "protein_acc") {
+        const res = await evFetchJson(`https://rest.uniprot.org/uniprotkb/${encodeURIComponent(clean)}.json`);
+        if (res.ok && res.data) return { ok: true, entity: evParseUniprotEntry(res.data), exactMatch: true };
+        return { ok: false, entity: null, exactMatch: false, err: res.err };
+      }
+      const spClause = (species && species !== "all") ? ` AND (organism_id:${species})` : "";
+      const q = encodeURIComponent(`(${clean})${spClause} AND (reviewed:true)`);
+      const res = await evFetchJson(`https://rest.uniprot.org/uniprotkb/search?query=${q}&size=5&format=json`);
+      const list = (res.ok && res.data && res.data.results) ? res.data.results.map(evParseUniprotEntry).filter(Boolean) : [];
+      if (!list.length) return { ok: false, entity: null, exactMatch: false, err: res.err || "No reviewed UniProt match" };
+      const qLow = clean.toLowerCase().trim();
+      const qNorm = qLow.replace(/[\s_-]+/g, "");
+      let best = list[0], exact = false;
+      for (const item of list) {
+        const fnLow = item.fullName.toLowerCase();
+        if (item.synGenes.includes(qLow) || fnLow === qLow || fnLow.replace(/[\s_-]+/g, "") === qNorm || item.altNames.includes(qLow) || fnLow.startsWith(qLow + " ") || fnLow.startsWith(qLow + "-")) {
+          best = item; exact = true; break;
+        }
+      }
+      return { ok: true, entity: best, exactMatch: exact };
+    }
+
+    async function evQueryPubchem(clean, isSmiles) {
+      const props = "SMILES,ConnectivitySMILES,InChIKey,MolecularWeight,XLogP,HBondDonorCount,HBondAcceptorCount,RotatableBondCount";
+      const path = isSmiles ? `smiles/${encodeURIComponent(clean)}` : `name/${encodeURIComponent(clean)}`;
+      const res = await evFetchJson(`https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/${path}/property/${props}/JSON`);
+      const p = res.ok && res.data && res.data.PropertyTable && res.data.PropertyTable.Properties && res.data.PropertyTable.Properties[0];
+      if (!p || !p.InChIKey) return { ok: false, entity: null, err: res.err || "Not found in PubChem" };
+      const smi = p.SMILES || p.IsomericSMILES || p.CanonicalSMILES || p.ConnectivitySMILES || (isSmiles ? clean : "");
+      return {
+        ok: true,
+        entity: {
+          modality: "ligand", name: isSmiles ? `CID_${p.CID}` : clean, cid: p.CID,
+          smiles: smi, inchiKey: p.InChIKey, mw: Number(p.MolecularWeight || 0),
+          xlogp: p.XLogP != null ? Number(p.XLogP) : null,
+          hbd: Number(p.HBondDonorCount || 0), hba: Number(p.HBondAcceptorCount || 0),
+          rotB: Number(p.RotatableBondCount || 0)
+        }
+      };
+    }
+
+    async function evResolveEntity(rawInput, explicitType, species) {
+      const cls = evClassifyInput(rawInput, explicitType);
+      if (!cls.clean) return { ok: false, err: "Empty input" };
+      if (cls.kind === "nucleic") {
+        const isRna = cls.clean.includes("U") && !cls.clean.includes("T");
+        return { ok: true, entity: { modality: "nucleic", naType: isRna ? "RNA" : "DNA", name: `${isRna ? "RNA" : "DNA"}_${cls.clean.length}nt`, seq: cls.clean, len: cls.clean.length } };
+      }
+      if (cls.kind === "protein_seq") {
+        return { ok: true, entity: { modality: "protein", acc: null, gene: `CustomSeq_${cls.clean.length}aa`, fullName: `Custom Protein Sequence (${cls.clean.length} aa)`, organism: "Custom / Unannotated", taxonId: Number(species) || 9606, seq: cls.clean, len: cls.clean.length, locations: [], hasNucleicAnnotation: false } };
+      }
+      if (cls.kind === "protein_acc" || cls.kind === "protein_name") {
+        const u = await evQueryUniprot(cls.clean, cls.kind, species);
+        return u.ok ? { ok: true, entity: u.entity } : { ok: false, err: `UniProt lookup failed for "${cls.clean}": ${u.err}` };
+      }
+      if (cls.kind === "ligand_smiles" || cls.kind === "ligand_name") {
+        const l = await evQueryPubchem(cls.clean, cls.kind === "ligand_smiles");
+        return l.ok ? { ok: true, entity: l.entity } : { ok: false, err: `PubChem lookup failed for "${cls.clean}": ${l.err}` };
+      }
+      // Ambiguous free-text name: query UniProt & PubChem in parallel; apply Biotin-vs-CA2 disambiguation guard
+      const [uRes, lRes] = await Promise.all([evQueryUniprot(cls.clean, "protein_name", species), evQueryPubchem(cls.clean, false)]);
+      if (uRes.ok && uRes.exactMatch) return { ok: true, entity: uRes.entity };
+      if (lRes.ok && lRes.entity.mw >= 50 && /[Cc]/.test(lRes.entity.smiles || "")) return { ok: true, entity: lRes.entity };
+      if (uRes.ok) return { ok: true, entity: uRes.entity };
+      if (lRes.ok) return { ok: true, entity: lRes.entity };
+      return { ok: false, err: `Could not resolve "${cls.clean}" in UniProt or PubChem. Try a UniProt ID, SMILES, or explicit type.` };
+    }
+
+    function evCanonicalCompartments(locs) {
+      const buckets = new Set();
+      for (const raw of (locs || [])) {
+        const l = raw.toLowerCase();
+        if (l.includes("secreted") || l.includes("extracellular")) buckets.add("Secreted / Extracellular");
+        if (l.includes("nucleus") || l.includes("nucleoplasm") || l.includes("nucleolus") || l.includes("chromosome")) buckets.add("Nucleus");
+        if (l.includes("cytoplasm") || l.includes("cytosol") || l.includes("cytoskeleton")) buckets.add("Cytoplasm / Cytosol");
+        if (l.includes("membrane") || l.includes("cell surface")) buckets.add("Membrane");
+        if (l.includes("mitochondri")) buckets.add("Mitochondrion");
+        if (l.includes("endoplasmic reticulum") || l.includes("golgi")) buckets.add("ER / Golgi");
+        if (l.includes("lysosome") || l.includes("endosome") || l.includes("peroxisome")) buckets.add("Vesicle / Organelle");
+      }
+      return Array.from(buckets);
+    }
+
+    function evCompareCompartments(locsA, locsB) {
+      const bA = evCanonicalCompartments(locsA), bB = evCanonicalCompartments(locsB);
+      if (!bA.length || !bB.length) return { status: "UNKNOWN", shared: [], bA, bB, note: "Subcellular localization unannotated for one or both proteins." };
+      const shared = bA.filter(x => bB.includes(x));
+      if (shared.length) return { status: "MATCH", shared, bA, bB, note: `Co-localized in: ${shared.join(", ")}.` };
+      return { status: "MISMATCH", shared: [], bA, bB, note: `Compartment mismatch (${bA.join(" / ")} vs. ${bB.join(" / ")}) — unlikely native physiological partners.` };
+    }
+
+    async function evSearchRcsbCoComplex(entA, entB) {
+      const accNode = (acc) => ({ type: "terminal", service: "text", parameters: { attribute: "rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession", operator: "exact_match", value: acc } });
+      const seqNode = (seq) => ({ type: "terminal", service: "sequence", parameters: { evalue_cutoff: 0.01, identity_cutoff: 0.85, sequence_type: "protein", value: seq } });
+      const nucSeqNode = (seq, naType) => ({ type: "terminal", service: "sequence", parameters: { evalue_cutoff: 1.0, identity_cutoff: 0.85, sequence_type: (naType === "RNA" ? "rna" : "dna"), value: seq } });
+      const smiNode = (smi) => ({ type: "terminal", service: "chemical", parameters: { value: smi, type: "descriptor", descriptor_type: "SMILES", match_type: "graph-relaxed-stereo" } });
+      const nucAnyNode = () => ({ type: "terminal", service: "text", parameters: { attribute: "rcsb_entry_info.polymer_entity_count_nucleic_acid", operator: "greater", value: 0 } });
+      const runQ = async (nodes, tag, isTemplate = false) => {
+        const r = await evFetchJson("https://search.rcsb.org/rcsbsearch/v2/query", {
+          postBody: { query: { type: "group", logical_operator: "and", nodes }, return_type: "entry", request_options: { paginate: { start: 0, rows: 10 } } }
+        });
+        if (!r.ok || r.status === 204 || !r.data) return { total: 0, hits: [], tag, isTemplate, ok: r.ok };
+        return { total: Number(r.data.total_count || 0), hits: (r.data.result_set || []).map(x => ({ pdb: x.identifier, tag, isTemplate })), tag, isTemplate, ok: true };
+      };
+
+      const pair = [entA.modality, entB.modality].sort().join("+");
+      const tasks = [];
+      if (pair === "protein+protein") {
+        const bothCustom = (!entA.acc || !entB.acc);
+        if (entA.acc && entB.acc) tasks.push(runQ([accNode(entA.acc), accNode(entB.acc)], "Exact UniProt", false));
+        if (entA.seq && entA.seq.length >= 20 && entB.seq && entB.seq.length >= 20) tasks.push(runQ([seqNode(entA.seq), seqNode(entB.seq)], bothCustom ? "Homolog Template ≥85%" : "Seq ≥85%", bothCustom));
+      } else if (pair === "ligand+protein") {
+        const prot = entA.modality === "protein" ? entA : entB;
+        const lig = entA.modality === "ligand" ? entA : entB;
+        if (lig.smiles) {
+          if (prot.acc) tasks.push(runQ([accNode(prot.acc), smiNode(lig.smiles)], "Co-Crystal (UniProt+SMILES)", false));
+          else if (prot.seq && prot.seq.length >= 20) tasks.push(runQ([seqNode(prot.seq), smiNode(lig.smiles)], "Homolog Template (Seq+SMILES)", true));
+        }
+      } else if (pair === "nucleic+protein") {
+        const prot = entA.modality === "protein" ? entA : entB;
+        const nuc = entA.modality === "nucleic" ? entA : entB;
+        const pNode = prot.acc ? accNode(prot.acc) : ((prot.seq && prot.seq.length >= 20) ? seqNode(prot.seq) : null);
+        if (pNode) {
+          if (nuc.seq && nuc.seq.length >= 12) {
+            tasks.push(runQ([pNode, nucSeqNode(nuc.seq, nuc.naType)], prot.acc ? "Exact Pair (Seq ≥85%)" : "Homolog Pair (Seq ≥85%)", !prot.acc));
+          }
+          tasks.push(runQ([pNode, nucAnyNode()], "Related Protein–Nucleic Template (Different Oligo)", true));
+        }
+      } else if (pair === "ligand+ligand") {
+        if (entA.smiles && entB.smiles) tasks.push(runQ([smiNode(entA.smiles), smiNode(entB.smiles)], "Dual-Ligand PDB Co-Occupancy", false));
+      }
+
+      const settled = await Promise.allSettled(tasks);
+      const exactMap = new Map(), tmplMap = new Map();
+      let exactMax = 0, tmplMax = 0;
+      for (const s of settled) {
+        if (s.status !== "fulfilled" || !s.value) continue;
+        const v = s.value;
+        if (v.isTemplate) {
+          tmplMax = Math.max(tmplMax, v.total);
+          for (const h of v.hits) if (!exactMap.has(h.pdb) && !tmplMap.has(h.pdb)) tmplMap.set(h.pdb, h.tag);
+        } else {
+          exactMax = Math.max(exactMax, v.total);
+          for (const h of v.hits) if (!exactMap.has(h.pdb)) exactMap.set(h.pdb, h.tag);
+        }
+      }
+      for (const pdb of exactMap.keys()) tmplMap.delete(pdb);
+      const hits = Array.from(exactMap.entries()).map(([pdb, tag]) => ({ pdb, tag, isTemplate: false }));
+      const templateHits = Array.from(tmplMap.entries()).map(([pdb, tag]) => ({ pdb, tag, isTemplate: true }));
+      const exactTotal = Math.max(exactMax, hits.length);
+      const templateTotal = Math.max(tmplMax, templateHits.length);
+      return { total: exactTotal, exactTotal, templateTotal, hits: hits.slice(0, 10), templateHits: templateHits.slice(0, 8) };
+    }
+
+    async function evFetchStringPhysical(accA, accB, taxonId = 9606) {
+      if (!accA || !accB) return { ok: false, edges: [], note: "Requires UniProt accessions for STRING lookup." };
+      const q = `identifiers=${encodeURIComponent(accA + "\r" + accB)}&species=${encodeURIComponent(taxonId)}&network_type=physical&caller_identity=unippi_owl_v2`;
+      const r = await evFetchJson(`https://string-db.org/api/json/network?${q}`);
+      if (!r.ok || !Array.isArray(r.data)) return { ok: false, edges: [], note: r.err || "STRING unavailable" };
+      const edges = r.data.filter(e => e.preferredName_A !== e.preferredName_B);
+      return { ok: true, edges, top: edges[0] || null };
+    }
+
+    function evParseAfdbCifPlddt(cifText, seqFallback = "") {
+      const lines = String(cifText || "").split(/\r?\n/);
+      const cols = [];
+      let inLoop = false;
+      const caPlddts = [];
+      for (const raw of lines) {
+        const ln = raw.trim();
+        if (ln.startsWith("_atom_site.")) {
+          inLoop = true;
+          cols.push(ln.split(".")[1]);
+          continue;
+        }
+        if (inLoop && (ln.startsWith("ATOM ") || ln.startsWith("ATOM\t"))) {
+          const toks = ln.split(/\s+/);
+          const iAtom = cols.indexOf("label_atom_id");
+          const iBiso = cols.indexOf("B_iso_or_equiv");
+          const iAlt = cols.indexOf("label_alt_id");
+          if (iAtom >= 0 && iBiso >= 0 && toks[iAtom] === "CA" && (iAlt < 0 || toks[iAlt] === "." || toks[iAlt] === "A")) {
+            const v = parseFloat(toks[iBiso]);
+            if (!Number.isNaN(v)) caPlddts.push(v);
+          }
+        } else if (inLoop && cols.length && !ln.startsWith("_") && !ln.startsWith("#")) {
+          inLoop = false;
+        }
+      }
+      const nRes = caPlddts.length;
+      const meanPlddt = nRes ? caPlddts.reduce((a, b) => a + b, 0) / nRes : null;
+      const pctDisordered = nRes ? (100.0 * caPlddts.filter(v => v < 70.0).length / nRes) : null;
+      const s = String(seqFallback || "").toUpperCase();
+      let netCharge = 0;
+      for (const ch of s) {
+        if (ch === "K" || ch === "R") netCharge += 1;
+        else if (ch === "D" || ch === "E") netCharge -= 1;
+        else if (ch === "H") netCharge += 0.1;
+      }
+      return { nRes, meanPlddt: meanPlddt != null ? Number(meanPlddt.toFixed(1)) : null, pctDisordered: pctDisordered != null ? Number(pctDisordered.toFixed(1)) : null, netCharge: Number(netCharge.toFixed(1)) };
+    }
+
+    async function evFetchAfdbMonomer(ent) {
+      if (!ent || !ent.acc) return null;
+      const meta = await evFetchJson(`https://alphafold.ebi.ac.uk/api/prediction/${encodeURIComponent(ent.acc)}`);
+      const rec = (meta.ok && Array.isArray(meta.data) && meta.data[0]) ? meta.data[0] : null;
+      if (!rec || !rec.cifUrl) return null;
+      const cifRes = await evFetchJson(rec.cifUrl, { rawText: true, timeoutMs: 18000 });
+      if (!cifRes.ok || !cifRes.data) {
+        return { acc: ent.acc, gene: ent.gene, cifUrl: rec.cifUrl, meanPlddt: rec.globalMetricValue ? Number(Number(rec.globalMetricValue).toFixed(1)) : null, pctDisordered: null, netCharge: evParseAfdbCifPlddt("", ent.seq).netCharge };
+      }
+      return { acc: ent.acc, gene: ent.gene, cifUrl: rec.cifUrl, ...evParseAfdbCifPlddt(cifRes.data, ent.seq) };
+    }
+
+    async function evResolveChemblMolecule(lig) {
+      if (!lig || !lig.inchiKey) return { ok: false, mol: null, via: "none" };
+      const r1 = await evFetchJson(`https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key=${encodeURIComponent(lig.inchiKey)}&limit=1`);
+      if (r1.ok && r1.data && r1.data.molecules && r1.data.molecules.length) {
+        return { ok: true, mol: r1.data.molecules[0], via: "exact_inchikey", isomerWarn: false };
+      }
+      const conn14 = lig.inchiKey.split("-")[0];
+      const r2 = await evFetchJson(`https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__standard_inchi_key__istartswith=${encodeURIComponent(conn14)}&limit=5`);
+      if (r2.ok && r2.data && r2.data.molecules && r2.data.molecules.length) {
+        const nmLow = (lig.name || "").toLowerCase();
+        const picked = r2.data.molecules.find(m => (m.pref_name || "").toLowerCase() === nmLow) || r2.data.molecules[0];
+        return { ok: true, mol: picked, via: "connectivity_14char", isomerWarn: true };
+      }
+      if (lig.name && !lig.name.startsWith("CID_")) {
+        const r3 = await evFetchJson(`https://www.ebi.ac.uk/chembl/api/data/molecule.json?pref_name__iexact=${encodeURIComponent(lig.name)}&limit=1`);
+        if (r3.ok && r3.data && r3.data.molecules && r3.data.molecules.length) {
+          return { ok: true, mol: r3.data.molecules[0], via: "pref_name", isomerWarn: true };
+        }
+      }
+      return { ok: false, mol: null, via: "not_found", isomerWarn: false };
+    }
+
+    async function evFetchChemblPair(prot, lig) {
+      if (!prot.acc) return { ok: false, note: "UniProt accession needed for ChEMBL target lookup." };
+      const [tRes, mRes] = await Promise.all([
+        evFetchJson(`https://www.ebi.ac.uk/chembl/api/data/target.json?target_components__accession=${encodeURIComponent(prot.acc)}&target_type=SINGLE%20PROTEIN&limit=1`),
+        evResolveChemblMolecule(lig)
+      ]);
+      const target = tRes.ok && tRes.data && tRes.data.targets && tRes.data.targets[0];
+      if (!target || !mRes.ok) return { ok: false, targetId: target ? target.target_chembl_id : null, molId: mRes.mol ? mRes.mol.molecule_chembl_id : null, isomerWarn: mRes.isomerWarn, note: "Target or compound not indexed in ChEMBL." };
+      const tid = target.target_chembl_id, mid = mRes.mol.molecule_chembl_id;
+      const aRes = await evFetchJson(`https://www.ebi.ac.uk/chembl/api/data/activity.json?target_chembl_id=${encodeURIComponent(tid)}&molecule_chembl_id=${encodeURIComponent(mid)}&assay_type=B&limit=100`);
+      const acts = (aRes.ok && aRes.data && aRes.data.activities) ? aRes.data.activities : [];
+      const kiKd = acts.filter(a => a.pchembl_value && ["Ki", "Kd"].includes(a.standard_type)).map(a => Number(a.pchembl_value)).sort((a, b) => a - b);
+      const ic50 = acts.filter(a => a.pchembl_value && a.standard_type === "IC50").map(a => Number(a.pchembl_value)).sort((a, b) => a - b);
+      const inactive = acts.filter(a => [">", ">="].includes(a.standard_relation) && a.standard_units === "nM" && Number(a.standard_value || 0) >= 10000);
+      const med = (arr) => arr.length ? arr[Math.floor(arr.length / 2)] : null;
+      return {
+        ok: true, targetId: tid, molId: mid, via: mRes.via, isomerWarn: mRes.isomerWarn,
+        nTotal: acts.length, nKiKd: kiKd.length, medKiKd: med(kiKd),
+        nIc50: ic50.length, medIc50: med(ic50), nInactive: inactive.length
+      };
+    }
+
+    async function evFetchChemblSharedTargets(ligA, ligB) {
+      const [mA, mB] = await Promise.all([evResolveChemblMolecule(ligA), evResolveChemblMolecule(ligB)]);
+      if (!mA.ok || !mB.ok) return { ok: false, shared: [], mA, mB, note: "One or both compounds not found in ChEMBL." };
+      const [aRes, bRes] = await Promise.all([
+        evFetchJson(`https://www.ebi.ac.uk/chembl/api/data/activity.json?molecule_chembl_id=${encodeURIComponent(mA.mol.molecule_chembl_id)}&pchembl_value__gte=6&limit=100`),
+        evFetchJson(`https://www.ebi.ac.uk/chembl/api/data/activity.json?molecule_chembl_id=${encodeURIComponent(mB.mol.molecule_chembl_id)}&pchembl_value__gte=6&limit=100`)
+      ]);
+      const mapA = new Map(), mapB = new Map();
+      for (const x of ((aRes.ok && aRes.data && aRes.data.activities) || [])) if (x.target_chembl_id) mapA.set(x.target_chembl_id, x.target_pref_name || x.target_chembl_id);
+      for (const x of ((bRes.ok && bRes.data && bRes.data.activities) || [])) if (x.target_chembl_id) mapB.set(x.target_chembl_id, x.target_pref_name || x.target_chembl_id);
+      const shared = [];
+      for (const [tid, tname] of mapA.entries()) if (mapB.has(tid)) shared.push({ tid, tname });
+      return { ok: true, shared, nTargetsA: mapA.size, nTargetsB: mapB.size, mA, mB };
+    }
+
+    function evLoadPreset(key) {
+      const presets = {
+        cfl2_lyz: ["Cofilin-2", "protein", "Lysozyme", "protein", "9606"],
+        mdm2_p53: ["MDM2", "protein", "p53", "protein", "9606"],
+        ca2_azm: ["CA2", "protein", "Acetazolamide", "ligand", "9606"],
+        azm_mzm: ["Acetazolamide", "ligand", "Methazolamide", "ligand", "9606"],
+      };
+      const p = presets[key];
+      if (!p) return;
+      document.getElementById("evMolAInput").value = p[0];
+      document.getElementById("evMolAType").value = p[1];
+      document.getElementById("evMolBInput").value = p[2];
+      document.getElementById("evMolBType").value = p[3];
+      document.getElementById("evSpeciesSelect").value = p[4];
+      runEvidenceHubLookup();
+    }
+
+    async function evAuditPdbInTab1(pdbId) {
+      switchWorkspaceTab("auditor");
+      const inp = document.getElementById("tab1PdbIdInput");
+      if (inp) inp.value = pdbId;
+      await fetchRcsbIntoTab1();
+    }
+
+    function evSendToStudioCoFold() {
+      if (!EV_LAST_STATE || !EV_LAST_STATE.entA || !EV_LAST_STATE.entB) return;
+      const fill = (slot, ent) => {
+        const typeEl = document.getElementById(`slot${slot}Type`);
+        const nameEl = document.getElementById(`slot${slot}Name`);
+        const seqEl = document.getElementById(`slot${slot}Seq`);
+        if (!typeEl || !nameEl || !seqEl) return;
+        if (ent.modality === "protein") {
+          typeEl.value = "protein"; nameEl.value = ent.gene || ent.acc || `Protein_${slot}`; seqEl.value = ent.seq || "";
+        } else if (ent.modality === "ligand") {
+          typeEl.value = "ligand"; nameEl.value = ent.name || `Ligand_${slot}`; seqEl.value = ent.smiles || "";
+        } else if (ent.modality === "nucleic") {
+          typeEl.value = (ent.naType === "DNA") ? "dna" : "rna"; nameEl.value = ent.name || `Nucleic_${slot}`; seqEl.value = ent.seq || "";
+        }
+        if (typeof updateStudioSlotUI === "function") updateStudioSlotUI(slot, false);
+      };
+      fill("X", EV_LAST_STATE.entA);
+      fill("Y", EV_LAST_STATE.entB);
+      if (typeof runUniversalStudioPreScreen === "function") runUniversalStudioPreScreen();
+      const out = document.getElementById("studioOutputPanel");
+      if (out && out.scrollIntoView) out.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    async function runEvidenceHubLookup() {
+      const inA = (document.getElementById("evMolAInput")?.value || "").trim();
+      const inB = (document.getElementById("evMolBInput")?.value || "").trim();
+      const tA = document.getElementById("evMolAType")?.value || "auto";
+      const tB = document.getElementById("evMolBType")?.value || "auto";
+      const sp = document.getElementById("evSpeciesSelect")?.value || "9606";
+      const stEl = document.getElementById("evHubStatus");
+      const outEl = document.getElementById("evHubOutput");
+      const sendBtn = document.getElementById("btnEvSendToStudio");
+      if (!inA || !inB) { if (typeof showToast === "function") showToast("Enter both Molecule A and Molecule B.", "warn"); return; }
+
+      stEl.style.display = "block";
+      stEl.innerHTML = "Step 1/2: Resolving Molecule A &amp; Molecule B via UniProt / PubChem...";
+      outEl.style.display = "none";
+      if (sendBtn) sendBtn.style.display = "none";
+
+      const [resA, resB] = await Promise.all([evResolveEntity(inA, tA, sp), evResolveEntity(inB, tB, sp)]);
+      if (!resA.ok || !resB.ok) {
+        stEl.innerHTML = `<span style="color:var(--rose);">Resolution error: ${evEscapeHtml(!resA.ok ? resA.err : resB.err)}</span>`;
+        return;
+      }
+      const entA = resA.entity, entB = resB.entity;
+      EV_LAST_STATE = { entA, entB };
+      if (sendBtn) sendBtn.style.display = "inline-flex";
+
+      stEl.innerHTML = "Step 2/2: Querying RCSB Co-Structures, STRING / ChEMBL Evidence &amp; AlphaFold DB Readiness in parallel...";
+      const pairKey = [entA.modality, entB.modality].sort().join("+");
+
+      const rcsbPromise = evSearchRcsbCoComplex(entA, entB);
+      let strPromise = Promise.resolve(null), chemblPromise = Promise.resolve(null), afPromise = Promise.resolve([null, null]), compRes = null;
+
+      const isCrossSpecies = Boolean(pairKey === "protein+protein" && entA.acc && entB.acc && entA.taxonId && entB.taxonId && entA.taxonId !== entB.taxonId);
+      if (pairKey === "protein+protein") {
+        compRes = isCrossSpecies
+          ? { status: "CROSS_SPECIES", shared: [], bA: evCanonicalCompartments(entA.locations), bB: evCanonicalCompartments(entB.locations), note: `Cross-species pair (${entA.organism || entA.taxonId} vs. ${entB.organism || entB.taxonId}) — intra-species localization gate bypassed (e.g., host–pathogen interaction).` }
+          : evCompareCompartments(entA.locations, entB.locations);
+        if (isCrossSpecies) {
+          strPromise = Promise.resolve({ ok: false, crossSpecies: true, edges: [], note: "Cross-species (e.g., host–pathogen) pair: STRING v12 physical network covers intra-species pairs only; rely on RCSB co-structures or 3D co-folding." });
+        } else {
+          const taxon = (entA.taxonId && entA.taxonId === entB.taxonId) ? entA.taxonId : (Number(sp) || 9606);
+          strPromise = evFetchStringPhysical(entA.acc, entB.acc, taxon);
+        }
+        afPromise = Promise.all([evFetchAfdbMonomer(entA), evFetchAfdbMonomer(entB)]);
+      } else if (pairKey === "ligand+protein") {
+        const prot = entA.modality === "protein" ? entA : entB;
+        const lig = entA.modality === "ligand" ? entA : entB;
+        chemblPromise = evFetchChemblPair(prot, lig);
+        afPromise = Promise.all([evFetchAfdbMonomer(prot), Promise.resolve(null)]);
+      } else if (pairKey === "ligand+ligand") {
+        chemblPromise = evFetchChemblSharedTargets(entA, entB);
+      } else if (pairKey === "nucleic+protein") {
+        const prot = entA.modality === "protein" ? entA : entB;
+        afPromise = Promise.all([evFetchAfdbMonomer(prot), Promise.resolve(null)]);
+      }
+
+      const [rcsbRes, strRes, chRes, afRes] = await Promise.all([rcsbPromise, strPromise, chemblPromise, afPromise]);
+      stEl.style.display = "none";
+
+      // Build 4-tier honest headline banner
+      let bannerBg = "#f8fafc", bannerBorder = "#cbd5e1", bannerColor = "var(--text)", verdictHead = "", verdictBody = "";
+      if (pairKey === "ligand+ligand") {
+        const nSh = (chRes && chRes.ok) ? chRes.shared.length : 0;
+        bannerBg = nSh > 0 ? "#fffbeb" : "#f8fafc";
+        bannerBorder = nSh > 0 ? "#fcd34d" : "#cbd5e1";
+        bannerColor = nSh > 0 ? "var(--amber)" : "var(--text)";
+        verdictHead = nSh > 0
+          ? `PHARMACOLOGICAL TARGET OVERLAP (${nSh} Shared Potent ChEMBL Target${nSh === 1 ? "" : "s"}) — Not a Direct 1:1 Complex`
+          : "NO DIRECT 1:1 SMALL-MOLECULE BINDING EXPECTED";
+        verdictBody = "Small molecules rarely form stable direct 1:1 complexes in solution; biological drug–drug interactions operate through shared protein targets, enzymes, or transporters (audited via ChEMBL below).";
+      } else if (rcsbRes.exactTotal > 0) {
+        bannerBg = "#f0fdf4"; bannerBorder = "#86efac"; bannerColor = "var(--emerald)";
+        verdictHead = `EXPERIMENTAL 3D CO-STRUCTURE FOUND IN RCSB PDB (${rcsbRes.exactTotal} ${rcsbRes.exactTotal === 1 ? "Entry" : "Entries"})`;
+        verdictBody = "Click any PDB badge below to fetch its atomic coordinates straight into Tab 1 for exact frozen UniPPI-v1.0 3D ΔG, Kd, and UIS auditing.";
+      } else if (rcsbRes.templateTotal > 0) {
+        bannerBg = "#fffbeb"; bannerBorder = "#fcd34d"; bannerColor = "var(--amber)";
+        verdictHead = `NO EXACT CO-STRUCTURE FOR THIS CUSTOM PAIR — ${rcsbRes.templateTotal} RELATED HOMOLOG / TEMPLATE PDB${rcsbRes.templateTotal === 1 ? "" : "s"} FOUND`;
+        verdictBody = "No PDB contains this exact custom mutant or nucleic sequence, but related template structures exist below (inspect in Tab 1 for context). For exact affinity on your custom sequence, click 'Send Resolved Pair → Co-Fold Studio Below' to run 3D co-folding.";
+      } else if (pairKey === "protein+protein" && strRes && strRes.top && (Number(strRes.top.escore || 0) > 0 || Number(strRes.top.dscore || 0) > 0)) {
+        bannerBg = "#eff6ff"; bannerBorder = "#93c5fd"; bannerColor = "var(--primary)";
+        verdictHead = `PHYSICAL INTERACTION EVIDENCE IN STRING (Score = ${Number(strRes.top.score).toFixed(3)}) — No PDB Co-Complex Yet`;
+        verdictBody = "Experimental/curated database evidence supports physical binding, but no solved co-crystal exists in RCSB. Click 'Send Resolved Pair → Co-Fold Studio Below' to generate an AF3 / Boltz-1 3D job.";
+      } else if (pairKey === "ligand+protein" && chRes && chRes.ok && (chRes.nKiKd > 0 || chRes.nIc50 > 0)) {
+        bannerBg = "#eff6ff"; bannerBorder = "#93c5fd"; bannerColor = "var(--primary)";
+        verdictHead = `EXPERIMENTAL BINDING ASSAYS IN ChEMBL (${chRes.nKiKd} Ki/Kd, ${chRes.nIc50} IC50) — No PDB Co-Crystal Found`;
+        verdictBody = "Experimental potency is confirmed in ChEMBL, with no solved co-crystal matching this exact pair. Use Boltz-1/2 Co-Fold below to generate a 3D bound pose for Tab 1 auditing.";
+      } else {
+        bannerBg = (compRes && compRes.status === "MISMATCH") ? "#fff1f2" : "#fffbeb";
+        bannerBorder = (compRes && compRes.status === "MISMATCH") ? "#fda4af" : "#fcd34d";
+        bannerColor = (compRes && compRes.status === "MISMATCH") ? "var(--rose)" : "var(--amber)";
+        verdictHead = (compRes && compRes.status === "MISMATCH")
+          ? "NO KNOWN PHYSICAL INTERACTION &amp; SUBCELLULAR COMPARTMENT MISMATCH"
+          : "NO SOLVED CO-STRUCTURE OR DATABASE BINDING EVIDENCE FOUND";
+        verdictBody = (compRes && compRes.status === "MISMATCH")
+          ? "Zero RCSB co-complexes, zero STRING physical edges, and distinct cellular compartments indicate these are not native physiological binding partners. (To test engineered or non-native binding in 3D, export a de novo co-fold job below.)"
+          : "No existing PDB co-structure or curated database record links this pair. Absence of evidence is not proof of non-binding for novel/engineered pairs — send to the Co-Fold Studio below to generate a 3D model for Tab 1.";
+      }
+
+      const entCard = (lbl, ent) => {
+        if (ent.modality === "protein") {
+          return `<div style="background:#fff; border:1px solid var(--border); border-radius:7px; padding:10px 12px; font-size:12.5px;">
+            <div style="font-weight:800; color:var(--primary);">${lbl}: Protein — ${evEscapeHtml(ent.gene)} ${ent.acc ? `(<code>${evEscapeHtml(ent.acc)}</code>)` : "(Raw Seq)"}</div>
+            <div style="color:var(--text-muted); margin-top:2px;">${evEscapeHtml(ent.fullName)} · ${ent.len} aa · ${evEscapeHtml(ent.organism || "Custom")}</div>
+            <div style="margin-top:4px; font-size:11.8px;"><strong>Subcellular Location:</strong> ${ent.locations.length ? evEscapeHtml(ent.locations.join("; ")) : "Unannotated"}</div>
+          </div>`;
+        }
+        if (ent.modality === "ligand") {
+          return `<div style="background:#fff; border:1px solid var(--border); border-radius:7px; padding:10px 12px; font-size:12.5px;">
+            <div style="font-weight:800; color:var(--primary);">${lbl}: Small Molecule — ${evEscapeHtml(ent.name)} (PubChem CID <code>${ent.cid}</code>)</div>
+            <div style="color:var(--text-muted); margin-top:2px;">MW ${ent.mw.toFixed(1)} Da · LogP ${ent.xlogp != null ? ent.xlogp : "—"} · HBD ${ent.hbd} / HBA ${ent.hba} · RotBonds ${ent.rotB}</div>
+            <div style="margin-top:4px; font-size:11.2px; font-family:var(--font-mono); word-break:break-all;">InChIKey: ${evEscapeHtml(ent.inchiKey)}</div>
+          </div>`;
+        }
+        return `<div style="background:#fff; border:1px solid var(--border); border-radius:7px; padding:10px 12px; font-size:12.5px;">
+          <div style="font-weight:800; color:var(--primary);">${lbl}: ${ent.naType} Oligonucleotide (${ent.len} nt)</div>
+          <div style="margin-top:4px; font-size:11.5px; font-family:var(--font-mono); word-break:break-all;">${evEscapeHtml(ent.seq.slice(0, 80))}${ent.seq.length > 80 ? "…" : ""}</div>
+        </div>`;
+      };
+
+      // Card 1: RCSB Co-Structures (Exact Matches vs. Homolog/Template Matches)
+      let rcsbCardHtml = "";
+      if (rcsbRes.hits.length) {
+        rcsbCardHtml += `<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">${rcsbRes.hits.map(h =>
+          `<button class="btn btn-primary btn-sm" type="button" onclick="evAuditPdbInTab1('${evEscapeHtml(h.pdb)}')" title="Fetch ${evEscapeHtml(h.pdb)}.cif into Tab 1 for frozen UniPPI-v1.0 3D audit">Audit ${evEscapeHtml(h.pdb)} in Tab 1 <span style="opacity:0.8; font-size:10.5px;">(${evEscapeHtml(h.tag)})</span></button>`
+        ).join("")}</div>`;
+      }
+      if (rcsbRes.templateHits && rcsbRes.templateHits.length) {
+        rcsbCardHtml += `<div style="margin-top:8px; font-size:11.8px; color:var(--amber); font-weight:700;">Related Homolog / Structural Templates (NOT an exact match to your custom sequence/oligo):</div><div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:5px;">${rcsbRes.templateHits.map(h =>
+          `<button class="btn btn-secondary btn-sm" type="button" onclick="evAuditPdbInTab1('${evEscapeHtml(h.pdb)}')" title="Inspect template ${evEscapeHtml(h.pdb)}.cif in Tab 1">Inspect Template ${evEscapeHtml(h.pdb)} <span style="opacity:0.75; font-size:10.5px;">(${evEscapeHtml(h.tag)})</span></button>`
+        ).join("")}</div>`;
+      }
+      if (!rcsbCardHtml) {
+        rcsbCardHtml = `<div style="color:var(--text-muted); font-size:12.5px; margin-top:4px;">0 experimental co-structures or templates found in RCSB PDB. Click <strong>Send Resolved Pair &rarr; Co-Fold Studio Below</strong> to generate an AlphaFold 3 or Boltz-1/2 3D complex, then audit in Tab 1.</div>`;
+      }
+
+      // Card 2: Orthogonal Database Evidence
+      let dbCardHtml = "";
+      if (pairKey === "protein+protein") {
+        const compBadge = compRes.status === "MATCH"
+          ? `<span style="color:var(--emerald); font-weight:700;">MATCH</span> — ${evEscapeHtml(compRes.note)}`
+          : (compRes.status === "MISMATCH" ? `<span style="color:var(--rose); font-weight:700;">MISMATCH</span> — ${evEscapeHtml(compRes.note)}` : evEscapeHtml(compRes.note));
+        let strLine = "0 physical interaction edges in STRING v12 (<code>network_type=physical</code>).";
+        if (strRes && strRes.top) {
+          const t = strRes.top;
+          const textOnly = Number(t.escore || 0) === 0 && Number(t.dscore || 0) === 0;
+          strLine = `<strong>STRING Physical Score = ${Number(t.score).toFixed(3)}</strong> (Experimental <code>escore=${Number(t.escore || 0).toFixed(3)}</code> · Curated DB <code>dscore=${Number(t.dscore || 0).toFixed(3)}</code> · Text-Mining <code>tscore=${Number(t.tscore || 0).toFixed(3)}</code>)${textOnly ? ' <span style="color:var(--amber); font-weight:700;">[Text-mining only — no direct experimental edge]</span>' : ""}.`;
+        } else if (strRes && !strRes.ok) {
+          strLine = evEscapeHtml(strRes.note);
+        }
+        dbCardHtml = `<div><strong>Subcellular Localization Gate:</strong> ${compBadge}</div><div style="margin-top:5px;"><strong>STRING v12 Physical Network:</strong> ${strLine}</div>`;
+      } else if (pairKey === "ligand+protein") {
+        if (chRes && chRes.ok) {
+          const warnBadge = chRes.isomerWarn ? `<div style="margin-top:4px; color:var(--amber); font-weight:700; font-size:11.8px;">⚠ Matched via 14-char connectivity block (${evEscapeHtml(chRes.via)}) — verify tautomer / stereoisomer identity (${evEscapeHtml(chRes.molId)}).</div>` : "";
+          const kiTxt = chRes.nKiKd ? `<strong>${chRes.nKiKd} Ki/Kd assays</strong> (median pChEMBL = <strong>${chRes.medKiKd.toFixed(2)}</strong>, ΔG<sub>exp</sub> ≈ <strong>${(-1.364 * chRes.medKiKd).toFixed(2)} kcal/mol</strong>)` : "0 Ki/Kd assays";
+          const icTxt = chRes.nIc50 ? `<strong>${chRes.nIc50} IC50 assays</strong> (median pChEMBL = ${chRes.medIc50.toFixed(2)}; substrate-dependent)` : "0 IC50 assays";
+          const inTxt = chRes.nInactive ? `<span style="color:var(--rose); font-weight:700;">${chRes.nInactive} confirmed weak/inactive (&ge;10 µM)</span>` : "0 confirmed inactive (&ge;10 µM)";
+          dbCardHtml = `<div><strong>ChEMBL Binding Assays (<code>${evEscapeHtml(chRes.targetId)}</code> + <code>${evEscapeHtml(chRes.molId)}</code>, N=${chRes.nTotal}):</strong> ${kiTxt} · ${icTxt} · ${inTxt}.</div>${warnBadge}`;
+        } else {
+          dbCardHtml = `<div><strong>ChEMBL Binding Assays:</strong> ${evEscapeHtml(chRes ? chRes.note : "No assays found.")}</div>`;
+        }
+      } else if (pairKey === "ligand+ligand") {
+        if (chRes && chRes.ok) {
+          const warnBoth = (chRes.mA.isomerWarn || chRes.mB.isomerWarn) ? `<div style="margin-top:4px; color:var(--amber); font-weight:700; font-size:11.8px;">⚠ One or both compounds matched via 14-char connectivity block — verify tautomer / stereoisomer identity.</div>` : "";
+          const shList = chRes.shared.length ? chRes.shared.slice(0, 8).map(x => `<code>${evEscapeHtml(x.tid)}</code> (${evEscapeHtml(x.tname)})`).join(", ") : "None found among top potent (pChEMBL ≥ 6) targets.";
+          dbCardHtml = `<div><strong>ChEMBL Shared Potent Target Overlap (pChEMBL &ge; 6):</strong> <strong>${chRes.shared.length} shared target(s)</strong> (from ${chRes.nTargetsA} vs. ${chRes.nTargetsB} assayed targets).</div><div style="margin-top:4px; font-size:12px;">${shList}</div>${warnBoth}`;
+        } else {
+          dbCardHtml = `<div><strong>ChEMBL Target Overlap:</strong> ${evEscapeHtml(chRes ? chRes.note : "Unavailable")}</div>`;
+        }
+      } else {
+        const prot = entA.modality === "protein" ? entA : entB;
+        dbCardHtml = `<div><strong>UniProt Nucleic-Binding Annotation:</strong> ${prot.hasNucleicAnnotation ? '<span style="color:var(--emerald); font-weight:700;">Annotated DNA/RNA-binding protein</span>' : "No canonical DNA/RNA-binding UniProt keyword detected (novel or non-canonical interaction requires 3D co-folding)."}</div>`;
+      }
+
+      // Card 3: AlphaFold DB 3D Monomer Readiness Profile (explicitly non-binding!)
+      const afItems = (afRes || []).filter(Boolean);
+      const afCardHtml = afItems.length
+        ? `<div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;"><em>Pre-folding structural diagnostics from unbound AlphaFold DB monomers (NOT a binding predictor):</em></div>` +
+          afItems.map(a => {
+            const flags = [];
+            if (a.pctDisordered != null && a.pctDisordered >= 35) flags.push("High IDR fraction → AF3 global ipTM may under-score; use Tab 1 Mode A LIS/UIS");
+            if (Math.abs(a.netCharge) >= 6) flags.push(`High net charge (${a.netCharge >= 0 ? "+" : ""}${a.netCharge} at pH 7.4) → caution against non-specific electrostatic stickiness`);
+            return `<div style="margin-top:4px; font-size:12.5px;"><strong>${evEscapeHtml(a.gene)} (<code>${evEscapeHtml(a.acc)}</code>):</strong> Mean pLDDT = <strong>${a.meanPlddt ?? "—"}</strong> · Disordered (pLDDT &lt; 70) = <strong>${a.pctDisordered != null ? a.pctDisordered + "%" : "—"}</strong> · Est. Net Charge (pH 7.4) = <strong>${a.netCharge >= 0 ? "+" : ""}${a.netCharge}</strong>${flags.length ? ` <span style="color:var(--amber); font-weight:600;">[${evEscapeHtml(flags.join("; "))}]</span>` : ""}</div>`;
+          }).join("")
+        : `<div style="font-size:12.5px; color:var(--text-muted);">AlphaFold DB monomer profile applies to resolved UniProt proteins. For small molecules, check rotatable bonds (torsional entropy) and Lipinski metrics above.</div>`;
+
+      outEl.innerHTML = `
+        <div style="background:${bannerBg}; border:1px solid ${bannerBorder}; border-left:4px solid ${bannerColor}; border-radius:8px; padding:12px 15px;">
+          <div style="font-weight:800; color:${bannerColor}; font-size:13.5px;">${verdictHead}</div>
+          <div style="font-size:12.8px; color:var(--text); margin-top:4px; line-height:1.5;">${verdictBody}</div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px;">
+          ${entCard("Molecule A", entA)}
+          ${entCard("Molecule B", entB)}
+        </div>
+        <div style="background:var(--bg-soft); border:1px solid var(--border); border-radius:8px; padding:11px 13px;">
+          <strong style="font-size:12.5px; text-transform:uppercase; color:var(--text-muted);">1. Experimental 3D Co-Structures (RCSB PDB — 1-Click Tab 1 Audit)</strong>
+          ${rcsbCardHtml}
+        </div>
+        <div style="background:var(--bg-soft); border:1px solid var(--border); border-radius:8px; padding:11px 13px; font-size:12.8px; line-height:1.55;">
+          <strong style="font-size:12.5px; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:4px;">2. Orthogonal Database Evidence (Compartment · STRING Physical · ChEMBL)</strong>
+          ${dbCardHtml}
+        </div>
+        <div style="background:var(--bg-soft); border:1px solid var(--border); border-radius:8px; padding:11px 13px; line-height:1.5;">
+          <strong style="font-size:12.5px; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:4px;">3. 3D Monomer Folding Readiness (AlphaFold DB)</strong>
+          ${afCardHtml}
+        </div>
+      `;
+      outEl.style.display = "flex";
+    }
 
   </script>
 </body>
