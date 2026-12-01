@@ -988,7 +988,10 @@
           <div class="section-kicker">Selected Interface Deep-Dive</div>
           <h2 id="activeComplexTitle">Complex Result</h2>
         </div>
-        <span id="activeShaBadge" style="font-family:var(--font-mono); font-size:12px; background:var(--bg-subtle); padding:5px 10px; border-radius:6px; border:1px solid var(--border);">Seq SHA-256: —</span>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
+          <span id="activeModeBadge" style="font-family:var(--font-mono); font-size:11.5px; font-weight:700; background:var(--primary-soft); color:var(--primary); border:1px solid #bae6fd; padding:4px 9px; border-radius:6px;"></span>
+          <span id="activeShaBadge" style="font-family:var(--font-mono); font-size:12px; background:var(--bg-subtle); padding:5px 10px; border-radius:6px; border:1px solid var(--border);">Seq SHA-256: —</span>
+        </div>
       </div>
 
       <div class="meta-strip">
@@ -1004,7 +1007,8 @@
           <div class="descriptor-grid" id="stableDescriptorsGrid"></div>
         </div>
 
-        \1\n        <div id="experimentalPoseComparisonBox" style="display:none; margin-bottom:14px; padding:14px 16px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid var(--primary); font-size:12.8px; line-height:1.55;"></div>
+        <div id="plainEnglishConclusionBox" style="margin-bottom:14px; padding:15px 18px; border-radius:8px; background:var(--bg-soft); border:1px solid var(--border); border-left:4px solid var(--primary); font-size:13.5px; line-height:1.6;"></div>
+        <div id="experimentalPoseComparisonBox" style="display:none; margin-bottom:14px; padding:14px 16px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid var(--primary); font-size:12.8px; line-height:1.55;"></div>
         <div id="patternCallout" style="margin-bottom:12px; padding:13px 16px; border-radius:8px; background:var(--bg-soft); border:1px solid var(--border); border-left:4px solid var(--primary); font-size:13.5px;"></div>
         <details class="math-accordion">
           <summary><span id="derivationSummaryTitle">Transparent Step-by-Step Mathematical Derivation (SASA, PRODIGY, 8/9-Channel Physics &amp; UIS)</span></summary>
@@ -1551,7 +1555,7 @@
       </section>
 
       <section class="about-section" id="phase2CalibrationSection">
-        <div class="about-section-head"><span>06</span><div><div class="section-kicker">Frozen Zero-Shot Validation &amp; Threshold Basis</div><h2>UIS Threshold Rationale &amp; Calibration Against Measured Affinities</h2></div></div>
+        <div class="about-section-head"><span>07</span><div><div class="section-kicker">Frozen Zero-Shot Validation &amp; Threshold Basis</div><h2>UIS Threshold Rationale &amp; Calibration Against Measured Affinities</h2></div></div>
         <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:10px;">
           All reported ΔG<sub>uni</sub> and K<sub>d</sub> values are <strong>rigid-structure, model-derived estimates</strong> from frozen model <code>UniPPI-v1.0</code> — evaluated strictly zero-shot with zero post-hoc re-weighting across <strong>1,720 experimental complexes</strong> plus <strong>19 ternary glue / non-glue controls</strong>.
           The <code>UIS = 0.5000</code> cutoff marks the balanced boundary separating confident local contacts from damped decoys (high-confidence <code>≥ 0.6500</code>); for experimental Mode C crystal structures without PAE matrices, <code>UIS ≥ 0.7000</code> provides high specificity against large crystal-packing artifacts.
@@ -4016,7 +4020,7 @@
       const ssPairNames = Array.from(new Set((r.contacts || []).filter(c => (c.ss || 0) > 0 && (c.weight == null || c.weight >= 0.25)).map(c => `${c.resA}–${c.resB}`)));
       const ssPairTxt = ssPairNames.length ? ` (${ssPairNames.join(", ")})` : "";
       document.getElementById("activeComplexTitle").textContent = `${r.complex_id} (${cAName}: ${fLenA} ${uA} ↔ ${cBName}: ${fLenB} ${uB} · ${r.modality || "PROTEIN-PROTEIN"})`;
-      document.getElementById("activeModeBadge").textContent = r.mode;
+      const _mbEl = document.getElementById("activeModeBadge"); if (_mbEl) _mbEl.textContent = r.mode;
       document.getElementById("activeShaBadge").textContent = `Rank #${ACTIVE_INDEX+1} · ${r.binding_class} · Seq SHA-256: ${r.sha256_id || "—"}`;
 
       const kdStr = formatKdString(r.Kd_nM);
@@ -4294,8 +4298,21 @@
     }
 
     function jumpToAnalyticalPanel(targetId) {
+      const repSel = document.getElementById("reportModeSelect");
+      if ((targetId === "svg-maps" || targetId === "contactSvgWrap" || targetId === "contactInspectorTable") && repSel && repSel.value === "score") {
+        repSel.value = "detailed";
+        if (typeof renderActiveComplex === "function" && ALL_RESULTS[ACTIVE_INDEX]) renderActiveComplex();
+      }
       const el = document.getElementById(targetId);
-      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!el) return;
+      const hostCard = (el.closest && el.closest("section.card")) || el;
+      if (hostCard && hostCard.style && hostCard.style.display === "none") hostCard.style.display = "block";
+      if (el.style && el.style.display === "none") el.style.display = "block";
+      const doScroll = () => {
+        if (el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(doScroll);
+      else doScroll();
     }
 
     function releaseViewerWebGLContext(container) {
@@ -6754,9 +6771,11 @@
       // Direct raw AA sequence if FASTA header, >=20 AA any case, or >=15 ALL-CAPS AA (avoids false positives on Streptavidin/Penicillin/Epinephrine)
       const isDirectProtSeq = isPure20AA && (hadFastaHeader || compact.length >= 20 || (isAllUpper && compact.length >= 15));
       const looksSmiles = !/\s/.test(s) && s.length >= 3 && (/[=#@\[\]()\\/]/.test(s) || (/^[BCNOPSFIClBr0-9cnops()=\-#@+\[\]\\/]+$/.test(s) && /[0-9]/.test(s) && /[CcNnOoSs]/.test(s) && !/^[A-Za-z]+-\d+$/.test(s) && !uniprotRe.test(s)));
+      // Unbranched organic SMILES without digits/punctuation (e.g. CCO, CCC, CCCO, COC, OCCO, CCCl)
+      const isSimpleAcyclicSmiles = !/\s/.test(s) && s.length >= 2 && s.length <= 20 && /^(?:Cl|Br|[CNOPSFI])+$/.test(s) && /C/.test(s) && (/CC/.test(s) || /^[CNOS]+$/.test(s)) && !uniprotRe.test(compact);
 
       if (explicitType === "nucleic") return { kind: "nucleic", clean: compact.toUpperCase(), raw: s, isPure20AA: false };
-      if (explicitType === "ligand") return { kind: looksSmiles ? "ligand_smiles" : "ligand_name", clean: s, raw: s, isPure20AA: false };
+      if (explicitType === "ligand") return { kind: (looksSmiles || isSimpleAcyclicSmiles) ? "ligand_smiles" : "ligand_name", clean: s, raw: s, isPure20AA: false, allowNameFallback: isSimpleAcyclicSmiles && !looksSmiles };
       if (explicitType === "protein") {
         if (uniprotRe.test(compact)) return { kind: "protein_acc", clean: compact.toUpperCase(), raw: s, isPure20AA: false };
         if (isDirectProtSeq) return { kind: "protein_seq", clean: compact.toUpperCase(), raw: s, isPure20AA: true };
@@ -6766,6 +6785,7 @@
       if (isNucSeq) return { kind: "nucleic", clean: compact.toUpperCase(), raw: s, isPure20AA: false };
       if (isDirectProtSeq) return { kind: "protein_seq", clean: compact.toUpperCase(), raw: s, isPure20AA: true };
       if (looksSmiles) return { kind: "ligand_smiles", clean: s, raw: s, isPure20AA: false };
+      if (isSimpleAcyclicSmiles) return { kind: "ambiguous_smiles_or_gene", clean: s, raw: s, isPure20AA: false };
       return { kind: "ambiguous_name", clean: s, raw: s, isPure20AA };
     }
 
@@ -6877,7 +6897,22 @@
       }
       if (cls.kind === "ligand_smiles" || cls.kind === "ligand_name") {
         const l = await evQueryPubchem(cls.clean, cls.kind === "ligand_smiles");
-        return l.ok ? { ok: true, entity: l.entity } : { ok: false, err: `PubChem lookup failed for "${cls.clean}": ${l.err}` };
+        if (l.ok) return { ok: true, entity: l.entity };
+        if (cls.allowNameFallback) {
+          const lName = await evQueryPubchem(cls.clean, false);
+          if (lName.ok) return { ok: true, entity: lName.entity };
+        }
+        return { ok: false, err: `PubChem lookup failed for "${cls.clean}": ${l.err}` };
+      }
+      if (cls.kind === "ambiguous_smiles_or_gene") {
+        const [uRes, lSmi] = await Promise.all([evQueryUniprot(cls.clean, "protein_name", species), evQueryPubchem(cls.clean, true)]);
+        if (uRes.ok && uRes.exactMatch && (uRes.entity.gene || "").toLowerCase() === cls.clean.toLowerCase()) {
+          return { ok: true, entity: uRes.entity };
+        }
+        if (lSmi.ok) return { ok: true, entity: lSmi.entity };
+        if (uRes.ok) return { ok: true, entity: uRes.entity };
+        const lNm = await evQueryPubchem(cls.clean, false);
+        return lNm.ok ? { ok: true, entity: lNm.entity } : { ok: false, err: `Could not resolve "${cls.clean}" as SMILES or UniProt gene.` };
       }
       // Ambiguous free-text name: query UniProt & PubChem in parallel; apply Biotin-vs-CA2 disambiguation guard
       const [uRes, lRes] = await Promise.all([evQueryUniprot(cls.clean, "protein_name", species), evQueryPubchem(cls.clean, false)]);
