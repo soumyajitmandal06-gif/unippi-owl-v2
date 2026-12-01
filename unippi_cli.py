@@ -933,18 +933,26 @@ def detect_pair_modality(ca_id: str, cb_id: str, res_a: List[Residue], res_b: Li
     all_t = types_a | types_b
     if "NUCLEIC" in all_t:
         nuc_res = [r for r in (res_a + res_b) if r.entity_type == "NUCLEIC"]
-        is_rna = any(
+        dna_names = {"DA", "DC", "DG", "DT", "T", "THY", "DI", "5CM", "BRU"}
+        has_rna = any(
             r.canonical_name in ("U", "URA") or any(a.name == "O2'" for a in r.atoms)
             for r in nuc_res
         )
-        nuc_tag = "RNA" if is_rna else "DNA"
+        has_dna = any(
+            (r.res_name in dna_names or r.canonical_name in dna_names)
+            and not any(a.name == "O2'" for a in r.atoms)
+            for r in nuc_res
+        )
+        if not has_rna and not has_dna:
+            has_dna = True
+        nuc_tag = "RNA/DNA" if (has_rna and has_dna) else ("RNA" if has_rna else "DNA")
         if "PROTEIN" in all_t:
             return f"PROTEIN-{nuc_tag}"
         if "LIGAND" in all_t:
             return f"{nuc_tag}-LIGAND"
         if "ION" in all_t:
             return f"{nuc_tag}-METAL"
-        return f"{nuc_tag}-{nuc_tag}"
+        return "RNA-DNA" if (has_rna and has_dna) else f"{nuc_tag}-{nuc_tag}"
     if "LIGAND" in all_t:
         if "PROTEIN" in all_t:
             return "PROTEIN-LIGAND"
@@ -1369,10 +1377,10 @@ def analyze_interface_pair(
 
     modality = detect_pair_modality(chain_a_id, chain_b_id, residues_a, residues_b)
     is_intra_domain = (modality == "INTRA-DOMAIN (MONOMER)")
-    is_nucleic_pair = modality in ("PROTEIN-RNA", "PROTEIN-DNA", "RNA-RNA", "DNA-DNA", "RNA-DNA")
+    is_nucleic_pair = modality in ("PROTEIN-RNA", "PROTEIN-DNA", "PROTEIN-RNA/DNA", "RNA-RNA", "DNA-DNA", "RNA-DNA")
     is_duplex_pair = modality in ("RNA-RNA", "DNA-DNA", "RNA-DNA")
-    is_ligand_pair = modality in ("PROTEIN-LIGAND", "RNA-LIGAND", "DNA-LIGAND", "TERNARY-GLUE", "LIGAND-LIGAND")
-    is_metal_pair = modality in ("PROTEIN-METAL", "RNA-METAL", "DNA-METAL", "LIGAND-METAL", "METAL-BRIDGE")
+    is_ligand_pair = modality in ("PROTEIN-LIGAND", "RNA-LIGAND", "DNA-LIGAND", "RNA/DNA-LIGAND", "TERNARY-GLUE", "LIGAND-LIGAND")
+    is_metal_pair = modality in ("PROTEIN-METAL", "RNA-METAL", "DNA-METAL", "RNA/DNA-METAL", "LIGAND-METAL", "METAL-BRIDGE")
     is_non_ppi = is_nucleic_pair or is_ligand_pair or is_metal_pair
 
     n_sb, n_hb, n_hp, n_pi, n_ss, n_cov, n_clash, n_cb8 = 0, 0, 0, 0, 0, 0, 0, 0
