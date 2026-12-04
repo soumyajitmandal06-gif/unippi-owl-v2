@@ -209,6 +209,7 @@ def main():
         total += check_one(js_engine, "5ZC9.cif [pH=5.5, 500mM]", "benchmarks/5ZC9.cif", ph=5.5, salt=500.0)
         total += check_one(js_engine, "5ZC9.cif [Split A:1-236,237-406]", "benchmarks/5ZC9.cif", split_chain="A:1-236,237-406")
 
+    assert total > 0, "Parity suite tested 0 interfaces! Ensure benchmarks/ contains .cif/.pdb/.zip files."
     print(f"\nVERIFIED 100% FULL-COVERAGE CLI <-> BROWSER PARITY ACROSS {total} INTERFACES (INCLUDING TERNARY GLUES, METAL BRIDGES, pH/SALT & DOMAIN SPLIT).")
 
 if __name__ == "__main__":

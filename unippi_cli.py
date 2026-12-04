@@ -2365,6 +2365,22 @@ def process_structure_file(
     split_chain: Optional[str] = None,
     partner_groups: Optional[str] = None
 ) -> List[Dict]:
+    # Clamp biophysical parameters to valid ranges (matching index.html getValidatedPhysicsParams)
+    def _clamp_warn(name, val, lo, hi, default):
+        if val is None or not math.isfinite(val):
+            print(f"[WARN] Invalid {name}={val}; using default {default}.", file=sys.stderr)
+            return default
+        if val < lo or val > hi:
+            clamped = max(lo, min(hi, float(val)))
+            print(f"[WARN] Out-of-range {name}={val} clamped to {clamped} (valid [{lo}, {hi}]).", file=sys.stderr)
+            return clamped
+        return float(val)
+    temp_k = _clamp_warn("temp", temp_k, 270.0, 350.0, 298.15)
+    lambda_pae = _clamp_warn("lambda_pae", lambda_pae, 2.0, 25.0, 8.0)
+    ionic_mM = _clamp_warn("ionic_strength", ionic_mM, 10.0, 1000.0, 150.0)
+    ph_val = _clamp_warn("ph", ph_val, 4.0, 9.5, 7.2)
+    cutoff_a = _clamp_warn("cutoff", cutoff_a, 3.5, 8.0, 5.5)
+    proline_penalty = _clamp_warn("proline_penalty", proline_penalty, 0.0, 3.0, 0.0)
     ext = os.path.splitext(filepath)[1].lower()
     if ext in (".cif", ".mmcif"):
         atoms, meta = parse_mmcif_file(filepath)
@@ -2782,7 +2798,7 @@ def _collect_struct_files(target: str) -> Tuple[List[str], Optional[str]]:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="UniPPI-OWL CLI v2.2: Universal Multi-Modal Structure-to-Affinity & Interface Auditing Engine"
+        description="UniPPI-OWL CLI (UniPPI-v1.0): Universal Multi-Modal Structure-to-Affinity & Interface Auditing Engine"
     )
     parser.add_argument("-i", "--input", type=str, help="Input directory, .zip archive, or single .cif/.pdb file")
     parser.add_argument("-o", "--output", "--out", type=str, default="./unippi_results", help="Output directory")

@@ -1671,6 +1671,7 @@
 
   <script>
     const MODEL_VERSION = "UniPPI-v1.0";
+    function escHtml(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
     const UIS_THRESHOLD = 0.5000;
     const UIS_HIGH_CONF = 0.6500;
     const R_GAS_KCAL = 1.98720425864083e-3;
@@ -3334,6 +3335,7 @@
     // =========================================================================
 
     async function fetchRcsbIntoTab1() {
+      LAST_UPLOADED_FILES = null; LAST_SKIPPED_PAE_JSON = 0; const _fc = document.getElementById("forceCoordModeCheck"); if (_fc) _fc.checked = false;
       const idIn = (document.getElementById("tab1PdbIdInput")?.value || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
       if (idIn.length !== 4) { showToast("Enter a valid 4-character RCSB PDB ID (e.g. 1YCR, 5ZC9, 1URN).", "warn"); return; }
       const qList = document.getElementById("batchFileQueueList");
@@ -3360,6 +3362,7 @@
     }
 
     async function loadSampleLigand1M17() {
+      LAST_UPLOADED_FILES = null; LAST_SKIPPED_PAE_JSON = 0; const _fc = document.getElementById("forceCoordModeCheck"); if (_fc) _fc.checked = false;
       switchWorkspaceTab("auditor");
       const qList = document.getElementById("batchFileQueueList");
       if (qList) qList.innerHTML = `<div style="color:var(--primary); font-weight:600;">Loading experimental ligand complex 1M17.cif (EGFR Kinase + Erlotinib AQ4)...</div>`;
@@ -3913,7 +3916,8 @@
 
     async function recomputeActiveSuite() {
       if (LAST_UPLOADED_FILES) await handleFileSelect(LAST_UPLOADED_FILES);
-      else if (ALL_RESULTS.length) loadSampleAF3Ensemble();
+      else if (ALL_RESULTS.length) await loadSampleAF3Ensemble();
+      if (typeof renderModeAuditBanner === "function") renderModeAuditBanner();
     }
 
     function formatKdString(kdNm) {
@@ -4086,7 +4090,7 @@
         const fSel = document.getElementById("modelFilterSelect");
         if (fSel) {
           fSel.innerHTML = `<option value="ALL">All Models (${uniqueModels.length})</option>` +
-            uniqueModels.map(m => `<option value="${m}">${m}</option>`).join("");
+            uniqueModels.map(m => `<option value="${escHtml(m)}">${escHtml(m)}</option>`).join("");
           fSel.value = LEADERBOARD_MODEL_FILTER;
         }
         for (const [bid, mName] of [["btnLbViewGrouped","grouped"], ["btnLbViewConsensus","consensus"], ["btnLbViewFlat","flat"]]) {
@@ -6778,7 +6782,7 @@
         return arr.length > 1 ? `${m.toFixed(dec)} ± ${sd.toFixed(dec)}` : m.toFixed(dec);
       };
       const fmtP = p => p === null ? "N/A (N<2)" : (p < 0.0001 ? "< 1e-4 ***" : (p < 0.001 ? `${p.toFixed(4)} ***` : (p < 0.01 ? `${p.toFixed(4)} **` : (p < 0.05 ? `${p.toFixed(4)} *` : `${p.toFixed(3)} (ns)`))));
-      const fmtG = g => g === null ? "N/A" : (!Number.isFinite(g) ? (g > 0 ? "N/A (0 SD)" : "−∞ (0 SD)") : `${g>=0?"+":""}${g.toFixed(2)}`);
+      const fmtG = g => g === null ? "N/A" : (!Number.isFinite(g) ? "N/A (0 SD)" : `${g>=0?"+":""}${g.toFixed(2)}`);
 
       const dgA = meanArr(subA.map(r=>r.dG_uni_kcal)), dgB = meanArr(subB.map(r=>r.dG_uni_kcal));
       const ddg = dgB - dgA;
@@ -6974,6 +6978,17 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
+      if (typeof JSZip === "undefined" || typeof $3Dmol === "undefined") {
+        const ban = document.getElementById("modeAuditBanner");
+        if (ban) {
+          ban.style.display = "block";
+          ban.style.background = "#fef2f2";
+          ban.style.border = "1px solid #fecaca";
+          ban.style.borderLeft = "4px solid #dc2626";
+          ban.style.color = "#7f1d1d";
+          ban.innerHTML = "<strong>Offline Mode Detected:</strong> External CDN libraries (JSZip / 3Dmol.js) could not load. Individual <code>.cif/.pdb</code> scoring still works locally, but <code>.zip</code> unpacking and 3D molecular rendering require an internet connection.";
+        }
+      }
       const dz = document.getElementById("dropzone");
       dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("dragover"); });
       dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
@@ -6988,7 +7003,7 @@
 
   
     // =========================================================================
-    // LIVE MULTI-MODAL PUBLIC-API EVIDENCE & STRUCTURE HUB (v2.1-evidence-hub)
+    // LIVE MULTI-MODAL PUBLIC-API EVIDENCE & STRUCTURE HUB (UniPPI-v1.0-evidence-hub)
     // Strictly orthogonal to frozen UniPPI-v1.0 3D atomic physics in Tab 1.
     // =========================================================================
     let EV_LAST_STATE = null;

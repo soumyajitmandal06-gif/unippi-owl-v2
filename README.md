@@ -1,8 +1,8 @@
-# UniPPI-OWL v2.1 (MARVAS) — Universal Multi-Modal Structure-to-Affinity & Interface Auditing Engine
+# UniPPI-OWL (UniPPI-v1.0) — Universal Multi-Modal Structure-to-Affinity & Interface Auditing Engine
 
 **Live Zero-Server Web App:** [https://soumyajitmandal06-gif.github.io/unippi-owl-v2/](https://soumyajitmandal06-gif.github.io/unippi-owl-v2/)
 
-UniPPI-OWL v2.1-MARVAS is a dual-layer (**100% client-side Browser SPA + pure-Python CLI**) post-prediction biophysical auditing engine for **AlphaFold 3**, **Boltz-1/2**, **Chai-1**, and experimental **PDB/mmCIF** complexes. All calculations run locally with zero external server uploads.
+UniPPI-OWL (`UniPPI-v1.0`) is a dual-layer (**100% client-side Browser SPA + pure-Python CLI**) post-prediction biophysical auditing engine for **AlphaFold 3**, **Boltz-1/2**, **Chai-1**, and experimental **PDB/mmCIF** complexes. All calculations run locally with zero external server uploads.
 
 ## Supported Biomolecular Modalities (10 Regimes)
 - **Protein-Protein (`PPI`)**: Enthalpy-entropy compensated 8-channel solvation + contact-gated PRODIGY hybrid, PAE-weighted `w_ij` IDR damping, Local Interaction Score (`LIS`), and strained helical Proline kink detection.
