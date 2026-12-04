@@ -38,7 +38,11 @@ with tempfile.TemporaryDirectory(prefix="basics_1ycr_") as td:
     top = rows[0]
     assert top["threshold_call"] == "ABOVE_THRESHOLD", f"1YCR MDM2-p53 failed call: {top}"
     assert top["pattern_id"] == "Pattern A", f"1YCR expected Pattern A, got {top['pattern_id']}"
-    print(f"[PASS 1 & 2] 3D MDM2-p53 (1YCR) via --out/--salt -> {top['chain_pair']} | UIS={top['UIS']} | dG={top['dG_uni_kcal']} kcal/mol | Kd={float(top['Kd_nM']):.1f} nM | Loci={top['lociA']} <-> {top['lociB']}")
+    loci_a = top.get("lociA") or top.get("loci_a") or top.get("binding_loci_A") or "N/A"
+    loci_b = top.get("lociB") or top.get("loci_b") or top.get("binding_loci_B") or "N/A"
+    print(f"[PASS 1 & 2] 3D MDM2-p53 (1YCR) via --out/--salt -> {top['chain_pair']} | UIS={top['UIS']} | dG={top['dG_uni_kcal']} kcal/mol | Kd={float(top['Kd_nM']):.1f} nM | Loci={loci_a} <-> {loci_b}")
+    if "lociA" not in top:
+        print(f"  [SCHEMA NOTE] CLI CSV headers (check parity vs browser): {list(top.keys())}")
 
 # TEST 3: Ca-only backbone trace triggers incomplete_atoms_warning
 with tempfile.TemporaryDirectory(prefix="basics_ca_") as td:
@@ -72,6 +76,8 @@ if (html.includes("--out ./results/") || html.includes("--salt 150")) {
   throw new Error("Old broken --out/--salt CLI docs still present in Tab 4!");
 }
 const js = html.match(/<script>([\s\S]*?)<\/script>/g).pop().replace(/<\/?script>/g, "");
+globalThis.window = { addEventListener: () => {} };
+globalThis.document = { getElementById: () => null, querySelectorAll: () => [] };
 const fn = new Function(js + "\nreturn { validateStudioSlotInput };");
 const { validateStudioSlotInput } = fn();
 // Protein pasted into RNA box must error
@@ -92,3 +98,48 @@ proc_n = subprocess.run(["node", "-e", node_check], capture_output=True, text=Tr
 assert proc_n.returncode == 0, f"Node basics check failed:\n{proc_n.stderr}"
 print(proc_n.stdout.strip())
 print("\nALL BASICS & SANITY REGRESSION TESTS PASSED.")
+
+# TEST 7 & 8: Headless Node.js end-to-end check of Tab 2 on full-length MDM2 + p53 & CSV Header Parity
+e2e_node = r"""
+const fs = require("fs");
+const html = fs.readFileSync("index.html", "utf8");
+const js = html.match(/<script>([\s\S]*?)<\/script>/g).pop().replace(/<\/?script>/g, "");
+
+const MDM2 = "MCNTNMSVPTDGAVTTSQIPASEQETLVRPKPLLLKLLKSVGAQKDTYTMKEVLFYLGQYIMTKRLYDEKQQHIVYCSNDLLGDLFGVPSFSVKEHRKIYTMIYRNLVVVNQQESSDSGTSVSENRCHLEGGSDQKDLVQELQEEKPSSSHLVSRPSTSSRRRAISETEENSDELSGERQRKRHKSDSISLSFDESLALCVIREICCERSSSSESTGTPSNPDLDAGVSEHSGDWLDQDSVSDQFSVEFEVESLDSEDYSLSEEGQELSDEDDEVYQVTVYQAGESDTDSFEEDPEISLADYWKCTSCNEMNPPLPSHCNRCWALRENWLPEDKGKDKGEISEKAKLENSTQAEEGFDVPDCKKTIVNDSRESCVEENDDKITQASQSQESEDYSQPSTSSSIIYSSQEDVKEFEREETQDKEESVESSLPLNAIEPCVICQGRPKNGCIVHGKTGHLMACFTCAKKLKKRNKPCPVCRQPIQMIVLTYFP";
+const P53  = "MEEPQSDPSVEPPLSQETFSDLWKLLPENNVLSPLPSQAMDDLMLSPDDIEQWFTEDPGPDEAPRMPEAAPPVAPAPAAPTPAAPAPAPSWPLSSSVPSQKTYQGSYGFRLGFLHSGTAKSVTCTYSPALNKMFCQLAKTCPVQLWVDSTPPPGTRVRAMAIYKQSQHMTEVVRRCPHHERCSDSDGLAPPQHLIRVEGNLRVEYLDDRNTFRHSVVVPYEPPEVGSDCTTIHYNYMCNSSCMGGMNRRPILTIITLEDSSGNLLGRNSFEVRVCACPGRDRRTEEENLRKKGEPHHELPPGSTKRALPNNTSSSPQPKKKPLDGEYFTLQIRGRERFEMFRELNEALELKDAQAGKEPGGSRAHSSHLKSKKGQSTSRHKKLMFKTEGPDSD";
+
+const dom = {};
+const mkEl = (id, val="") => (dom[id] = { id, value: val, innerHTML: "", textContent: "", style: {} });
+mkEl("slotXType", "protein"); mkEl("slotYType", "protein");
+mkEl("slotXName", "MDM2_HUMAN"); mkEl("slotYName", "P53_HUMAN");
+mkEl("slotXSeq", MDM2); mkEl("slotYSeq", P53);
+mkEl("slotXCount", "1"); mkEl("slotYCount", "1");
+mkEl("slotXMut", ""); mkEl("slotYMut", "");
+for (const k of ["studioOutputPanel","studioPrescreenGrid","studioSummaryCards","studioSiteMapWrap","studioWarningBanner","studioVerdictBox","studioPreviewFormat","studioJobPreview"]) mkEl(k);
+
+globalThis.window = { addEventListener: () => {} };
+globalThis.document = { getElementById: id => dom[id] || null, querySelectorAll: () => [] };
+const api = new Function(js + "\nreturn { runUniversalStudioPreScreen, buildMasterDelimited };")();
+
+// Test 7: Full-length MDM2 + p53 in Tab 2 must output CO-FOLD REQUIRED, zero UNLIKELY, and valid Boltz YAML
+api.runUniversalStudioPreScreen();
+const vHtml = dom.studioVerdictBox.innerHTML;
+if (!vHtml.includes("CO-FOLD REQUIRED")) throw new Error("Tab 2 MDM2-p53 missing CO-FOLD REQUIRED badge!");
+if (vHtml.includes("UNLIKELY") || vHtml.includes("Will They Interact?")) throw new Error("Tab 2 MDM2-p53 still printed fake UNLIKELY call!");
+if (!dom.studioJobPreview.textContent.includes(MDM2.slice(0, 30)) || !dom.studioJobPreview.textContent.includes(P53.slice(0, 30))) {
+  throw new Error("Tab 2 failed to export full-length MDM2+p53 sequences to Boltz YAML!");
+}
+
+// Test 8: Browser CSV header parity check (exact snake_case loci_a, loci_b, conf_contacts, BSA_A2, incomplete_atoms_warning)
+const csvHdr = api.buildMasterDelimited(",").split("\n")[0].split(",");
+for (const reqCol of ["loci_a", "loci_b", "conf_contacts", "BSA_A2", "mean_intf_pLDDT", "mean_intf_PAE_A", "steric_clashes", "incomplete_atoms_warning"]) {
+  if (!csvHdr.includes(reqCol)) throw new Error("Browser CSV header missing CLI parity column: " + reqCol);
+}
+if (!/<select\s+id="slotYType"[^>]*>\s*<option\s+value="protein">/.test(html)) {
+  throw new Error("Partner Y dropdown does not default to Protein!");
+}
+console.log("[PASS 7 & 8] Headless Tab 2 MDM2+p53 honesty + Boltz export + Browser/CLI CSV header parity verified.");
+"""
+proc_e2e = subprocess.run(["node", "-e", e2e_node], capture_output=True, text=True)
+assert proc_e2e.returncode == 0, f"Headless E2E web check failed:\n{proc_e2e.stderr}"
+print(proc_e2e.stdout.strip())

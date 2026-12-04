@@ -830,11 +830,19 @@
       </aside>
     </section>
 
-    <div class="tab-bar" role="tablist" aria-label="UniPPI-OWL Workspace Tabs">
-      <button id="tabBtnAuditor" class="tab-btn active" onclick="switchWorkspaceTab('auditor')">1. 3D Interface Auditor</button>
-      <button id="tabBtnStudio" class="tab-btn" onclick="switchWorkspaceTab('studio')">2. X vs. Y Studio</button>
-      <button id="tabBtnDiff" class="tab-btn" onclick="switchWorkspaceTab('diff')">3. Ensemble Diff</button>
-      <button id="tabBtnAbout" class="tab-btn" onclick="switchWorkspaceTab('about')">4. Method, Scope &amp; CLI</button>
+    <div class="tab-bar" role="tablist" aria-label="UniPPI-OWL Workspace Navigation" style="align-items:center; flex-wrap:wrap;">
+      <button id="tabBtnAuditor" class="tab-btn active" onclick="switchWorkspaceTab('auditor')">3D Interface Auditor</button>
+      <button id="btnToggleAdvancedTools" class="tab-btn" type="button" onclick="toggleAdvancedToolsDrawer()" aria-expanded="false" style="margin-left:auto; font-size:12.5px; border:1px dashed var(--border-strong); background:var(--bg-soft);">Advanced Tools (Studio · Diff · Method) &#9662;</button>
+    </div>
+    <div id="advancedToolsDrawer" style="display:none; gap:8px; flex-wrap:wrap; align-items:center; padding:10px 14px; margin-top:-10px; margin-bottom:14px; background:var(--bg-soft); border:1px solid var(--border); border-radius:8px;">
+      <span style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); margin-right:4px;">Secondary Tools:</span>
+      <button id="tabBtnStudio" class="tab-btn" onclick="switchWorkspaceTab('studio')">X vs. Y Studio &amp; Public-API Hub</button>
+      <button id="tabBtnDiff" class="tab-btn" onclick="switchWorkspaceTab('diff')">Ensemble Diff</button>
+      <button id="tabBtnAbout" class="tab-btn" onclick="switchWorkspaceTab('about')">Method, Calibration &amp; CLI</button>
+    </div>
+    <div id="advancedToolActiveBanner" style="display:none; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:8px 14px; margin-bottom:14px; background:var(--primary-soft); border:1px solid #bae6fd; border-radius:8px; font-size:12.5px;">
+      <span>Viewing secondary tool: <strong id="advancedToolActiveName">Advanced Tool</strong></span>
+      <button class="btn btn-secondary btn-sm" type="button" onclick="switchWorkspaceTab('auditor')">&larr; Back to 3D Interface Auditor</button>
     </div>
 
     <div id="tabPanelAuditor" style="display:flex; flex-direction:column; gap:26px;">
@@ -881,6 +889,10 @@
             <option value="detailed">Detailed report — Conclusion, descriptors, 3D &amp; contacts</option>
             <option value="score">Score only — UIS, ΔG &amp; threshold call</option>
           </select>
+        </label>
+        <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; cursor:pointer; background:var(--bg-soft); border:1px solid var(--border); padding:5px 10px; border-radius:6px;" title="Ignore PAE/ipTM JSON inside uploaded AF3 .zip bundles to compare Mode B coordinate-only scoring directly against Mode A.">
+          <input type="checkbox" id="forceCoordModeCheck" onchange="if(LAST_UPLOADED_FILES && LAST_UPLOADED_FILES.length) handleFileSelect(LAST_UPLOADED_FILES);">
+          <span>Force Coordinate-Only (Mode B) on .zip</span>
         </label>
         <span class="param-summary-pill" id="paramSummaryText">Physics Core: 5.5 Å (Locked) · Display: 5.5 Å · 298.15 K · pH 7.2 · 150 mM NaCl · λ=8.0 Å</span>
       </div>
@@ -948,6 +960,19 @@
         </div>
       </div>
 
+      <div id="modeAuditBanner" style="display:none; margin-bottom:10px; padding:10px 14px; border-radius:8px; font-size:12.5px; line-height:1.5;"></div>
+      <div id="modelGroupControlsBar" style="display:none; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; padding:8px 12px; background:var(--bg-soft); border:1px solid var(--border); border-radius:8px; font-size:12.5px;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <span style="font-weight:700; color:var(--text-muted); margin-right:2px;">Leaderboard View:</span>
+          <button id="btnLbViewGrouped" class="btn btn-primary btn-sm" type="button" onclick="setLeaderboardViewMode('grouped')">Grouped by Model</button>
+          <button id="btnLbViewConsensus" class="btn btn-secondary btn-sm" type="button" onclick="setLeaderboardViewMode('consensus')">Ensemble Consensus (Mean &plusmn; SD)</button>
+          <button id="btnLbViewFlat" class="btn btn-secondary btn-sm" type="button" onclick="setLeaderboardViewMode('flat')">Flat Rank</button>
+        </div>
+        <label style="display:inline-flex; align-items:center; gap:6px; font-weight:600; color:var(--text-muted);">
+          Filter Model:
+          <select id="modelFilterSelect" onchange="setLeaderboardModelFilter(this.value)" style="padding:4px 8px; border-radius:6px; border:1px solid var(--border-strong); font-size:12px; background:#fff;"></select>
+        </label>
+      </div>
       <div id="ensembleSummaryBanner" style="display:none; background:var(--primary-soft); border:1px solid #bae6fd; border-left:4px solid var(--primary); padding:10px 14px; border-radius:6px; margin-bottom:12px; font-family:var(--font-mono); font-size:12.5px;"></div>
       <div id="ternaryAuditBanner" style="display:none; background:#faf5ff; border:1px solid #d8b4fe; border-left:4px solid #9333ea; padding:10px 14px; border-radius:6px; margin-bottom:12px; font-family:var(--font-mono); font-size:12px; color:#3b0764;"></div>
       <div class="scroll-hint">Tip: Rank &amp; Complex ID stay pinned while scrolling horizontally across all 20 biophysical columns.</div>
@@ -3554,6 +3579,8 @@
       const structEntries = [];
       const jsonParsed = [];
       let excludedTemplates = 0;
+      const forceCoordMode = !!document.getElementById("forceCoordModeCheck")?.checked;
+      let skippedPaeJsonCount = 0;
 
       for (const f of rawFiles) {
         const low = f.name.toLowerCase();
@@ -3577,14 +3604,14 @@
               if (/\.(cif|mmcif|pdb|ent|pqr)$/i.test(bName) && !bName.includes("_sanitized.pdb")) {
                 structEntries.push({ name: bName, text: await zObj.async("text"), fromZip: f.name });
               } else if (/\.json$/i.test(bName)) {
-                try { jsonParsed.push({ name: bName, lower: bName.toLowerCase(), data: JSON.parse(await zObj.async("text")) }); } catch(e) {}
+                if (forceCoordMode) { skippedPaeJsonCount++; } else { try { jsonParsed.push({ name: bName, lower: bName.toLowerCase(), data: JSON.parse(await zObj.async("text")) }); } catch(e) {} }
               }
             }
           } catch (e) { console.error("ZIP error:", e); }
         } else if (/\.(cif|mmcif|pdb|ent|pqr)$/i.test(f.name) && !f.name.includes("_sanitized.pdb")) {
           structEntries.push({ name: f.name, text: await f.text() });
         } else if (/\.json$/i.test(f.name) && !low.includes("job_request")) {
-          try { jsonParsed.push({ name: f.name, lower: low, data: JSON.parse(await f.text()) }); } catch(e) {}
+          if (forceCoordMode) { skippedPaeJsonCount++; } else { try { jsonParsed.push({ name: f.name, lower: low, data: JSON.parse(await f.text()) }); } catch(e) {} }
         }
       }
 
@@ -3637,6 +3664,7 @@
       }
       const queueLogs = [];
       ALL_RESULTS = [];
+      LAST_SKIPPED_PAE_JSON = skippedPaeJsonCount;
 
       const statusBan = document.getElementById("statusBanner");
       const statusTxt = document.getElementById("statusText");
@@ -3767,7 +3795,7 @@
           for (let j = i + 1; j < cIds.length; j++) {
             const ca = cIds[i], cb = cIds[j];
             const ta = chains[ca][0]?.entityType || "", tb = chains[cb][0]?.entityType || "";
-            if ((duplexMemberSet.has(ca) && (tb === "PROTEIN" || tb === "LIGAND")) || (duplexMemberSet.has(cb) && (ta === "PROTEIN" || ta === "LIGAND"))) continue;
+            // Prof. Tsugama Fix #3: keep all individual Protein/Ligand-Nucleic pairs; combined duplex summary added below
             let pairSasaComp = sasaCompFull;
             if (!isBinary) {
               let hasProx = false;
@@ -3876,8 +3904,9 @@
         if (qList) qList.innerHTML = `<div style="color:var(--rose); font-weight:700;">[Notice] No scoreable inter-chain interfaces were extracted. Ensure files are valid .cif/.pdb structures containing at least 2 chains (or a protein + ligand).</div>`;
         return;
       }
-      ALL_RESULTS.sort((a,b) => b.UIS - a.UIS);
-      ACTIVE_INDEX = 0;
+      ALL_RESULTS.sort((a, b) => b.UIS - a.UIS);
+      const _firstHetero = ALL_RESULTS.findIndex(x => !isIntraDuplexRow(x));
+      ACTIVE_INDEX = _firstHetero >= 0 ? _firstHetero : 0;
       resetTableScrolls(true);
       updateUI();
     }
@@ -3906,6 +3935,256 @@
       }
     }
 
+    let LAST_SKIPPED_PAE_JSON = 0;
+    let LEADERBOARD_VIEW_MODE = "grouped"; // "grouped" | "consensus" | "flat"
+    let LEADERBOARD_MODEL_FILTER = "ALL";
+    const COLLAPSED_MODEL_GROUPS = new Set();
+
+    function naturalModelCompare(a, b) {
+      return String(a || "").localeCompare(String(b || ""), undefined, { numeric: true, sensitivity: "base" });
+    }
+
+    function setLeaderboardViewMode(mode) {
+      LEADERBOARD_VIEW_MODE = mode;
+      renderLeaderboardTable();
+    }
+
+    function setLeaderboardModelFilter(val) {
+      LEADERBOARD_MODEL_FILTER = val || "ALL";
+      renderLeaderboardTable();
+    }
+
+    function toggleModelGroupCollapse(modelKey) {
+      if (COLLAPSED_MODEL_GROUPS.has(modelKey)) COLLAPSED_MODEL_GROUPS.delete(modelKey);
+      else COLLAPSED_MODEL_GROUPS.add(modelKey);
+      renderLeaderboardTable();
+    }
+
+    function toggleForceCoordModeFromBanner(enableCoordOnly) {
+      const cb = document.getElementById("forceCoordModeCheck");
+      if (cb) cb.checked = !!enableCoordOnly;
+      if (LAST_UPLOADED_FILES && LAST_UPLOADED_FILES.length) {
+        handleFileSelect(LAST_UPLOADED_FILES);
+      } else if (typeof showToast === "function") {
+        showToast("Upload an AF3 .zip bundle to compare Mode A vs. Mode B directly.");
+      }
+    }
+
+    function isIntraDuplexRow(r) {
+      return !!r && ["RNA-DNA", "DNA-DNA", "RNA-RNA"].includes(r.modality);
+    }
+
+    function pickModelPrimaryItem(items) {
+      if (!items || !items.length) return null;
+      const sorted = items.slice().sort((a, b) => (b.r ? b.r.UIS : b.UIS) - (a.r ? a.r.UIS : a.UIS));
+      return sorted.find(x => !isIntraDuplexRow(x.r || x)) || sorted[0];
+    }
+
+    function renderModeAuditBanner() {
+      const ban = document.getElementById("modeAuditBanner");
+      if (!ban) return;
+      const nModeA = ALL_RESULTS.filter(x => x.mode === "MODE_A_PRED_FULL").length;
+      const nModeB = ALL_RESULTS.filter(x => x.mode === "MODE_B_PRED_COORD").length;
+      const forceCb = !!document.getElementById("forceCoordModeCheck")?.checked;
+      const canToggleZip = !!(LAST_UPLOADED_FILES && LAST_UPLOADED_FILES.length);
+      if (nModeB > 0) {
+        ban.style.display = "block";
+        ban.style.background = "#fffbeb";
+        ban.style.border = "1px solid #fcd34d";
+        ban.style.borderLeft = "4px solid #d97706";
+        ban.style.color = "#78350f";
+        const whyTxt = forceCb
+          ? `<strong>Coordinate-Only Comparison Active (Mode B forced on .zip):</strong> ${LAST_SKIPPED_PAE_JSON} PAE/ipTM JSON file(s) were intentionally bypassed so you can compare coordinate-only scoring (<code>0.85 &times; [0.55&middot;pDockQ + 0.45&middot;&sigma;<sub>aff</sub>]</code>, zero PAE damping) directly against Mode A.`
+          : `<strong>Mode B Coordinate-Only Warning (PAE/ipTM JSON Absent):</strong> Standalone predicted <code>.cif/.pdb</code> files lack AF3 <code>*_full_data_*.json</code> PAE matrices, so UniPPI-v1.0 applies the conservative Mode B coordinate fallback (<code>0.85&times;</code> cap, no PAE damping, no ipTM/LIS). Upload the full AlphaFold 3 <code>.zip</code> bundle (or pair the sibling JSON) for full Mode A IDR-rescue scoring.`;
+        const btnHtml = (forceCb && canToggleZip)
+          ? ` <button class="btn btn-secondary btn-sm" type="button" style="margin-left:8px;" onclick="toggleForceCoordModeFromBanner(false)">Restore Full PAE Scoring (Mode A)</button>`
+          : "";
+        ban.innerHTML = `${whyTxt}${btnHtml}`;
+      } else if (nModeA > 0) {
+        ban.style.display = "block";
+        ban.style.background = "#f0fdf4";
+        ban.style.border = "1px solid #bbf7d0";
+        ban.style.borderLeft = "4px solid #16a34a";
+        ban.style.color = "#14532d";
+        const cmpBtn = canToggleZip
+          ? ` <button class="btn btn-secondary btn-sm" type="button" style="margin-left:8px;" onclick="toggleForceCoordModeFromBanner(true)">Compare in Coordinate-Only (Mode B)</button>`
+          : "";
+        ban.innerHTML = `<strong>Mode A Full Confidence Scoring Active:</strong> Paired PAE/pLDDT matrices loaded (<code>0.25&middot;ipTM + 0.30&middot;LIS + 0.25&middot;pDockQ + 0.20&middot;&sigma;<sub>aff</sub></code> with &lambda;<sub>PAE</sub> damping).${cmpBtn}`;
+      } else {
+        ban.style.display = "none";
+        ban.innerHTML = "";
+      }
+    }
+
+    function buildInterfaceRowTR(r, origIdx, rankLabel) {
+      const tr = document.createElement("tr");
+      if (origIdx === ACTIVE_INDEX) tr.className = "selected-row";
+      tr.onclick = () => { ACTIVE_INDEX = origIdx; updateUI(); };
+      const kdStr = formatKdString(r.Kd_nM);
+      const callBadge = r.threshold_call === "ABOVE_THRESHOLD"
+        ? `<span class="badge-call badge-above">ABOVE</span>`
+        : `<span class="badge-call badge-below">BELOW</span>`;
+      const fLenA = r.fullLenA || r.lenA || 0;
+      const fLenB = r.fullLenB || r.lenB || 0;
+      const nConf = r.confContactCount ?? (r.contacts || []).length;
+      const cAName = r.chainAId || (r.chain_pair || "A-B").split("-")[0];
+      const cBName = r.chainBId || (r.chain_pair || "A-B").split("-").slice(1).join("-") || "B";
+      const uA = r.unitA || "aa", uB = r.unitB || "aa";
+      const lociAOut = (r.lociA && r.lociA.includes(":")) ? r.lociA : `${cAName}:${r.lociA || "—"}`;
+      const lociStr = (r.lociA && r.lociA !== "None") ? `${lociAOut} ↔ ${cBName}:${r.lociB}` : "None";
+      const isCombinedDuplex = (r.chain_pair || "").includes("+") && ["PROTEIN-DNA","PROTEIN-RNA","PROTEIN-RNA/DNA","DNA-LIGAND","RNA-LIGAND","RNA/DNA-LIGAND"].includes(r.modality);
+      const isIntraDuplex = ["RNA-DNA","DNA-DNA","RNA-RNA"].includes(r.modality);
+      const extraTag = isCombinedDuplex
+        ? ` <span class="badge-call" style="background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;font-size:10px;">Combined Duplex</span>`
+        : (isIntraDuplex ? ` <span class="badge-call" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;font-size:10px;">Intra-Duplex</span>` : "");
+      const modeShort = r.mode === "MODE_A_PRED_FULL"
+        ? `<span class="badge-call" style="background:#dcfce7;color:#166534;border:1px solid #86efac;">Mode A (PAE)</span>`
+        : (r.mode === "MODE_B_PRED_COORD"
+          ? `<span class="badge-call" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">Mode B (Coord)</span>`
+          : `<span class="badge-call" style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;">Mode C (Exp)</span>`);
+      tr.innerHTML = `
+        <td>${rankLabel}</td>
+        <td><strong>${r.complex_id}</strong></td>
+        <td>${r.chain_pair} (${fLenA} ${uA} + ${fLenB} ${uB})</td>
+        <td><span class="badge-call" style="background:var(--bg-subtle);color:var(--primary);border:1px solid var(--border-strong);">${r.modality}</span>${extraTag}</td>
+        <td>${lociStr} (${nConf} pair${nConf === 1 ? "" : "s"})</td>
+        <td>${modeShort}</td>
+        <td><strong>${r.UIS.toFixed(3)}</strong></td>
+        <td>${r.UIS_margin >= 0 ? "+" : ""}${r.UIS_margin.toFixed(3)}</td>
+        <td>${callBadge}</td>
+        <td><strong>${r.dG_uni_kcal.toFixed(2)}</strong></td>
+        <td>${kdStr}</td>
+        <td>${(r.mode === "MODE_A_PRED_FULL" || r.hasJsonIptm) ? r.ipTM.toFixed(2) : "—"}</td>
+        <td>${r.mode === "MODE_A_PRED_FULL" ? r.LIS.toFixed(3) : "—"}</td>
+        <td>${r.pDockQ_PAE.toFixed(3)}</td>
+        <td>${r.wBSA_A2.toFixed(1)}</td>
+        <td>${r.salt_bridges}</td>
+        <td>${r.h_bonds}</td>
+        <td>${r.hydrophobic_contacts}</td>
+        <td>${r.helical_prolines}</td>
+        <td><strong>${r.pattern_id}</strong></td>
+      `;
+      return tr;
+    }
+
+    function renderLeaderboard() { renderLeaderboardTable(); }
+
+    function renderLeaderboardTable() {
+      const tbody = document.getElementById("leaderboardBody");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+
+      const uniqueModels = Array.from(new Set(ALL_RESULTS.map(x => x.complex_id))).sort(naturalModelCompare);
+      const isMultiModel = uniqueModels.length >= 2;
+      const ctrlBar = document.getElementById("modelGroupControlsBar");
+      if (ctrlBar) ctrlBar.style.display = isMultiModel ? "flex" : "none";
+
+      if (isMultiModel) {
+        if (LEADERBOARD_MODEL_FILTER !== "ALL" && !uniqueModels.includes(LEADERBOARD_MODEL_FILTER)) {
+          LEADERBOARD_MODEL_FILTER = "ALL";
+        }
+        const fSel = document.getElementById("modelFilterSelect");
+        if (fSel) {
+          fSel.innerHTML = `<option value="ALL">All Models (${uniqueModels.length})</option>` +
+            uniqueModels.map(m => `<option value="${m}">${m}</option>`).join("");
+          fSel.value = LEADERBOARD_MODEL_FILTER;
+        }
+        for (const [bid, mName] of [["btnLbViewGrouped","grouped"], ["btnLbViewConsensus","consensus"], ["btnLbViewFlat","flat"]]) {
+          const b = document.getElementById(bid);
+          if (b) b.className = (LEADERBOARD_VIEW_MODE === mName) ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
+        }
+      }
+
+      const indexed = ALL_RESULTS.map((r, idx) => ({ r, idx }))
+        .filter(item => !isMultiModel || LEADERBOARD_MODEL_FILTER === "ALL" || item.r.complex_id === LEADERBOARD_MODEL_FILTER);
+
+      if (!isMultiModel || LEADERBOARD_VIEW_MODE === "flat") {
+        indexed.forEach(({ r, idx }) => tbody.appendChild(buildInterfaceRowTR(r, idx, `#${idx + 1}`)));
+        return;
+      }
+
+      if (LEADERBOARD_VIEW_MODE === "consensus") {
+        const byInterface = new Map();
+        for (const item of indexed) {
+          const key = `${item.r.chain_pair}||${item.r.modality}`;
+          if (!byInterface.has(key)) byInterface.set(key, []);
+          byInterface.get(key).push(item);
+        }
+        const mSd = (arr, dec = 3) => {
+          if (!arr.length) return "—";
+          const m = arr.reduce((a, b) => a + b, 0) / arr.length;
+          const sd = arr.length > 1 ? Math.sqrt(arr.reduce((a, b) => a + Math.pow(b - m, 2), 0) / (arr.length - 1)) : 0.0;
+          return `${m.toFixed(dec)} ± ${sd.toFixed(dec)}`;
+        };
+        const groups = Array.from(byInterface.values()).sort((ga, gb) => {
+          const ma = ga.reduce((s, x) => s + x.r.UIS, 0) / ga.length;
+          const mb = gb.reduce((s, x) => s + x.r.UIS, 0) / gb.length;
+          return mb - ma;
+        });
+        groups.forEach((grp, gIdx) => {
+          const best = grp.slice().sort((a, b) => b.r.UIS - a.r.UIS)[0];
+          const r0 = best.r;
+          const nPass = grp.filter(x => x.r.threshold_call === "ABOVE_THRESHOLD").length;
+          const meanUis = grp.reduce((s, x) => s + x.r.UIS, 0) / grp.length;
+          const modeA = grp.filter(x => x.r.mode === "MODE_A_PRED_FULL");
+          const tr = document.createElement("tr");
+          if (grp.some(x => x.idx === ACTIVE_INDEX)) tr.className = "selected-row";
+          tr.onclick = () => { ACTIVE_INDEX = best.idx; updateUI(); };
+          tr.innerHTML = `
+            <td>C#${gIdx + 1}</td>
+            <td><strong>Consensus (${grp.length} models)</strong><div style="font-size:11px;color:var(--text-muted);">Best: ${r0.complex_id}</div></td>
+            <td>${r0.chain_pair} (${r0.fullLenA || r0.lenA || 0} ${r0.unitA || "aa"} + ${r0.fullLenB || r0.lenB || 0} ${r0.unitB || "aa"})</td>
+            <td><span class="badge-call" style="background:var(--bg-subtle);color:var(--primary);border:1px solid var(--border-strong);">${r0.modality}</span></td>
+            <td>${nPass}/${grp.length} models &ge; 0.50</td>
+            <td>${r0.mode.replace("MODE_", "")}</td>
+            <td><strong>${mSd(grp.map(x => x.r.UIS), 3)}</strong></td>
+            <td>${(meanUis - UIS_THRESHOLD) >= 0 ? "+" : ""}${(meanUis - UIS_THRESHOLD).toFixed(3)}</td>
+            <td><span class="badge-call ${nPass > grp.length / 2 ? "badge-above" : "badge-below"}">${nPass}/${grp.length} PASS</span></td>
+            <td><strong>${mSd(grp.map(x => x.r.dG_uni_kcal), 2)}</strong></td>
+            <td>${formatKdString(r0.Kd_nM)} (best)</td>
+            <td>${modeA.length ? mSd(modeA.map(x => x.r.ipTM), 2) : "—"}</td>
+            <td>${modeA.length ? mSd(modeA.map(x => x.r.LIS), 3) : "—"}</td>
+            <td>${mSd(grp.map(x => x.r.pDockQ_PAE), 3)}</td>
+            <td>${mSd(grp.map(x => x.r.wBSA_A2), 1)}</td>
+            <td>${(grp.reduce((s, x) => s + x.r.salt_bridges, 0) / grp.length).toFixed(1)}</td>
+            <td>${(grp.reduce((s, x) => s + x.r.h_bonds, 0) / grp.length).toFixed(1)}</td>
+            <td>${(grp.reduce((s, x) => s + x.r.hydrophobic_contacts, 0) / grp.length).toFixed(1)}</td>
+            <td>${(grp.reduce((s, x) => s + x.r.helical_prolines, 0) / grp.length).toFixed(1)}</td>
+            <td><strong>${r0.pattern_id}</strong></td>
+          `;
+          tbody.appendChild(tr);
+        });
+        return;
+      }
+
+      // Default for multi-model AF3 ensembles: Grouped by Model (model_0..model_4)
+      const byModel = new Map();
+      for (const item of indexed) {
+        const mk = item.r.complex_id;
+        if (!byModel.has(mk)) byModel.set(mk, []);
+        byModel.get(mk).push(item);
+      }
+      const modelKeys = Array.from(byModel.keys()).sort(naturalModelCompare);
+      for (const mk of modelKeys) {
+        const items = byModel.get(mk).slice().sort((a, b) => b.r.UIS - a.r.UIS);
+        const top = pickModelPrimaryItem(items).r;
+        const collapsed = COLLAPSED_MODEL_GROUPS.has(mk);
+        const hdr = document.createElement("tr");
+        hdr.className = "model-group-row";
+        hdr.style.background = "#f1f5f9";
+        hdr.style.cursor = "pointer";
+        hdr.onclick = () => toggleModelGroupCollapse(mk);
+        hdr.innerHTML = `<td colspan="20" style="font-weight:700; color:#0f172a; padding:7px 12px; border-top:2px solid #cbd5e1;">
+          ${collapsed ? "&#9656;" : "&#9662;"} <span>${mk}</span>
+          <span style="font-weight:500; color:#475569; margin-left:8px;">(${items.length} interface${items.length === 1 ? "" : "s"} &middot; Top UIS: <strong>${top.UIS.toFixed(3)}</strong> &middot; Top &Delta;G: <strong>${top.dG_uni_kcal.toFixed(2)} kcal/mol</strong> &middot; ${top.mode.replace("MODE_", "")})</span>
+        </td>`;
+        tbody.appendChild(hdr);
+        if (!collapsed) {
+          items.forEach(({ r, idx }, localPos) => tbody.appendChild(buildInterfaceRowTR(r, idx, `M#${localPos + 1}`)));
+        }
+      }
+    }
+
     function updateUI() {
       if (!ALL_RESULTS.length) return;
       const rHint = document.getElementById("auditorReadyHint");
@@ -3923,22 +4202,35 @@
 
       const ensBanner = document.getElementById("ensembleSummaryBanner");
       if (ensBanner) {
-        const uniqueIds = new Set(ALL_RESULTS.map(x => x.complex_id));
-        if (uniqueIds.size > 1) {
-          const mSd = (arr, dec=2) => {
+        const byModelEns = new Map();
+        for (const r of ALL_RESULTS) {
+          if (!byModelEns.has(r.complex_id)) byModelEns.set(r.complex_id, []);
+          byModelEns.get(r.complex_id).push(r);
+        }
+        if (byModelEns.size > 1) {
+          const modelPrimaries = Array.from(byModelEns.values()).map(list => pickModelPrimaryItem(list));
+          const mSd = (arr, dec = 2) => {
             if (!arr.length) return "N/A";
-            const m = arr.reduce((a,b)=>a+b,0)/arr.length;
-            const sd = arr.length > 1 ? Math.sqrt(arr.reduce((a,b)=>a+Math.pow(b-m,2),0)/(arr.length-1)) : 0.0;
+            const m = arr.reduce((a, b) => a + b, 0) / arr.length;
+            const sd = arr.length > 1 ? Math.sqrt(arr.reduce((a, b) => a + Math.pow(b - m, 2), 0) / (arr.length - 1)) : 0.0;
             return `${m.toFixed(dec)} ± ${sd.toFixed(dec)}`;
           };
-          const fullPaeModels = ALL_RESULTS.filter(x => x.mode === "MODE_A_PRED_FULL");
-          const iptmSummary = fullPaeModels.length ? mSd(fullPaeModels.map(x=>x.ipTM), 3) : "N/A";
-          const lisSummary = fullPaeModels.length ? mSd(fullPaeModels.map(x=>x.LIS), 3) : "N/A (Coord Mode)";
-          ensBanner.style.display = "block";
-          const kdsSorted = ALL_RESULTS.map(x=>x.Kd_nM).slice().sort((a,b)=>a-b);
+          const fullPaeModels = modelPrimaries.filter(x => x.mode === "MODE_A_PRED_FULL");
+          const iptmSummary = fullPaeModels.length ? mSd(fullPaeModels.map(x => x.ipTM), 3) : "N/A";
+          const lisSummary = fullPaeModels.length ? mSd(fullPaeModels.map(x => x.LIS), 3) : "N/A (Coord Mode)";
+          const kdsSorted = modelPrimaries.map(x => x.Kd_nM).slice().sort((a, b) => a - b);
           const medKd = kdsSorted[Math.floor(kdsSorted.length / 2)] || 0;
           const { tempK: ensT } = getValidatedPhysicsParams(false);
-          ensBanner.innerHTML = `<strong>MULTI-MODEL ENSEMBLE SUMMARY (N = ${ALL_RESULTS.length} Models, Mean ± SD):</strong> UIS = <strong>${mSd(ALL_RESULTS.map(x=>x.UIS), 3)}</strong> · ΔG<sub>uni</sub> = <strong>${mSd(ALL_RESULTS.map(x=>x.dG_uni_kcal), 2)} kcal/mol</strong> · Median K<sub>d</sub> (${ensT} K) = <strong>${formatKdString(medKd)}</strong> · ipTM = <strong>${iptmSummary}</strong> · Local LIS = <strong>${lisSummary}</strong> · wBSA = <strong>${mSd(ALL_RESULTS.map(x=>x.wBSA_A2), 1)} Å²</strong> · Confident Contacts = <strong>${mSd(ALL_RESULTS.map(x=>x.confContactCount ?? (x.contacts||[]).length), 1)}</strong>`;
+          const pairSet = new Set(modelPrimaries.map(x => x.chain_pair));
+          const multiNote = ALL_RESULTS.length > byModelEns.size
+            ? ` · ${ALL_RESULTS.length} total interfaces · Primary ${pairSet.size === 1 ? Array.from(pairSet)[0] : "Hetero-Interface"} per model`
+            : "";
+          ensBanner.style.display = "block";
+          ensBanner.innerHTML = `<strong>MULTI-MODEL ENSEMBLE SUMMARY (N = ${byModelEns.size} Models${multiNote}, Mean ± SD):</strong> ` +
+            `UIS = <strong>${mSd(modelPrimaries.map(x => x.UIS), 3)}</strong> · ` +
+            `ΔG<sub>uni</sub> = <strong>${mSd(modelPrimaries.map(x => x.dG_uni_kcal), 2)} kcal/mol</strong> · ` +
+            `Median K<sub>d</sub> (${ensT.toFixed(2)} K) = <strong>${formatKdString(medKd)}</strong> · ` +
+            `ipTM = <strong>${iptmSummary}</strong> · Local LIS = <strong>${lisSummary}</strong>`;
         } else {
           ensBanner.style.display = "none";
         }
@@ -3957,50 +4249,10 @@
         }
       }
 
-      const tbody = document.getElementById("leaderboardBody");
-      tbody.innerHTML = "";
-      ALL_RESULTS.forEach((r, idx) => {
-        const tr = document.createElement("tr");
-        if (idx === ACTIVE_INDEX) tr.className = "selected-row";
-        tr.onclick = () => { ACTIVE_INDEX = idx; updateUI(); };
-        const kdStr = formatKdString(r.Kd_nM);
-        const callBadge = r.threshold_call === "ABOVE_THRESHOLD"
-          ? `<span class="badge-call badge-above">ABOVE</span>`
-          : `<span class="badge-call badge-below">BELOW</span>`;
-        const fLenA = r.fullLenA || r.lenA || 0;
-        const fLenB = r.fullLenB || r.lenB || 0;
-        const nConf = r.confContactCount ?? (r.contacts||[]).length;
-        const cAName = r.chainAId || (r.chain_pair || "A-B").split("-")[0];
-        const cBName = r.chainBId || (r.chain_pair || "A-B").split("-").slice(1).join("-") || "B";
-        const uA = r.unitA || "aa", uB = r.unitB || "aa";
-        const lociAOut = (r.lociA && r.lociA.includes(":")) ? r.lociA : `${cAName}:${r.lociA || "—"}`;
-        const lociStr = (r.lociA && r.lociA !== "None") ? `${lociAOut} ↔ ${cBName}:${r.lociB}` : "None";
-        tr.innerHTML = `
-          <td>#${idx+1}</td>
-          <td><strong>${r.complex_id}</strong></td>
-          <td>${r.chain_pair} (${fLenA} ${uA} + ${fLenB} ${uB})</td>
-          <td><span class="badge-call" style="background:var(--bg-subtle);color:var(--primary);border:1px solid var(--border-strong);">${r.modality || "PROTEIN-PROTEIN"}</span></td>
-          <td>${lociStr} (${nConf} pair${(nConf) === 1 ? '' : 's'})</td>
-          <td>${r.mode.replace("MODE_","")}</td>
-          <td><strong>${r.UIS.toFixed(3)}</strong></td>
-          <td>${r.UIS_margin >= 0 ? "+" : ""}${r.UIS_margin.toFixed(3)}</td>
-          <td>${callBadge}</td>
-          <td><strong>${r.dG_uni_kcal.toFixed(2)}</strong></td>
-          <td>${kdStr}</td>
-          <td>${(r.mode === "MODE_A_PRED_FULL" || r.hasJsonIptm) ? r.ipTM.toFixed(2) : "—"}</td>
-          <td>${r.mode === "MODE_A_PRED_FULL" ? r.LIS.toFixed(3) : "—"}</td>
-          <td>${r.pDockQ_PAE.toFixed(3)}</td>
-          <td>${r.wBSA_A2.toFixed(1)}</td>
-          <td>${r.salt_bridges}</td>
-          <td>${r.h_bonds}</td>
-          <td>${r.hydrophobic_contacts}</td>
-          <td>${r.helical_prolines}</td>
-          <td><strong>${r.pattern_id}</strong></td>
-        `;
-        tbody.appendChild(tr);
-      });
+      renderModeAuditBanner();
+      renderLeaderboardTable();
 
-      renderActiveComplex();
+            renderActiveComplex();
     }
 
     function renderActiveComplex() {
@@ -4841,6 +5093,18 @@
       copyTextReliable(bib, "BibTeX citation copied to clipboard.", btnEl);
     }
 
+    function toggleAdvancedToolsDrawer() {
+      const drw = document.getElementById("advancedToolsDrawer");
+      const btn = document.getElementById("btnToggleAdvancedTools");
+      if (!drw) return;
+      const open = (drw.style.display === "none" || !drw.style.display);
+      drw.style.display = open ? "flex" : "none";
+      if (btn) {
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.innerHTML = open ? "Advanced Tools (Studio · Diff · Method) &#9652;" : "Advanced Tools (Studio · Diff · Method) &#9662;";
+      }
+    }
+
     function switchWorkspaceTab(tab, scrollToTabs=false) {
       const map = { auditor: ["tabPanelAuditor", "tabBtnAuditor"], studio: ["tabPanelStudio", "tabBtnStudio"], diff: ["tabPanelDiff", "tabBtnDiff"], about: ["tabPanelAbout", "tabBtnAbout"] };
       for (const [k, [pid, bid]] of Object.entries(map)) {
@@ -4854,6 +5118,21 @@
           }
         }
         if (b) b.classList.toggle("active", k === tab);
+      }
+      const advBan = document.getElementById("advancedToolActiveBanner");
+      const advNm = document.getElementById("advancedToolActiveName");
+      const advDrw = document.getElementById("advancedToolsDrawer");
+      const advBtn = document.getElementById("btnToggleAdvancedTools");
+      const toolTitles = { studio: "X vs. Y Studio & Public-API Hub", diff: "Ensemble Diff", about: "Method, Calibration & CLI" };
+      if (advBan) {
+        if (tab === "auditor") {
+          advBan.style.display = "none";
+          if (advDrw) advDrw.style.display = "none";
+          if (advBtn) { advBtn.setAttribute("aria-expanded", "false"); advBtn.innerHTML = "Advanced Tools (Studio · Diff · Method) &#9662;"; }
+        } else {
+          advBan.style.display = "flex";
+          if (advNm) advNm.textContent = toolTitles[tab] || tab;
+        }
       }
       document.querySelectorAll(".resource-links a[data-nav]").forEach(a => {
         a.classList.toggle("active", a.getAttribute("data-nav") === tab);

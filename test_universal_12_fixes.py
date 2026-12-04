@@ -50,7 +50,7 @@ def run_js_on_cif(cif_path, name):
       for (let j = i + 1; j < cIds.length; j++) {{
         const ca = cIds[i], cb = cIds[j];
         const ta = chains[ca][0]?.entityType || "", tb = chains[cb][0]?.entityType || "";
-        if ((dSet.has(ca) && (tb === "PROTEIN" || tb === "LIGAND")) || (dSet.has(cb) && (ta === "PROTEIN" || ta === "LIGAND"))) continue;
+      // Prof. Tsugama Fix #3: preserve individual Protein/Ligand-Nucleic pairs alongside combined duplex
         let hasProx = cIds.length === 2;
         if (!hasProx) for (const ra of chains[ca]) {{ for (const rb of chains[cb]) {{ if (api.dist3(ra.centroid, rb.centroid) <= 16.0) {{ hasProx = true; break; }} }} if (hasProx) break; }}
         if (!hasProx) continue;
@@ -87,7 +87,7 @@ with tempfile.TemporaryDirectory(prefix="univ12_") as td:
     c_map = {r["chain_pair"]: r for r in cli_1tup}
     j_map = {r["chain_pair"]: r for r in js_1tup}
 
-    assert "B-E+F" in c_map and "E-B" not in c_map and "F-B" not in c_map, f"FAIL #1: 1TUP duplex not auto-merged! Pairs={list(c_map.keys())}"
+    assert "B-E+F" in c_map and ("B-E" in c_map or "E-B" in c_map) and ("B-F" in c_map or "F-B" in c_map), f"FAIL #1: 1TUP must show BOTH combined duplex B-E+F AND individual strand pairs! Pairs={list(c_map.keys())}"
     assert c_map["B-E+F"]["threshold_call"] == "ABOVE_THRESHOLD", f"FAIL #1: 1TUP B-E+F still below threshold! UIS={c_map['B-E+F']['UIS']}"
     assert c_map["A-E+F"]["threshold_call"] == "BELOW_THRESHOLD" and c_map["C-E+F"]["threshold_call"] == "BELOW_THRESHOLD", "FAIL #1: Crystal-packing A/C false positive!"
     # Parity check across ALL 1TUP pairs (excluding ternary if any)
